@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: Hamza <Hamza@student.42.fr>                +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/23 14:12:33 by Hamza            ###   ########.fr       */
+/*   Updated: 2025/07/23 15:59:54 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,16 +147,32 @@ int map_characters(t_data *data)
             {
                 if (str[i] == 'N' || str[i] == 'S' || str[i] == 'E' || str[i] == 'W')
                 {
-                    if (data->map->player_direction != 0)
-                        return (ft_putendl_fd("Error : player direction is more than one", 2), -1);
+                    if (data->map->player_x != 0 || data->map->player_y != 0)
+                        return (ft_putendl_fd("Error : player position is more than one", 2), -1);
                     if (str[i] == 'N')
+                    {
                         data->map->player_direction = NORTH;
+                        data->map->player_x = i;
+                        data->map->player_y = j;
+                    }
                     else if (str[i] == 'S')
+                    {
                         data->map->player_direction = SOUTH;
+                        data->map->player_x = i;
+                        data->map->player_y = j;
+                    } 
                     else if (str[i] == 'E')
+                    {
                         data->map->player_direction = EAST;
+                        data->map->player_x = i;
+                        data->map->player_y = j;
+                    }
                     else if (str[i] == 'W')
+                    {   
                         data->map->player_direction = WEST;
+                        data->map->player_x = i;
+                        data->map->player_y = j;
+                    }
                 }
             }
             i++;
