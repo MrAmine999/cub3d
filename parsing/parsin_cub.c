@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsin_cub.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: Hamza <Hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 12:05:41 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/21 15:52:44 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/07/23 14:46:32 by Hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int check_invalide_line(t_data *data)
               ft_strncmp(line, "F ", 2) == 0  || ft_strncmp(line, "C ", 2) == 0 ||
               line[0] == '1' || line[0] == '0'))
         {
-            ft_putendl_fd("Error: Invalid line in .cub file", 2);
+            ft_putendl_fd("salam ; Error: Invalid line in .cub file", 2);
             close(data->fd_cub);
             return (-1);
         }
