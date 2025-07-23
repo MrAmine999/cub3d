@@ -48,7 +48,6 @@ int	save_parame_color(t_data *data, char *line, char c)
 	r = ft_atoi(rgb[0]);
 	g = ft_atoi(rgb[1]);
 	b = ft_atoi(rgb[2]);
-	printf("r= %d\n g= %d \n b= %d\n", r,g,b);
 	if (c == 'F')
 		data->color_data->color_floor = (r << 16) | (g << 8) | b;
 	else if (c == 'C')

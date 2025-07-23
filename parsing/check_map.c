@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: Hamza <Hamza@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/20 15:35:34 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/07/23 14:12:33 by Hamza            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,8 @@ int check_map_last(int fd)
                     i++;
                 if (line[i] && (line[i] == '1') )
                     continue;
-                else if (line[0] == '\n') // hna dok blan dyal tow map mafsolin be new line 
+                else  // hna dok blan dyal tow map mafsolin be new line 
                 {
-                    printf("this is char :%s|", line);  
                     return (-1); 
                 }
             }
