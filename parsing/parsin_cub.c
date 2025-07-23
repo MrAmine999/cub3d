@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 12:05:41 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/23 15:42:12 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/07/23 17:11:19 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,20 @@ int check_invalide_line(t_data *data)
     if (data->fd_cub < 0)
         return (ft_putendl_fd("Error opening file", 2), -1);
     char *line = NULL;
-    int i = 0;
+    int i;
     while ((line = get_next_line(data->fd_cub)))
     {
+        i = 0;
         while(line[i] && ft_isspace(line[i]))
             i++;
-        if (ft_strncmp(line, "NO", 2) == 0 ||
-            ft_strncmp(line, "SO", 2) == 0 ||
-            ft_strncmp(line, "WE", 2) == 0 ||
-            ft_strncmp(line, "EA", 2) == 0 ||
-            ft_strncmp(line, "F", 1) == 0 ||
-            ft_strncmp(line, "C", 1) == 0 || 
-            ft_strncmp(line, "1", 1) == 0 ||
-            ft_strncmp(line, "0", 1) == 0 )
+        if (ft_strncmp(&line[i], "NO", 2) == 0 ||
+            ft_strncmp(&line[i], "SO", 2) == 0 ||
+            ft_strncmp(&line[i], "WE", 2) == 0 ||
+            ft_strncmp(&line[i], "EA", 2) == 0 ||
+            ft_strncmp(&line[i], "F", 1) == 0 ||
+            ft_strncmp(&line[i], "C", 1) == 0 || 
+            ft_strncmp(&line[i], "1", 1) == 0 ||
+            ft_strncmp(&line[i], "0", 1) == 0 )
         {
             continue;
         }
@@ -47,6 +48,8 @@ int check_invalide_line(t_data *data)
             return (-1);
         }
     }
+    close(data->fd_cub);
+    return (0);
 }
 
 int ft_parsing_cub(t_data *data)
