@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/23 15:59:54 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/07/24 02:08:42 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,11 +99,11 @@ int stord_map(t_data *data)
     {
         if (this_is_fist_line(line) == 0)
         {
-            data->map->arry_map[j++] = ft_strdup(line);
+            data->map->arry_map[j++] = ft_strtrim(line, "\n");
 
             while ((line = get_next_line(data->fd_cub)) && j < line_map)
             {
-                data->map->arry_map[j++] = ft_strdup(line);
+                data->map->arry_map[j++] = ft_strtrim(line, "\n");
             }
             data->map->arry_map[j] = NULL;
             break;
@@ -227,19 +227,6 @@ void normalize_map(t_data *data)
     }
 }
 
-char **remove_new_line(char **arry)
-{
-    int i = 0;
-    int j;
-
-    while(arry[i])
-    {
-        arry[i] = ft_substr(arry[i], 0, ft_strlen(arry[i]) - 1);
-        i++;
-    }   
-    return (arry);
-}
-
 int surround_wall_check(t_data *data)
 {
 	char	**map = data->map->arry_map;
@@ -297,7 +284,6 @@ int check_map(t_data *data)
         return (-1);
     if (check_line_char(data) == -1)
         return (-1);
-    data->map->arry_map = remove_new_line(data->map->arry_map);
     normalize_map(data);
     if (surround_wall_check(data) == -1)
         return (-1);

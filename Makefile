@@ -26,6 +26,7 @@ fclean: clean
 re: fclean all
 
 run: all clean
+	./$(NAME)
 
 lldb: all
 	lldb ./$(NAME)
