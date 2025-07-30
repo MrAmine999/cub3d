@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 11:08:36 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/15 21:44:46 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/07/30 10:19:55 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,14 @@ int check_argc(int ac, char **av)
     return (-1);
 }
 
+// void f()
+// {
+//     system("leaks cub3D");
+// }
+
 int main(int ac , char **av)
 {
+    // atexit(f);
     t_data *data;
     
     if (ac != 2)
