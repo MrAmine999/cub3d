@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/07/30 16:00:16 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/01 12:05:58 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include "libft/libft.h"
+# include "MLX42/MLX42.h"
 
 char	*get_next_line(int fd);
 

@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:45 by monabati          #+#    #+#             */
-/*   Updated: 2025/07/30 16:27:04 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/01 14:41:42 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,16 +47,19 @@ void f()
 
 int main(int ac, char **av)
 {
-	char **map;
-	(void)ac;
 	atexit(f);
-	map = mini_parsing(av[1]);
+	// char **map;
+	(void)ac, (void)av;
+	// map = mini_parsing(av[1]);
 
+	mlx_t *mlx = mlx_init(420, 420 , "test", 0);
+    mlx_loop(mlx);
 
+	// mlx_terminate(mlx);
 
-	for (int i = 0; map[i]; i++)
-		free(map[i]);
-	free(map);
+	// for (int i = 0; map[i]; i++)
+	// 	free(map[i]);
+	// free(map);
 	
 	return 0;
 }
