@@ -8,28 +8,68 @@ RM			= rm -f
 CFLAGS		= -Wall -Wextra -Werror
 LIBFT_DIR	= libft
 LIBFT		= ${LIBFT_DIR}/libft.a
-INCLUDES	= -I$(LIBFT_DIR)
+LIBMLX		= ./MLX
+INCLUDES	= -I$(LIBFT_DIR) -I $(LIBMLX)/include
+LIBS		= $(LIBMLX)/build/libmlx42.a -ldl -L/mnt/homes/monabati/.brew/lib -lglfw -pthread -lm
 
-all: ${LIBFT} ${NAME}
+all: libmlx ${LIBFT} ${NAME}
 
 ${LIBFT}: ${wildcard ${LIBFT_DIR}/*.c} libft/libft.h
-	${MAKE} -C ${LIBFT_DIR}
+	make -C ${LIBFT_DIR}
 
 ${NAME}: ${LIBFT} ${OBJS}
-	${CC} ${CFLAGS} ${LIBFT} ${OBJS} -o ${NAME}
+	${CC} ${CFLAGS} ${LIBFT} ${OBJS} ${LIBS} -o ${NAME}
+
+libmlx:
+	cd MLX && cmake -B build && make -C build -j4
 
 %.o: %.c cub3d.h
 	${CC} ${CFLAGS} ${INCLUDES} -c $< -o $@
 
 clean:
-	${RM} ${OBJS}
 	$(MAKE) clean -C $(LIBFT_DIR)
+	${RM} ${OBJS}
 
 fclean: clean
-	${RM} ${NAME}
 	$(MAKE) fclean -C $(LIBFT_DIR)
+	${RM} ${NAME}
 
 re: fclean all
+
+#==========================================================
+
+# SRCS 		= get_next_line/get_next_line.c \
+# 			get_next_line/get_next_line_utils.c \
+# 			main.c
+# OBJS		= ${SRCS:.c=.o}
+# NAME		= cub3D
+# CC			= cc
+# RM			= rm -f
+# CFLAGS		= -Wall -Wextra -Werror
+# LIBFT_DIR	= libft
+# LIBFT		= ${LIBFT_DIR}/libft.a
+# INCLUDES	= -I$(LIBFT_DIR)
+
+# all: ${LIBFT} ${NAME}
+
+# ${LIBFT}: ${wildcard ${LIBFT_DIR}/*.c} libft/libft.h
+# 	@make -C ${LIBFT_DIR}
+
+# ${NAME}: ${LIBFT} ${OBJS}
+# 	${CC} ${CFLAGS} ${LIBFT} ${OBJS} -o ${NAME}
+
+# %.o: %.c cub3d.h
+# 	${CC} ${CFLAGS} ${INCLUDES} -c $< -o $@
+
+# clean:
+# 	${RM} ${OBJS}
+# 	$(MAKE) clean -C $(LIBFT_DIR)
+
+# fclean: clean
+# 	${RM} ${NAME}
+# 	$(MAKE) fclean -C $(LIBFT_DIR)
+
+# re: fclean all
 
 # LIBFT_SRC	= libft/ft_atoi.c libft/ft_bzero.c libft/ft_isalnum.c libft/ft_isalpha.c libft/ft_isascii.c libft/ft_isdigit.c libft/ft_isprint.c \
 # 			libft/ft_memchr.c libft/ft_memcmp.c libft/ft_memcpy.c libft/ft_memmove.c libft/ft_memset.c libft/ft_strchr.c libft/ft_strlen.c \
