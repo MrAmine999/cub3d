@@ -14,9 +14,9 @@ LIBFT		= ${LIBFT_DIR}/libft.a
 # LIBS		= -Lmlx -lmlx -framework OpenGL -framework AppKit
 
 ifeq ($(shell uname -s), Linux)
-	LIBMLX		= ./minilibx_linux
+	LIBMLX		= ./minilibx-linux
 	INCLUDES	= -Imlx
-	LIBS		= -Lmlx -lmlx -lX11 -lXext -lm
+	LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
 else ifeq ($(shell uname -s), Darwin)
 	LIBMLX		= ./minilibx_opengl_20191021
 	INCLUDES	= -Imlx
@@ -35,7 +35,7 @@ ${LIBFT}: ${wildcard ${LIBFT_DIR}/*.c} libft/libft.h
 	${MAKE} -C ${LIBFT_DIR}
 
 ${NAME}: ${LIBFT} ${OBJS}
-	${CC} ${CFLAGS} ${LIBFT} ${OBJS} ${LIBS} -o ${NAME}
+	${CC} ${CFLAGS} ${OBJS} ${LIBFT} ${LIBS} -o ${NAME}
 
 %.o: %.c cub3d.h
 	${CC} ${CFLAGS} ${INCLUDES} -c $< -o $@

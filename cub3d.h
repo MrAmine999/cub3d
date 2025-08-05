@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/05 13:18:18 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/05 20:25:13 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include "libft/libft.h"
-# include <mlx.h>
+# include "minilibx-linux/mlx.h"
 
 #define W_KEY 13
 #define S_KEY 1
