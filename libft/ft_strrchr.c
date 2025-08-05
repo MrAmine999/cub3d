@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strrchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.42.fr>          +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/26 16:27:33 by monabati          #+#    #+#             */
-/*   Updated: 2024/10/26 20:19:32 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/05 20:24:05 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ char	*ft_strrchr(const char *s, int c)
 	if (s[i] == tmp)
 		return ((char *) &s[i]);
 	i--;
-	while (i >= 0 && i <= ft_strlen(s))
+	while (i <= ft_strlen(s))
 	{
 		if (s[i] == tmp)
 			return ((char *) &s[i]);
