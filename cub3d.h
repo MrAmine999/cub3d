@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/01 12:05:58 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/05 13:18:18 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,27 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include "libft/libft.h"
-# include "MLX42/MLX42.h"
+# include <mlx.h>
+
+#define W_KEY 13
+#define S_KEY 1
+#define A_KEY 0
+#define D_KEY 2
+
+#define ESC_KEY 53
+
+#define UP_ARROW 126
+#define DOWN_ARROW 125
+#define LEFT_ARROW 123
+#define RIGHT_ARROW 124
+
+
+
+typedef struct s_data
+{
+    void *mlx;
+    void *win;
+} t_data;
 
 char	*get_next_line(int fd);
 

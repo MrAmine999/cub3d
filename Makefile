@@ -8,33 +8,88 @@ RM			= rm -f
 CFLAGS		= -Wall -Wextra -Werror
 LIBFT_DIR	= libft
 LIBFT		= ${LIBFT_DIR}/libft.a
-LIBMLX		= ./MLX
-INCLUDES	= -I$(LIBFT_DIR) -I $(LIBMLX)/include
-LIBS		= $(LIBMLX)/build/libmlx42.a -ldl -L/mnt/homes/monabati/.brew/lib -lglfw -pthread -lm
+
+# LIBMLX		= ./minilibx_opengl_20191021
+# INCLUDES	= -Imlx
+# LIBS		= -Lmlx -lmlx -framework OpenGL -framework AppKit
+
+ifeq ($(shell uname -s), Linux)
+	LIBMLX		= ./minilibx_linux
+	INCLUDES	= -Imlx
+	LIBS		= -Lmlx -lmlx -lX11 -lXext -lm
+else ifeq ($(shell uname -s), Darwin)
+	LIBMLX		= ./minilibx_opengl_20191021
+	INCLUDES	= -Imlx
+	LIBS		= -Lminilibx_opengl_20191021 -lmlx -framework OpenGL -framework AppKit
+else
+$(error Unsupported OS: $(shell uname -s))
+endif
+
 
 all: libmlx ${LIBFT} ${NAME}
 
+libmlx:
+	@${MAKE} -C ${LIBMLX}
+
 ${LIBFT}: ${wildcard ${LIBFT_DIR}/*.c} libft/libft.h
-	make -C ${LIBFT_DIR}
+	${MAKE} -C ${LIBFT_DIR}
 
 ${NAME}: ${LIBFT} ${OBJS}
 	${CC} ${CFLAGS} ${LIBFT} ${OBJS} ${LIBS} -o ${NAME}
-
-libmlx:
-	cd MLX && cmake -B build && make -C build -j4
 
 %.o: %.c cub3d.h
 	${CC} ${CFLAGS} ${INCLUDES} -c $< -o $@
 
 clean:
-	$(MAKE) clean -C $(LIBFT_DIR)
+	${MAKE} clean -C ${LIBMLX}
+	${MAKE} clean -C $(LIBFT_DIR)
 	${RM} ${OBJS}
 
 fclean: clean
-	$(MAKE) fclean -C $(LIBFT_DIR)
+	${MAKE} fclean -C $(LIBFT_DIR)
 	${RM} ${NAME}
 
 re: fclean all
+
+#=====================================================
+#new mlx makefile
+# SRCS 		= get_next_line/get_next_line.c \
+# 			get_next_line/get_next_line_utils.c \
+# 			main.c
+# OBJS		= ${SRCS:.c=.o}
+# NAME		= cub3D
+# CC			= cc
+# RM			= rm -f
+# CFLAGS		= -Wall -Wextra -Werror
+# LIBFT_DIR	= libft
+# LIBFT		= ${LIBFT_DIR}/libft.a
+# LIBMLX		= ./MLX
+# INCLUDES	= -I$(LIBFT_DIR) -I $(LIBMLX)/include
+# LIBS		= $(LIBMLX)/build/libmlx42.a -ldl -L/mnt/homes/monabati/.brew/lib -lglfw -pthread -lm
+
+# all: libmlx ${LIBFT} ${NAME}
+
+# ${LIBFT}: ${wildcard ${LIBFT_DIR}/*.c} libft/libft.h
+# 	make -C ${LIBFT_DIR}
+
+# ${NAME}: ${LIBFT} ${OBJS}
+# 	${CC} ${CFLAGS} ${LIBFT} ${OBJS} ${LIBS} -o ${NAME}
+
+# libmlx:
+# 	cd MLX && cmake -B build && make -C build -j4
+
+# %.o: %.c cub3d.h
+# 	${CC} ${CFLAGS} ${INCLUDES} -c $< -o $@
+
+# clean:
+# 	$(MAKE) clean -C $(LIBFT_DIR)
+# 	${RM} ${OBJS}
+
+# fclean: clean
+# 	$(MAKE) fclean -C $(LIBFT_DIR)
+# 	${RM} ${NAME}
+
+# re: fclean all
 
 #==========================================================
 
