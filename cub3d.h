@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/05 20:25:13 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/06 10:52:20 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,24 +19,34 @@
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
 
+#ifdef __APPLE__
 #define W_KEY 13
 #define S_KEY 1
 #define A_KEY 0
 #define D_KEY 2
-
 #define ESC_KEY 53
-
 #define UP_ARROW 126
 #define DOWN_ARROW 125
 #define LEFT_ARROW 123
 #define RIGHT_ARROW 124
-
+#elif __linux__
+#define W_KEY 119
+#define S_KEY 115
+#define A_KEY 97
+#define D_KEY 100
+#define ESC_KEY 65307
+#define UP_ARROW 65362
+#define DOWN_ARROW 65364
+#define LEFT_ARROW 65361
+#define RIGHT_ARROW 65363
+#endif
 
 
 typedef struct s_data
 {
     void *mlx;
     void *win;
+    char **map;
 } t_data;
 
 char	*get_next_line(int fd);

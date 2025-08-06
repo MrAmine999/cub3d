@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:45 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/05 20:23:07 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/06 11:47:32 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,34 +122,16 @@ int	mouse_hook(int mousecode, t_data *data)
 	return (0);
 }
 
-int func(t_data data)
-{
-
-	for(int i = 0; i <= 16777215; i++)
-	{
-		for(int x = 0; x <= 1080; x++)
-		{
-			for(int j = 0; j <= 420; j++)
-			{
-				mlx_pixel_put(data.mlx, data.win, x, j, i);
-				
-			}
-		}
-		
-	}
-	return 0;
-}
-
-void draw_filled_rect(void *mlx, void *win, int x, int y, int width, int height, int color)
-{
-	for (int i = 0; i < height; i++)
-	{
-		for (int j = 0; j < width; j++)
-		{
-			mlx_pixel_put(mlx, win, x + j, y + i, color);
-		}
-	}
-}
+// void draw_filled_rect(void *mlx, void *win, int x, int y, int width, int height, int color)
+// {
+// 	for (int i = 0; i < height; i++)
+// 	{
+// 		for (int j = 0; j < width; j++)
+// 		{
+// 			mlx_pixel_put(mlx, win, x + j, y + i, color);
+// 		}
+// 	}
+// }
 
 
 void draw_circle(void *mlx, void *win, int cx, int cy, int radius, int color)
@@ -158,8 +140,14 @@ void draw_circle(void *mlx, void *win, int cx, int cy, int radius, int color)
 	{
 		for (int x = -radius; x <= radius; x++)
 		{
-			if (x * x + y * y <= radius * radius)
+			if (x * x + y * y < radius * radius)
+			{
 				mlx_pixel_put(mlx, win, cx + x, cy + y, color);
+				fprintf(stderr, "cx=%d   cy=%d\n", cx +x, cy + y);
+					
+			}
+			// mlx_pixel_put(mlx, win, x, y, 0x00ff00);
+			fprintf(stderr, "x=%d   y=%d\n", x, y);
 		}
 	}
 }
@@ -189,7 +177,7 @@ void draw_square(char **map, t_data *data, int map_big)
 			}
 			if (map[i][j] == 'N')
 			{
-				draw_circle(data->mlx, data->win, j*map_big, i*map_big, 4, 0x00ff0000);
+				draw_circle(data->mlx, data->win, j*map_big, i*map_big, 10, 0x00ff0000);
 				// draw_filled_rect(data->mlx, data->win, j*map_big, i*map_big, 5, 5, 0x00ff0000);
 				mlx_pixel_put(data->mlx, data->win, j*map_big, i*map_big, 0x00ffff00);
 			}
