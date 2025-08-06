@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/06 10:52:20 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/06 16:34:22 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,9 @@
 #define RIGHT_ARROW 65363
 #endif
 
+#define SCR_WIDTH  1280
+#define SCR_HEIGHT 720
+#define MVT_SPD 100
 
 typedef struct s_data
 {

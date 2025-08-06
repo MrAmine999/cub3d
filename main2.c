@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 10:23:04 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/06 14:11:28 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/06 16:34:06 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,13 +87,13 @@ int	key_hook(int keycode, t_data *data)
 	}
 
 	if (keycode == W_KEY)
-		y -= 100;
+		y -= MVT_SPD;
 	if (keycode == S_KEY)
-		y += 100;
+		y += MVT_SPD;
 	if (keycode == A_KEY)
-		x -= 100;
+		x -= MVT_SPD;
 	if (keycode == D_KEY)
-		x += 100;
+		x += MVT_SPD;
 	// printf("Hello from key_hook! %d\n", keycode);
 	return (0);
 }
@@ -108,7 +108,7 @@ int	main(int ac, char **av)
 	t_data *data = malloc(sizeof(t_data));
 
 	data->mlx = mlx_init();
-	data->win = mlx_new_window(data->mlx, 1920, 1080, "cub3D");
+	data->win = mlx_new_window(data->mlx, SCR_WIDTH, SCR_HEIGHT, "cub3D");
 	data->map = mini_parsing(av[1]);
 
 	// for (int i = 0; data->map[i]; i++)
