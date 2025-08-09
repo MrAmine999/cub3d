@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 10:23:04 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/09 21:02:08 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/09 22:01:35 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int x = SCR_WIDTH / 2;
 int y = SCR_HEIGHT / 2;
-double rotation = 4.72; //0 hozitan in rghit | 1.57 vertical up | PI horizontal rghith | 4.72 vertical down
+double rotation = 0; //0 hozitan in rghit | 1.57 vertical up | PI horizontal rghith | 4.72 vertical down
 // double rotation_angele = M_PI / 2;
 
 char **mini_parsing(char *map_name)
@@ -121,9 +121,9 @@ int	key_hook(int keycode, t_data *data)
 	if (keycode == D_KEY)
 		x += MVT_SPD;
 	if (keycode == LEFT_ARROW)
-		rotation += 0.1;
-	if (keycode == RIGHT_ARROW)
 		rotation -= 0.1;
+	if (keycode == RIGHT_ARROW)
+		rotation += 0.1;
 	if (keycode == UP_ARROW)
 		rotation = 0;
 	// printf("Hello from key_hook! %d\n", keycode);
@@ -140,8 +140,8 @@ int scene(t_data *data)
 	t_line line;
 	line.x_start = x;
 	line.y_start = y;
-	line.x_finish = x + sin(ROTATION_ANG + rotation) * 100;
-	line.y_finish = y + cos(ROTATION_ANG + rotation) * 100;
+	line.x_finish = x + cos(ROTATION_ANG + rotation) * 100;
+	line.y_finish = y + sin(ROTATION_ANG + rotation) * 100;
 	
 	mlx_clear_window(data->mlx, data->win);
 	draw_circle(data, circle, 0x00FF00);
