@@ -1,11 +1,11 @@
 SRCS 		= get_next_line/get_next_line.c \
 			get_next_line/get_next_line_utils.c \
-			test.c
+			shapes.c main2.c
 OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
 CC			= cc
 RM			= rm -f
-CFLAGS		= -Wall -Wextra -Werror -fsanitize=address
+CFLAGS		= -Wall -Wextra -Werror #-fsanitize=address
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
@@ -31,7 +31,7 @@ $(LIBFT): $(wildcard $(LIBFT_DIR)/*.c) libft/libft.h
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME) -g -fsanitize=address
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME) #-g -fsanitize=address
 
 %.o: %.c cub3d.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@

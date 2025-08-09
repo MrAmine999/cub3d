@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 10:23:04 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/08 11:53:14 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/09 16:22:42 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 int x = SCR_WIDTH / 2;
 int y = SCR_HEIGHT / 2;
+double rotation = 0;
+// double rotation_angele = M_PI / 2;
 
 char **mini_parsing(char *map_name)
 {
@@ -48,32 +50,58 @@ void	f()
 	system("leaks cub3D");
 }
 
-int draw_circle(t_data *data)
-{
-	// (void)data;
-	int radius = 4;
-	mlx_clear_window(data->mlx, data->win);
-	for (int y1 = -radius; y1 <= radius; y1++)
-	{
-		for (int x1 = -radius; x1 <= radius; x1++)
-		{
-			if (x1 * x1 + y1 * y1 <= radius * radius)
-			{
-				if (!(x1+x < 0) || !(y1+y < 0) || (x1 > SCR_WIDTH) || (y1 > SCR_HEIGHT))
-				{
-					mlx_pixel_put(data->mlx, data->win, x1+x, y1+y, 0x00ff00);
-				}
+// void draw_line(void *mlx, void *win, int x0, int y0, int x1, int y1, int color)
+// {
+//     int steps;
+//     float dx = x1 - x0;
+//     float dy = y1 - y0;
+//     float x = x0;
+//     float y = y0;
+
+//     if (fabs(dx) > fabs(dy))
+//         steps = fabs(dx);
+//     else
+//         steps = fabs(dy);
+
+
+//     dx = dx / steps;
+//     dy = dy / steps;
+
+//     int i = 0;
+//     while(i <= steps)
+//     {
+//         mlx_pixel_put(mlx, win, round(x), round(y), color);
+//         x += dx;
+//         y += dy;
+//         i++;
+//     }
+// }
+
+// int draw_circle(t_data *data)
+// {
+// 	// (void)data;
+// 	int radius = 6;
+// 	mlx_clear_window(data->mlx, data->win);
+// 	for (int y1 = -radius; y1 <= radius; y1++)
+// 	{
+// 		for (int x1 = -radius; x1 <= radius; x1++)
+// 		{
+// 			if (x1 * x1 + y1 * y1 <= radius * radius)
+// 			{
+// 				if (!(x1+x < 0) || !(y1+y < 0) || (x1 > SCR_WIDTH) || (y1 > SCR_HEIGHT))
+// 				{
+// 					mlx_pixel_put(data->mlx, data->win, x1+x, y1+y, 0x00ff00);
+// 				}
 					
-			}
-		}
-	}
-	//for line direction
-	for(int y2 = 0; y2 < 20; y2++)
-	{
-		mlx_pixel_put(data->mlx, data->win, x+y2, y, 0xff0000);
-	}
-	return 0;
-}
+// 			}
+// 		}
+// 	}
+// 	//for line direction
+// 	draw_line(data->mlx, data->win, x, y, x + sin(rotation_angele + rotation) * 100, y + cos(rotation_angele + rotation) * 100, 0xFF0000);
+	
+// 	printf("x = %d  y = %d  rotation = %f\n", x, y, rotation);
+// 	return 0;
+// }
 
 int	key_hook(int keycode, t_data *data)
 {
@@ -92,8 +120,33 @@ int	key_hook(int keycode, t_data *data)
 		x -= MVT_SPD;
 	if (keycode == D_KEY)
 		x += MVT_SPD;
+	if (keycode == LEFT_ARROW)
+		rotation += 0.1;
+	if (keycode == RIGHT_ARROW)
+		rotation -= 0.1;
+	if (keycode == UP_ARROW)
+		rotation = 0;
 	// printf("Hello from key_hook! %d\n", keycode);
 	return (0);
+}
+
+int scene(t_data *data)
+{
+	t_circle circle;
+	circle.x = x;
+	circle.y = y;
+	circle.radius = 10;
+
+	t_line line;
+	line.x_start = x;
+	line.y_start = y;
+	line.x_finish = x + sin(ROTATION_ANG + rotation) * 100;
+	line.y_finish = y + cos(ROTATION_ANG + rotation) * 100;
+	
+	mlx_clear_window(data->mlx, data->win);
+	draw_circle(data, circle, 0x00FF00);
+	draw_line(data, line, 0xFF0000);
+	return 0;
 }
 
 int	main(int ac, char **av)
@@ -116,9 +169,9 @@ int	main(int ac, char **av)
 	// 	free(data->map[i]);
 	// free(data->map);
 	// free(data);
-	draw_circle(data);
+	// draw_circle(data);
 	mlx_hook(data->win, 2, 1L << 0, key_hook, &data);
 	// mlx_key_hook(data->win, key_hook, data);
-	mlx_loop_hook(data->mlx, draw_circle, data);
+	mlx_loop_hook(data->mlx, scene, data);
 	mlx_loop(data->mlx);
 }
