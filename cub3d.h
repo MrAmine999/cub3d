@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/06 16:50:59 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/08 16:12:37 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <fcntl.h>
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
+#include <math.h>
 
 #ifdef __APPLE__
 #define W_KEY 13
@@ -44,7 +45,7 @@
 
 #define SCR_WIDTH  1280
 #define SCR_HEIGHT 720
-#define MVT_SPD 100
+#define MVT_SPD 10
 
 typedef struct s_data
 {
