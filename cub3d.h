@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/09 16:28:20 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/10 13:14:37 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-#define ROTATION_ANG M_PI / 2
+#define ROTATION_ANG (M_PI / 2)
 
 typedef struct s_data
 {

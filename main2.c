@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 10:23:04 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/09 22:01:35 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/10 14:37:46 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int x = SCR_WIDTH / 2;
 int y = SCR_HEIGHT / 2;
-double rotation = 0; //0 hozitan in rghit | 1.57 vertical up | PI horizontal rghith | 4.72 vertical down
+double rotation = 1.5707963268; //0 hozitan in rghit | 1.57 vertical up | PI horizontal rghith | 4.72 vertical down
 // double rotation_angele = M_PI / 2;
 
 char **mini_parsing(char *map_name)
@@ -135,18 +135,31 @@ int scene(t_data *data)
 	t_circle circle;
 	circle.x = x;
 	circle.y = y;
-	circle.radius = 25;
+	circle.radius = 10;
 
 	t_line line;
 	line.x_start = x;
 	line.y_start = y;
-	line.x_finish = x + cos(ROTATION_ANG + rotation) * 100;
-	line.y_finish = y + sin(ROTATION_ANG + rotation) * 100;
+	line.x_finish = x + cos(ROTATION_ANG * rotation) * 100;
+	line.y_finish = y + sin(ROTATION_ANG * rotation) * 100;
 	
 	mlx_clear_window(data->mlx, data->win);
 	draw_circle(data, circle, 0x00FF00);
 	draw_line(data, line, 0xFF0000);
-	printf("%f\n", rotation);
+	
+	// int i = 0;
+	// double rays = 0;
+	// while(i < SCR_WIDTH / 2)
+	// {
+	// 	rays += 0.17;
+	// 	line.x_finish = x + cos(ROTATION_ANG * (rotation + rays)) * 100;
+	// 	line.y_finish = y + sin(ROTATION_ANG * (rotation + rays)) * 100;
+	// 	draw_line(data, line, 0x0000FF);
+	// 	i++;
+	// }
+	
+	printf("%f %f\n", rotation, floor(rotation));
+	usleep(2000);
 	return 0;
 }
 
