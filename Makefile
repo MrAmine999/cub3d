@@ -1,6 +1,6 @@
 SRCS 		= get_next_line/get_next_line.c \
 			get_next_line/get_next_line_utils.c \
-			shapes.c main2.c
+			shapes.c main3.c
 OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
 CC			= cc
@@ -33,7 +33,7 @@ $(LIBFT): $(wildcard $(LIBFT_DIR)/*.c) libft/libft.h
 $(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME) #-g -fsanitize=address
 
-%.o: %.c cub3d.h
+%.o: %.c cub3d.h shapes.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:

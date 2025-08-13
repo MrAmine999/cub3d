@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 10:23:04 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/13 10:41:54 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/13 14:12:23 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,59 +50,6 @@ void	f()
 	system("leaks cub3D");
 }
 
-// void draw_line(void *mlx, void *win, int x0, int y0, int x1, int y1, int color)
-// {
-//     int steps;
-//     float dx = x1 - x0;
-//     float dy = y1 - y0;
-//     float x = x0;
-//     float y = y0;
-
-//     if (fabs(dx) > fabs(dy))
-//         steps = fabs(dx);
-//     else
-//         steps = fabs(dy);
-
-
-//     dx = dx / steps;
-//     dy = dy / steps;
-
-//     int i = 0;
-//     while(i <= steps)
-//     {
-//         mlx_pixel_put(mlx, win, round(x), round(y), color);
-//         x += dx;
-//         y += dy;
-//         i++;
-//     }
-// }
-
-// int draw_circle(t_data *data)
-// {
-// 	// (void)data;
-// 	int radius = 6;
-// 	mlx_clear_window(data->mlx, data->win);
-// 	for (int y1 = -radius; y1 <= radius; y1++)
-// 	{
-// 		for (int x1 = -radius; x1 <= radius; x1++)
-// 		{
-// 			if (x1 * x1 + y1 * y1 <= radius * radius)
-// 			{
-// 				if (!(x1+x < 0) || !(y1+y < 0) || (x1 > SCR_WIDTH) || (y1 > SCR_HEIGHT))
-// 				{
-// 					mlx_pixel_put(data->mlx, data->win, x1+x, y1+y, 0x00ff00);
-// 				}
-					
-// 			}
-// 		}
-// 	}
-// 	//for line direction
-// 	draw_line(data->mlx, data->win, x, y, x + sin(rotation_angele + rotation) * 100, y + cos(rotation_angele + rotation) * 100, 0xFF0000);
-	
-// 	printf("x = %d  y = %d  rotation = %f\n", x, y, rotation);
-// 	return 0;
-// }
-
 int	key_hook(int keycode, t_data *data)
 {
 	(void)data;
@@ -113,13 +60,13 @@ int	key_hook(int keycode, t_data *data)
 	}
 
 	if (keycode == W_KEY)
-		y -= MVT_SPD;
+		data->player.y += MVT_SPD;
 	if (keycode == S_KEY)
-		y += MVT_SPD;
+		data->player.y -= MVT_SPD;
 	if (keycode == A_KEY)
-		x -= MVT_SPD;
+		data->player.x -= MVT_SPD;
 	if (keycode == D_KEY)
-		x += MVT_SPD;
+		data->player.x += MVT_SPD;
 	if (keycode == LEFT_ARROW)
 		rotation -= 0.1;
 	if (keycode == RIGHT_ARROW)
@@ -133,9 +80,9 @@ int	key_hook(int keycode, t_data *data)
 int scene(t_data *data)
 {
 	t_circle circle;
-	circle.x = x;
-	circle.y = y;
-	circle.radius = 10;
+	circle.x = data->player.y;
+	circle.y = data->player.x;
+	circle.radius = 5;
 
 	t_line line;
 	line.x_start = x;
@@ -145,6 +92,7 @@ int scene(t_data *data)
 	
 	mlx_clear_window(data->mlx, data->win);
 
+	// t_square sq;
 	// int i = 0;
 	// int j;
 	// while(data->map[i])
@@ -152,8 +100,14 @@ int scene(t_data *data)
 	// 	j = 0;
 	// 	while(data->map[i][j])
 	// 	{
-	// 		if (data->map[i][j] == 'N')
-			
+	// 		if (data->map[i][j] == '1')
+	// 		{
+	// 			sq.size = 32;
+	// 			sq.x = j * 32;
+	// 			sq.y = i * 32;
+	// 			draw_square(data, sq, 0xFFFFFF);
+	// 		}
+	// 		j++;
 	// 	}
 	// 	i++;
 	// }
@@ -171,7 +125,8 @@ int scene(t_data *data)
 	// 	i++;
 	// }
 	
-	printf("%f %f\n", rotation, floor(rotation));
+	printf("%d %d\n",data->player.x, data->player.y);
+	// printf("%f %f\n", rotation, floor(rotation));
 	usleep(2000);
 	return 0;
 }
@@ -189,6 +144,24 @@ int	main(int ac, char **av)
 	data->win = mlx_new_window(data->mlx, SCR_WIDTH, SCR_HEIGHT, "cub3D");
 	data->map = mini_parsing(av[1]);
 
+	int i = 0;
+	int j;
+	while(data->map[i])
+	{
+		j = 0;
+		while(data->map[i][j])
+		{
+			if (data->map[i][j] == 'N')
+			{
+				data->player.x = i;
+				data->player.y = j;
+				break;
+			}
+			j++;
+		}
+		i++;
+	}
+	printf("yo %d %d\n", data->player.x, data->player.y);
 	// for (int i = 0; data->map[i]; i++)
 	// 	printf("%s\n", data->map[i]);
 
@@ -197,7 +170,7 @@ int	main(int ac, char **av)
 	// free(data->map);
 	// free(data);
 	// draw_circle(data);
-	mlx_hook(data->win, 2, 1L << 0, key_hook, &data);
+	mlx_hook(data->win, 2, 1L << 0, key_hook, data);
 	// mlx_key_hook(data->win, key_hook, data);
 	mlx_loop_hook(data->mlx, scene, data);
 	mlx_loop(data->mlx);

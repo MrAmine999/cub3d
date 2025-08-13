@@ -6,33 +6,11 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/09 11:53:27 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/09 16:08:57 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/13 11:58:09 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-
-/*
-this struct is used by draw_line(t_data *data, t_line line, int color),
-ofc because of norminette!
-
- - x_start   : X-coordinate of the line's start point
- - y_start   : Y-coordinate of the line's start point
- - x_finish  : X-coordinate of the line's end point
- - y_finish  : Y-coordinate of the line's end point
-
-the other variable is used in function (norminette ofc!).
-*/
-// typedef struct s_line
-// {
-// 	int		x_start;
-// 	int		y_start;
-// 	int		x_finish;
-// 	int		y_finish;
-// 	float	distance_x;
-// 	float	distance_y;
-// }	t_line;
 
 void	draw_line(t_data *data, t_line line, int color)
 {
@@ -63,21 +41,6 @@ void	draw_line(t_data *data, t_line line, int color)
 	}
 }
 
-/*
-this struct is used by draw_circle(t_data *data, t_circle circle, int color),
-ofc because of norminette!
-
- - x		: X-coordinate of the circle's center on the screen
- - y		: Y-coordinate of the circle's center on the screen
- - radius	: Radius (length) of the circle
-*/
-// typedef struct s_circle
-// {
-// 	int	x;
-// 	int	y;
-// 	int	radius;
-// }	t_circle;
-
 void	draw_circle(t_data *data, t_circle circle, int color)
 {
 	int	x1;
@@ -102,6 +65,41 @@ void	draw_circle(t_data *data, t_circle circle, int color)
 	}
 }
 
+void	draw_rectangle(t_data *data, t_rectangle rectangle, int color)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < rectangle.w)
+	{
+		j = 0;
+		while (j < rectangle.h)
+		{
+			mlx_pixel_put(data->mlx, data->win, rectangle.x + i, rectangle.y + j, color);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	draw_square(t_data *data, t_square square, int color)
+{
+	int i;
+	int j;
+
+	i = 0;
+	while (i < square.size)
+	{
+		j = 0;
+		while (j < square.size)
+		{
+			mlx_pixel_put(data->mlx, data->win, square.x + i, square.y + j, color);
+			j++;
+		}
+		i++;
+	}
+}
 
 // int scene(t_data *data)
 // {
@@ -118,6 +116,26 @@ void	draw_circle(t_data *data, t_circle circle, int color)
 
 // 	draw_line(data, line, 0x00FF00);
 // 	draw_circle(data, circle, 0xFF0000);
+// 	return 0;
+// }
+
+// int scene(t_data *data)
+// {
+// 	t_rectangle rect;
+
+// 	rect.x = 32;
+// 	rect.y = 32;
+// 	rect.h = 50;
+// 	rect.w = 500;
+	
+// 	draw_rectangle(data, rect, 0xFF0000);
+
+// 	t_square sq;
+// 	sq.size = 32;
+// 	sq.x = 100;
+// 	sq.y = 100;
+	
+// 	draw_square(data, sq, 0x00FF00);
 // 	return 0;
 // }
 
