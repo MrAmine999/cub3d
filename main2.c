@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 10:23:04 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/10 14:37:46 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/13 10:41:54 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,6 +144,19 @@ int scene(t_data *data)
 	line.y_finish = y + sin(ROTATION_ANG * rotation) * 100;
 	
 	mlx_clear_window(data->mlx, data->win);
+
+	// int i = 0;
+	// int j;
+	// while(data->map[i])
+	// {
+	// 	j = 0;
+	// 	while(data->map[i][j])
+	// 	{
+	// 		if (data->map[i][j] == 'N')
+			
+	// 	}
+	// 	i++;
+	// }
 	draw_circle(data, circle, 0x00FF00);
 	draw_line(data, line, 0xFF0000);
 	
