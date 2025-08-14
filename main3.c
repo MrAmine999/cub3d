@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 14:51:11 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/13 16:16:24 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/14 17:56:16 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,15 @@ int scene(t_data *data)
     draw_circle(data, circle, 0x00FF00);
     // printf("%d %d\n", circle.x, circle.y);
     draw_line(data, line, 0xFF0000);
+    line.x_finish = data->player->x + cos(data->player->rotation + M_PI / 6) * 100;
+	line.y_finish = data->player->y + sin(data->player->rotation + M_PI / 6) * 100;
+    draw_line(data, line, 0x0000FF);    
+    
+    line.x_finish = data->player->x + cos(data->player->rotation - M_PI / 6) * 100;
+	line.y_finish = data->player->y + sin(data->player->rotation - M_PI / 6) * 100;
+    draw_line(data, line, 0x00FFFF);
+
+    usleep(2000);
     return 0;
 }
 
