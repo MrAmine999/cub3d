@@ -1,6 +1,6 @@
 SRCS 		= get_next_line/get_next_line.c \
 			get_next_line/get_next_line_utils.c \
-			shapes.c main3.c
+			shapes2.c
 OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
 CC			= cc

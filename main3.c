@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 14:51:11 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/14 17:56:16 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/15 11:32:19 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,19 +97,24 @@ int	key_hook(int keycode, t_data *data)
 	return (0);
 }
 
+double deg_to_rad(double deg)
+{
+    return (deg * (M_PI / 180));
+}
+
 int scene(t_data *data)
 {
     // printf("%d %d %f\n", data->player->x, data->player->y, data->player->rotation);
     t_circle circle;
-	circle.x = data->player->x;
-	circle.y = data->player->y;
+	circle.x = data->player->x * 32;
+	circle.y = data->player->y * 32;
 	circle.radius = 10;
 
     t_line line;
-	line.x_start = data->player->x;
-	line.y_start = data->player->y;
-	line.x_finish = data->player->x + cos(data->player->rotation) * 100;
-	line.y_finish = data->player->y + sin(data->player->rotation) * 100;
+	line.x_start = data->player->x * 32;
+	line.y_start = data->player->y * 32;
+	line.x_finish = data->player->x * 32 + cos(data->player->rotation) * 100;
+	line.y_finish = data->player->y * 32 + sin(data->player->rotation) * 100;
     
     mlx_clear_window(data->mlx, data->win);
     // t_square sq;
@@ -129,14 +134,36 @@ int scene(t_data *data)
     
     draw_circle(data, circle, 0x00FF00);
     // printf("%d %d\n", circle.x, circle.y);
-    draw_line(data, line, 0xFF0000);
-    line.x_finish = data->player->x + cos(data->player->rotation + M_PI / 6) * 100;
-	line.y_finish = data->player->y + sin(data->player->rotation + M_PI / 6) * 100;
-    draw_line(data, line, 0x0000FF);    
+    // int i = 0;
+    double x = data->player->rotation - deg_to_rad(30);
+    double finish = data->player->rotation + deg_to_rad(30);
+    while (x < finish)
+    {
+        printf("%f\n", x);
+        line.x_finish = data->player->x * 32 + cos(x) * 100;
+	    line.y_finish = data->player->y * 32 + sin(x) * 100;
+        draw_line(data, line, 0xFF0000);
+        x += deg_to_rad(1);
+        // i++;
+    }
+    // i = 0;
+    // while (i < 30)
+    // {
+    //     line.x_finish = data->player->x + cos(data->player->rotation + deg_to_rad(i)) * 100;
+	//     line.y_finish = data->player->y + sin(data->player->rotation + deg_to_rad(i)) * 100;
+    //     draw_line(data, line, 0xFF0000);
+    //     i++;
+    // }
+    line.x_finish = data->player->x  * 32 + cos(data->player->rotation) * 100;
+	line.y_finish = data->player->y  * 32 + sin(data->player->rotation) * 100;
+    draw_line(data, line, 0xFFFFFF);
+    // line.x_finish = data->player->x + cos(data->player->rotation + M_PI / 6) * 100;
+	// line.y_finish = data->player->y + sin(data->player->rotation + M_PI / 6) * 100;
+    // draw_line(data, line, 0x0000FF);    
     
-    line.x_finish = data->player->x + cos(data->player->rotation - M_PI / 6) * 100;
-	line.y_finish = data->player->y + sin(data->player->rotation - M_PI / 6) * 100;
-    draw_line(data, line, 0x00FFFF);
+    // line.x_finish = data->player->x + cos(data->player->rotation - M_PI / 6) * 100;
+	// line.y_finish = data->player->y + sin(data->player->rotation - M_PI / 6) * 100;
+    // draw_line(data, line, 0x00FFFF);
 
     usleep(2000);
     return 0;

@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/13 14:58:10 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/15 12:04:21 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,18 +62,38 @@ typedef struct s_player
     double rotation;
 }   t_player;
 
+typedef struct	s_img
+{
+	void	*img;
+	char	*addr;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
+}				t_img;
+
 typedef struct s_data
 {
     void *mlx;
     void *win;
     char **map;
+    t_img img;
+
 	struct s_player *player;
 } t_data;
 
+// typedef struct	s_img
+// {
+// 	void	*img;
+// 	char	*addr;
+// 	int		bits_per_pixel;
+// 	int		line_length;
+// 	int		endian;
+// }				t_img;
+
 char	*get_next_line(int fd);
-void	draw_line(t_data *data, t_line line, int color);
-void	draw_circle(t_data *data, t_circle circle, int color);
-void	draw_rectangle(t_data *data, t_rectangle rectangle, int color);
-void	draw_square(t_data *data, t_square square, int color);
+// void	draw_line(t_data *data, t_line line, int color);
+// void	draw_circle(t_data *data, t_circle circle, int color);
+// void	draw_rectangle(t_data *data, t_rectangle rectangle, int color);
+// void	draw_square(t_data *data, t_square square, int color);
 
 #endif
