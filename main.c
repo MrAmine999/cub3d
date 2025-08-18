@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/18 17:41:03 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/18 23:45:52 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,18 @@ int	key_hook(int keycode, t_mlx *data)
 	(void)data;
 	if (keycode == ESC_KEY)
 	{
-		free_data(data);
+		// mlx_destroy_image(data->mlx, data->img->img);
 		mlx_destroy_window(data->mlx, data->win);
+		#ifdef __linux__
+		mlx_destroy_display(data->mlx);
+		#endif
+		free_data(data);
 		exit(0);
 	}
 
 	int x = floor(data->player->x / 32);
 	int y = floor(data->player->y / 32);
-	if (keycode == W_KEY && data->player->y - MVT_SPD > 0 && data->map[x][y - MVT_SPD] != '1')
+	if (keycode == W_KEY)
 	{
 		data->player->y -= MVT_SPD;
 	}
@@ -40,8 +44,10 @@ int	key_hook(int keycode, t_mlx *data)
 		data->player->rotation += deg_to_rad(10);
 	if (keycode == UP_ARROW)
 		data->player->rotation = 0;
-	
-	printf("x = %d y = %d  map %c\n", x, y, data->map[x][y]);
+
+	x = floor(data->player->x / 32);
+	y = floor(data->player->y / 32);
+	printf("x = %d y = %d   x= %d y= %d \n", x, y, data->player->x, data->player->y);
 	return (0);
 }
 
@@ -80,7 +86,7 @@ int scene(t_mlx *mlx)
 	
 	cr.x = mlx->player->x;
 	cr.y = mlx->player->y;
-	cr.radius = 60;
+	cr.radius = 10;
 	
 	// printf("%d %d\n", cr.x, cr.y);
 	draw_circle(mlx->img, cr, 0x00FF00);
@@ -103,6 +109,9 @@ int scene(t_mlx *mlx)
 	
 	
 	mlx_put_image_to_window(mlx->mlx, mlx->win, mlx->img->img, 0, 0);
+
+	mlx_destroy_image(mlx->mlx, mlx->img->img);
+	usleep(2000);
 	return 0;
 }
 
