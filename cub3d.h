@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/15 12:04:21 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/18 11:58:14 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include "libft/libft.h"
 # include "minilibx-linux/mlx.h"
 # include "shapes.h"
-#include <math.h>
+# include <math.h>
 
 #ifdef __APPLE__
 #define W_KEY 13
@@ -71,15 +71,16 @@ typedef struct	s_img
 	int		endian;
 }				t_img;
 
-typedef struct s_data
+typedef struct s_mlx
 {
     void *mlx;
     void *win;
     char **map;
-    t_img img;
+    
+    t_img *img;
 
-	struct s_player *player;
-} t_data;
+	t_player *player;
+} t_mlx;
 
 // typedef struct	s_img
 // {
@@ -90,7 +91,21 @@ typedef struct s_data
 // 	int		endian;
 // }				t_img;
 
+char **map_parsing(char *map_name);
+t_mlx *mini_parsing(char *av);
+void	free_data(t_mlx *mlx);
+
 char	*get_next_line(int fd);
+double	deg_to_rad(double deg);
+double	rad_to_deg(double rad);
+
+
+void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
+void	draw_line(t_img *img, t_line line, int color);
+void	draw_circle(t_img *img, t_circle circle, int color);
+void	draw_rectangle(t_img *img, t_rectangle rectangle, int color);
+void	draw_square(t_img *img, t_square square, int color);
+
 // void	draw_line(t_data *data, t_line line, int color);
 // void	draw_circle(t_data *data, t_circle circle, int color);
 // void	draw_rectangle(t_data *data, t_rectangle rectangle, int color);

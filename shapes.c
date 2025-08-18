@@ -1,18 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   shapes.c                                           :+:      :+:    :+:   */
+/*   shapes2.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/09 11:53:27 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/13 11:58:09 by monabati         ###   ########.fr       */
+/*   Created: 2025/08/15 11:48:13 by monabati          #+#    #+#             */
+/*   Updated: 2025/08/18 11:54:37 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	draw_line(t_data *data, t_line line, int color)
+void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
+{
+	char	*dst;
+
+	if (x < 0 || x >= SCR_WIDTH)
+		return;
+	if (y < 0 || y >= SCR_HEIGHT)
+		return;
+	dst = img->addr + (y * img->line_length + x * (img->bits_per_pixel / 8));
+	// fprintf(stderr, "x = %d y = %d\n", x, y);
+	*(unsigned int*)dst = color;
+}
+
+void	draw_line(t_img *img, t_line line, int color)
 {
 	int		steps;
 	float	x;
@@ -34,14 +47,14 @@ void	draw_line(t_data *data, t_line line, int color)
 	i = 0;
 	while (i <= steps)
 	{
-		mlx_pixel_put(data->mlx, data->win, round(x), round(y), color);
+		my_mlx_pixel_put(img, round(x), round(y), color);
 		x += line.distance_x;
 		y += line.distance_y;
 		i++;
 	}
 }
 
-void	draw_circle(t_data *data, t_circle circle, int color)
+void	draw_circle(t_img *img, t_circle circle, int color)
 {
 	int	x1;
 	int	y1;
@@ -54,10 +67,7 @@ void	draw_circle(t_data *data, t_circle circle, int color)
 		{
 			if (x1 * x1 + y1 * y1 <= circle.radius * circle.radius)
 			{
-				if (!(x1 + circle.x < 0) || !(y1 + circle.y < 0)
-					|| (x1 > SCR_WIDTH) || (y1 > SCR_HEIGHT))
-					mlx_pixel_put(data->mlx, data->win,
-						x1 + circle.x, y1 + circle.y, color);
+				my_mlx_pixel_put(img, x1 + circle.x, y1 + circle.y, color);
 			}
 			x1++;
 		}
@@ -65,7 +75,7 @@ void	draw_circle(t_data *data, t_circle circle, int color)
 	}
 }
 
-void	draw_rectangle(t_data *data, t_rectangle rectangle, int color)
+void	draw_rectangle(t_img *img, t_rectangle rectangle, int color)
 {
 	int	i;
 	int	j;
@@ -76,14 +86,14 @@ void	draw_rectangle(t_data *data, t_rectangle rectangle, int color)
 		j = 0;
 		while (j < rectangle.h)
 		{
-			mlx_pixel_put(data->mlx, data->win, rectangle.x + i, rectangle.y + j, color);
+			my_mlx_pixel_put(img, rectangle.x + i, rectangle.y + j, color);
 			j++;
 		}
 		i++;
 	}
 }
 
-void	draw_square(t_data *data, t_square square, int color)
+void	draw_square(t_img *img, t_square square, int color)
 {
 	int i;
 	int j;
@@ -94,72 +104,68 @@ void	draw_square(t_data *data, t_square square, int color)
 		j = 0;
 		while (j < square.size)
 		{
-			mlx_pixel_put(data->mlx, data->win, square.x + i, square.y + j, color);
+			my_mlx_pixel_put(img, square.x + i, square.y + j, color);
 			j++;
 		}
 		i++;
 	}
 }
 
-// int scene(t_data *data)
+// int micki_mouse(t_data *data)
 // {
-// 	t_line line;
-// 	line.x_start = 100;
-// 	line.y_start = 100;
-// 	line.x_finish = 500;
-// 	line.y_finish = 100;
+//     static long cl = 0x000000;
+    
+//     t_circle cr;
 
-// 	t_circle circle;
-// 	circle.x = 100;
-// 	circle.y = 100;
-// 	circle.radius = 5;
+//     cr.x = 200;
+//     cr.y = 200;
+//     cr.radius = 100;
 
-// 	draw_line(data, line, 0x00FF00);
-// 	draw_circle(data, circle, 0xFF0000);
-// 	return 0;
+//     draw_circle(&data->img, cr, cl);
+
+// 	cr.x = 100;
+//     cr.y = 100;
+//     cr.radius = 50;
+// 	draw_circle(&data->img, cr, cl);
+    
+// 	cr.x = 300;
+//     cr.y = 100;
+//     cr.radius = 50;
+// 	draw_circle(&data->img, cr, cl);
+
+// 	cr.x = 225;
+//     cr.y = 170;
+//     cr.radius = 20;
+// 	draw_circle(&data->img, cr, 0x000000);
+
+// 	cr.x = 170;
+//     cr.y = 170;
+//     cr.radius = 20;
+// 	draw_circle(&data->img, cr, 0x000000);
+	
+// 	mlx_clear_window(data->mlx, data->win);
+//     mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
+//     if (cl < 0xFFFFFF)
+//         cl += 1000;
+//     else
+//         cl = 0x000000;
+// 	printf("%lx\n", cl);
+// 	usleep(2000);
+//     return 0;
 // }
 
-// int scene(t_data *data)
+// int main()
 // {
-// 	t_rectangle rect;
+//     t_data data;
 
-// 	rect.x = 32;
-// 	rect.y = 32;
-// 	rect.h = 50;
-// 	rect.w = 500;
-	
-// 	draw_rectangle(data, rect, 0xFF0000);
+//     data.mlx = mlx_init();
+//     data.win = mlx_new_window(data.mlx, 400, 400, "test");
 
-// 	t_square sq;
-// 	sq.size = 32;
-// 	sq.x = 100;
-// 	sq.y = 100;
-	
-// 	draw_square(data, sq, 0x00FF00);
-// 	return 0;
-// }
+//     data.img.img = mlx_new_image(data.mlx, 400, 400);
+    
+//     data.img.addr = mlx_get_data_addr(data.img.img, &data.img.bits_per_pixel, &data.img.line_length, &data.img.endian);
+    
+//     mlx_loop_hook(data.mlx, micki_mouse, &data);
 
-// int	main()
-// {
-// 	// t_line line;
-// 	// line.x_start = 100;
-// 	// line.y_start = 100;
-// 	// line.x_finish = 500;
-// 	// line.y_finish = 100;
-
-// 	// t_circle circle;
-// 	// circle.x = 100;
-// 	// circle.y = 100;
-// 	// circle.radius = 5;
-
-// 	t_data data;
-// 	data.mlx = mlx_init();
-// 	data.win = mlx_new_window(data.mlx, SCR_WIDTH, SCR_HEIGHT, "test");
-
-
-// 	// draw_line(&data, line, 0x00FF00);
-// 	// draw_circle(&data, circle, 0xFF0000);
-// 	mlx_loop_hook(data.mlx, scene, &data);
-	
-// 	mlx_loop(data.mlx);
+//     mlx_loop(data.mlx);
 // }
