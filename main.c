@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/18 16:41:22 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/18 17:41:03 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,12 @@ int	key_hook(int keycode, t_mlx *data)
 		exit(0);
 	}
 
-	if (keycode == W_KEY)
+	int x = floor(data->player->x / 32);
+	int y = floor(data->player->y / 32);
+	if (keycode == W_KEY && data->player->y - MVT_SPD > 0 && data->map[x][y - MVT_SPD] != '1')
+	{
 		data->player->y -= MVT_SPD;
+	}
 	if (keycode == S_KEY)
 		data->player->y += MVT_SPD;
 	if (keycode == A_KEY)
@@ -37,6 +41,7 @@ int	key_hook(int keycode, t_mlx *data)
 	if (keycode == UP_ARROW)
 		data->player->rotation = 0;
 	
+	printf("x = %d y = %d  map %c\n", x, y, data->map[x][y]);
 	return (0);
 }
 
@@ -56,9 +61,9 @@ int scene(t_mlx *mlx)
 			{
 				t_square sq;
 
-				sq.size = 1;
-				sq.x = j * 1;
-				sq.y = i * 1;
+				sq.size = 32;
+				sq.x = j * 32;
+				sq.y = i * 32;
 				draw_square(mlx->img, sq, 0xFFFFFF);
 			}
 		}
@@ -75,7 +80,7 @@ int scene(t_mlx *mlx)
 	
 	cr.x = mlx->player->x;
 	cr.y = mlx->player->y;
-	cr.radius = 1;
+	cr.radius = 60;
 	
 	// printf("%d %d\n", cr.x, cr.y);
 	draw_circle(mlx->img, cr, 0x00FF00);
@@ -85,10 +90,10 @@ int scene(t_mlx *mlx)
 	{
 		ln.x_finish = mlx->player->x + cos(mlx->player->rotation - deg_to_rad(i)) * 100;
 		ln.y_finish = mlx->player->y + sin(mlx->player->rotation - deg_to_rad(i)) * 100;
-		draw_line(mlx->img, ln, 0x0000FF);
+		draw_line(mlx->img, ln, 0x0000FFFF);
 		ln.x_finish = mlx->player->x + cos(mlx->player->rotation + deg_to_rad(i)) * 100;
 		ln.y_finish = mlx->player->y + sin(mlx->player->rotation + deg_to_rad(i)) * 100;
-		draw_line(mlx->img, ln, 0x0000FF);
+		draw_line(mlx->img, ln, 0x0000FFFF);
 	}
 
 	// ln.x_finish = mlx->player->x + cos(mlx->player->rotation + deg_to_rad(30)) * 100;
