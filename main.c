@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/18 23:45:52 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/19 18:24:35 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,18 +26,39 @@ int	key_hook(int keycode, t_mlx *data)
 		exit(0);
 	}
 
-	int x = floor(data->player->x / 32);
-	int y = floor(data->player->y / 32);
-	if (keycode == W_KEY)
+// 	int map_x = (int)floor(data->player->x / 32);
+// int map_y = (int)floor(data->player->y / 32);
+
+// if (keycode == W_KEY && data->map[(int)floor((data->player->y - MVT_SPD) / 32)][map_x] != '1')
+//     data->player->y -= MVT_SPD;
+
+// if (keycode == S_KEY && data->map[(int)floor((data->player->y + MVT_SPD) / 32)][map_x] != '1')
+//     data->player->y += MVT_SPD;
+
+// if (keycode == A_KEY && data->map[map_y][(int)floor((data->player->x - MVT_SPD) / 32)] == '0')
+//     data->player->x -= MVT_SPD;
+
+// if (keycode == D_KEY && data->map[map_y][(int)floor((data->player->x + MVT_SPD) / 32)] == '0')
+//     data->player->x += MVT_SPD;
+
+	int x = (int)floor(data->player->x / 32);
+	int y = (int)floor(data->player->y / 32);
+	if (keycode == W_KEY && data->map[(int)floor((data->player->y - MVT_SPD) / 32)][x] != '1')
 	{
 		data->player->y -= MVT_SPD;
 	}
-	if (keycode == S_KEY)
+	if (keycode == S_KEY && data->map[(int)floor((data->player->y + MVT_SPD) / 32)][x] != '1')
+	{
 		data->player->y += MVT_SPD;
-	if (keycode == A_KEY)
+	}
+	if (keycode == A_KEY && data->map[y][(int)floor((data->player->x - MVT_SPD) / 32)] == '0')
+	{
 		data->player->x -= MVT_SPD;
-	if (keycode == D_KEY)
+	}
+	if (keycode == D_KEY && data->map[y][(int)floor((data->player->x + MVT_SPD) / 32)] == '0')
+	{
 		data->player->x += MVT_SPD;
+	}
 	if (keycode == LEFT_ARROW)
 		data->player->rotation -= deg_to_rad(10);
 	if (keycode == RIGHT_ARROW)
@@ -45,9 +66,9 @@ int	key_hook(int keycode, t_mlx *data)
 	if (keycode == UP_ARROW)
 		data->player->rotation = 0;
 
-	x = floor(data->player->x / 32);
-	y = floor(data->player->y / 32);
-	printf("x = %d y = %d   x= %d y= %d \n", x, y, data->player->x, data->player->y);
+	// x = floor(data->player->x / 32);
+	// y = floor(data->player->y / 32);
+	// printf("x = %d y = %d   x= %d y= %d   '%c' %c\n", x, y, data->player->x, data->player->y, data->map[x][y], data->map[x][(int)floor((data->player->y + MVT_SPD) / 32)]);
 	return (0);
 }
 
@@ -86,7 +107,7 @@ int scene(t_mlx *mlx)
 	
 	cr.x = mlx->player->x;
 	cr.y = mlx->player->y;
-	cr.radius = 10;
+	cr.radius = 5;
 	
 	// printf("%d %d\n", cr.x, cr.y);
 	draw_circle(mlx->img, cr, 0x00FF00);

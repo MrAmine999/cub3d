@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:03:17 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/18 23:35:00 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/19 21:04:44 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ t_mlx *mini_parsing(char *av)
 		{
 			if (mlx->map[i][j] == 'E' || mlx->map[i][j] == 'S' || mlx->map[i][j] == 'W' || mlx->map[i][j] == 'N')
 			{
-				mlx->player->x = (j * 32) + 16;
-				mlx->player->y = (i * 32) + 16;
+				mlx->player->x = (j * 32);
+				mlx->player->y = (i * 32);
 				if (mlx->map[i][j] == 'E')
 					mlx->player->rotation = deg_to_rad(0);
 				else if (mlx->map[i][j] == 'S')
@@ -79,6 +79,7 @@ t_mlx *mini_parsing(char *av)
 					mlx->player->rotation = deg_to_rad(180);
 				else if (mlx->map[i][j] == 'N')
 					mlx->player->rotation = deg_to_rad(270);
+				mlx->map[i][j] = '0';
 				break;
 			}
 			j++;
