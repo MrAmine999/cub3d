@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/18 23:42:40 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/22 17:13:00 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,14 +46,18 @@
 
 #define SCR_WIDTH  1280
 #define SCR_HEIGHT 720
-#define MVT_SPD 10
+#define MVT_SPD 1
+#define FOV 60
+#define ROT_ANG 1
 
+//to delete later
+#define TILE_SIZE 64
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846264338327950288
 #endif
 
-#define ROTATION_ANG (M_PI / 2)
+// #define ROTATION_ANG (M_PI / 2)
 
 typedef struct s_player
 {
@@ -76,6 +80,8 @@ typedef struct s_mlx
     void *mlx;
     void *win;
     char **map;
+    int map_x_max;
+    int map_y_max;
     
     t_img *img;
 
@@ -105,6 +111,7 @@ void	draw_line(t_img *img, t_line line, int color);
 void	draw_circle(t_img *img, t_circle circle, int color);
 void	draw_rectangle(t_img *img, t_rectangle rectangle, int color);
 void	draw_square(t_img *img, t_square square, int color);
+void	draw_empty_square(t_img *img, t_square square, int color);
 
 // void	draw_line(t_data *data, t_line line, int color);
 // void	draw_circle(t_data *data, t_circle circle, int color);

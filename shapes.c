@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   shapes2.c                                          :+:      :+:    :+:   */
+/*   shapes.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 11:48:13 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/18 11:54:37 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/20 15:19:03 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,50 @@ void	draw_square(t_img *img, t_square square, int color)
 	}
 }
 
+void	draw_empty_square(t_img *img, t_square square, int color)
+{
+	int i;
+	int j;
+
+	i = 0;
+	while (i < square.size)
+	{
+		j = 0;
+		while (j < square.size)
+		{
+			if (i == 0 || i == square.size -1 || j == 0 || j == square.size -1)
+			my_mlx_pixel_put(img, square.x + i, square.y + j, color);
+			j++;
+		}
+		i++;
+	}
+}
+
+
+// int main()
+// {
+// 	void *mlx = mlx_init();
+// 	void *win = mlx_new_window(mlx, 400, 400, "test");
+// 	t_img img;
+// 	img.img = mlx_new_image(mlx, 400, 400);
+// 	img.addr = mlx_get_data_addr(img.img, &img.bits_per_pixel, &img.line_length, &img.endian);
+	
+// 	t_square sq;
+// 	sq.size = 32;
+// 	sq.x = 0;
+// 	sq.y = 0;
+// 	draw_empty_square(&img, sq, 0xFFFFFF);
+
+// 	sq.x = 32;
+// 	sq.y = 0;
+// 	draw_empty_square(&img, sq, 0xFFFFFF);
+// 	sq.x = 64;
+// 	sq.y = 0;
+// 	draw_empty_square(&img, sq, 0xFFFFFF);
+// 	mlx_put_image_to_window(mlx, win, img.img, 0, 0);
+
+// 	mlx_loop(mlx);
+// }
 // int micki_mouse(t_data *data)
 // {
 //     static long cl = 0x000000;

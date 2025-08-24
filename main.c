@@ -6,15 +6,31 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/19 18:24:35 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/23 23:36:11 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+//normalize deg
+double normalize_deg(double angle)
+{
+    angle = fmod(angle, 360.0);
+    if (angle < 0)
+        angle += 360.0;
+    return angle;
+}
+
+double normalize_rad(double angle)
+{
+    angle = fmod(angle, 2.0 * M_PI);
+    if (angle < 0)
+        angle += 2.0 * M_PI;
+    return angle;
+}
+
 int	key_hook(int keycode, t_mlx *data)
 {
-	(void)data;
 	if (keycode == ESC_KEY)
 	{
 		// mlx_destroy_image(data->mlx, data->img->img);
@@ -26,49 +42,34 @@ int	key_hook(int keycode, t_mlx *data)
 		exit(0);
 	}
 
-// 	int map_x = (int)floor(data->player->x / 32);
-// int map_y = (int)floor(data->player->y / 32);
 
-// if (keycode == W_KEY && data->map[(int)floor((data->player->y - MVT_SPD) / 32)][map_x] != '1')
-//     data->player->y -= MVT_SPD;
 
-// if (keycode == S_KEY && data->map[(int)floor((data->player->y + MVT_SPD) / 32)][map_x] != '1')
-//     data->player->y += MVT_SPD;
-
-// if (keycode == A_KEY && data->map[map_y][(int)floor((data->player->x - MVT_SPD) / 32)] == '0')
-//     data->player->x -= MVT_SPD;
-
-// if (keycode == D_KEY && data->map[map_y][(int)floor((data->player->x + MVT_SPD) / 32)] == '0')
-//     data->player->x += MVT_SPD;
-
-	int x = (int)floor(data->player->x / 32);
-	int y = (int)floor(data->player->y / 32);
-	if (keycode == W_KEY && data->map[(int)floor((data->player->y - MVT_SPD) / 32)][x] != '1')
+	int x = (int)floor(data->player->x / TILE_SIZE);
+	int y = (int)floor(data->player->y / TILE_SIZE);
+	if (keycode == W_KEY && data->map[(int)floor((data->player->y - MVT_SPD) / TILE_SIZE)][x] != '1')
 	{
 		data->player->y -= MVT_SPD;
 	}
-	if (keycode == S_KEY && data->map[(int)floor((data->player->y + MVT_SPD) / 32)][x] != '1')
+	if (keycode == S_KEY && data->map[(int)floor((data->player->y + MVT_SPD) / TILE_SIZE)][x] != '1')
 	{
 		data->player->y += MVT_SPD;
 	}
-	if (keycode == A_KEY && data->map[y][(int)floor((data->player->x - MVT_SPD) / 32)] == '0')
+	if (keycode == A_KEY && data->map[y][(int)floor((data->player->x - MVT_SPD) / TILE_SIZE)] == '0')
 	{
 		data->player->x -= MVT_SPD;
 	}
-	if (keycode == D_KEY && data->map[y][(int)floor((data->player->x + MVT_SPD) / 32)] == '0')
+	if (keycode == D_KEY && data->map[y][(int)floor((data->player->x + MVT_SPD) / TILE_SIZE)] == '0')
 	{
 		data->player->x += MVT_SPD;
 	}
 	if (keycode == LEFT_ARROW)
-		data->player->rotation -= deg_to_rad(10);
+		data->player->rotation = normalize_rad(data->player->rotation - deg_to_rad(ROT_ANG));
 	if (keycode == RIGHT_ARROW)
-		data->player->rotation += deg_to_rad(10);
+		data->player->rotation = normalize_rad(data->player->rotation + deg_to_rad(ROT_ANG));
 	if (keycode == UP_ARROW)
 		data->player->rotation = 0;
 
-	// x = floor(data->player->x / 32);
-	// y = floor(data->player->y / 32);
-	// printf("x = %d y = %d   x= %d y= %d   '%c' %c\n", x, y, data->player->x, data->player->y, data->map[x][y], data->map[x][(int)floor((data->player->y + MVT_SPD) / 32)]);
+	
 	return (0);
 }
 
@@ -79,59 +80,129 @@ int scene(t_mlx *mlx)
 	if (!mlx->img->addr)
 		exit(42);
 	
-
+	t_square sq;
 	for(int i = 0; mlx->map[i]; i++)
 	{
 		for(int j = 0; mlx->map[i][j]; j++)
 		{
 			if (mlx->map[i][j] == '1')
 			{
-				t_square sq;
-
-				sq.size = 32;
-				sq.x = j * 32;
-				sq.y = i * 32;
+				sq.size = TILE_SIZE;
+				sq.x = j * TILE_SIZE;
+				sq.y = i * TILE_SIZE;
 				draw_square(mlx->img, sq, 0xFFFFFF);
 			}
 		}
 	}
-	
-	t_line ln;
 
-	ln.x_start = mlx->player->x;
-	ln.y_start = mlx->player->y;
-	ln.x_finish = mlx->player->x + cos(mlx->player->rotation) * 100;
-	ln.y_finish = mlx->player->y + sin(mlx->player->rotation) * 100;
+	for(int i = 0; mlx->map[i]; i++)
+	{
+		for(int j = 0; mlx->map[i][j]; j++)
+		{
+			sq.x = j * TILE_SIZE;
+			sq.y = i * TILE_SIZE;
+			draw_empty_square(mlx->img, sq, 0xFFFFFF);
+		}
+	}
+	
+	// t_line ln;
+
+	// ln.x_start = mlx->player->x;
+	// ln.y_start = mlx->player->y;
+	// ln.x_finish = mlx->player->x + cos(mlx->player->rotation) * 100;
+	// ln.y_finish = mlx->player->y + sin(mlx->player->rotation) * 100;
 
 	t_circle cr;
 	
 	cr.x = mlx->player->x;
 	cr.y = mlx->player->y;
-	cr.radius = 5;
+	cr.radius = 3;
 	
-	// printf("%d %d\n", cr.x, cr.y);
+	
 	draw_circle(mlx->img, cr, 0x00FF00);
+	// draw_line(mlx->img, ln, 0xFF0000);
+
+	
+	// for (int i = -(FOV / 2); i <= FOV / 2; i++)
+	// {
+	// 	ln.x_finish = mlx->player->x + cos(mlx->player->rotation - deg_to_rad(i)) * 100;
+	// 	ln.y_finish = mlx->player->y + sin(mlx->player->rotation - deg_to_rad(i)) * 100;
+	// 	draw_line(mlx->img, ln, 0x0000FFFF);
+	// 	// ln.x_finish = mlx->player->x + cos(mlx->player->rotation + deg_to_rad(i)) * 100;
+	// 	// ln.y_finish = mlx->player->y + sin(mlx->player->rotation + deg_to_rad(i)) * 100;
+	// 	// draw_line(mlx->img, ln, 0x0000FFFF);
+	// }
+
+	
+	//this part from chatgpt ofc to calculate horizontal hit
+	double y_intercept;
+	double x_intercept;
+	
+	t_line ln;
+	
+	if (rad_to_deg(mlx->player->rotation) != 90 && rad_to_deg(mlx->player->rotation) != 270)
+	{
+		
+		if (fabs(tan(mlx->player->rotation)) > 1e-6)
+		{
+			// Facing up
+			if (sin(mlx->player->rotation) < 0)
+			y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE;
+			// Facing down
+			else
+			y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
+			
+			x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(mlx->player->rotation);
+		}
+		else
+		{
+			//tmp handle for 0 && 180 degs
+			fprintf(stderr, "%f not defined!\n",rad_to_deg(mlx->player->rotation));
+			x_intercept = mlx->player->x + cos(mlx->player->rotation) * 100;
+			y_intercept = mlx->player->y + sin(mlx->player->rotation) * 100;
+		}
+
+		// finish here
+	}
+	else {
+		fprintf(stderr, "%f not defined!\n",rad_to_deg(mlx->player->rotation));
+		x_intercept = mlx->player->x + cos(mlx->player->rotation) * 100;
+		y_intercept = mlx->player->y + sin(mlx->player->rotation) * 100;
+	}
+	
+	
+	// printf("%f   (x %f  |  y %f)\n", sin(mlx->player->rotation), x_intercept / TILE_SIZE, y_intercept / TILE_SIZE);
+	
+	// printf("%f  %f \n", rad_to_deg(mlx->player->rotation), tan(mlx->player->rotation));
+
+	printf("hit at (x= %f  |y= %f)\n", x_intercept, y_intercept);
+	
+	//this part suck
+	// if (((int)floor(x_intercept / 32) <= mlx->map_x_max)
+	// 	&& ((int)floor(x_intercept / 32) >= 0)
+	// 	&& ((int)floor(y_intercept / 32) <= mlx->map_y_max)
+	// 	&& ((int)floor(y_intercept / 32) >= 0))
+	// {
+	// 	printf("%c in range (x = %d y = %d)\n", mlx->map[(int)floor(x_intercept / 32)][(int)floor(y_intercept / 32)], (int)floor(x_intercept / 32), (int)floor(y_intercept / 32));
+	// }
+	// else
+	// 	printf("%d %d\n", (int)floor(x_intercept), (int)floor(y_intercept));
+	
+	ln.x_start = mlx->player->x;
+	ln.y_start = mlx->player->y;
+	ln.x_finish = floor(x_intercept);
+	ln.y_finish = floor(y_intercept);
 	draw_line(mlx->img, ln, 0xFF0000);
 
-	for (int i = 1; i <= 30; i++)
-	{
-		ln.x_finish = mlx->player->x + cos(mlx->player->rotation - deg_to_rad(i)) * 100;
-		ln.y_finish = mlx->player->y + sin(mlx->player->rotation - deg_to_rad(i)) * 100;
-		draw_line(mlx->img, ln, 0x0000FFFF);
-		ln.x_finish = mlx->player->x + cos(mlx->player->rotation + deg_to_rad(i)) * 100;
-		ln.y_finish = mlx->player->y + sin(mlx->player->rotation + deg_to_rad(i)) * 100;
-		draw_line(mlx->img, ln, 0x0000FFFF);
-	}
-
-	// ln.x_finish = mlx->player->x + cos(mlx->player->rotation + deg_to_rad(30)) * 100;
-	// ln.y_finish = mlx->player->y + sin(mlx->player->rotation + deg_to_rad(30)) * 100;
-	// draw_line(mlx->img, ln, 0x0000FF);
-	
+	// printf("%f\n", rad_to_deg(mlx->player->rotation));
+	// printf("%f  --> %f\n", rad_to_deg(mlx->player->rotation), normalize_deg(rad_to_deg(mlx->player->rotation)));
 	
 	
 	mlx_put_image_to_window(mlx->mlx, mlx->win, mlx->img->img, 0, 0);
 
 	mlx_destroy_image(mlx->mlx, mlx->img->img);
+
+
 	usleep(2000);
 	return 0;
 }
