@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/23 23:36:11 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/25 17:19:03 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	key_hook(int keycode, t_mlx *data)
 	{
 		// mlx_destroy_image(data->mlx, data->img->img);
 		mlx_destroy_window(data->mlx, data->win);
-		#ifdef __linux__
+		#ifdef __linux__ //to change to a if condition
 		mlx_destroy_display(data->mlx);
 		#endif
 		free_data(data);
@@ -71,6 +71,65 @@ int	key_hook(int keycode, t_mlx *data)
 
 	
 	return (0);
+}
+
+void find_horizontal_inter(t_mlx *mlx, int *x, int *y)
+{
+	double y_intercept;
+	double x_intercept;
+
+
+	if (sin(mlx->player->rotation) < 0)
+	{
+		printf("1\n");
+		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE - 1e-6;
+	}
+	else if (sin(mlx->player->rotation) > 0)
+	{
+		printf("2\n");
+		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
+	}
+	else
+		y_intercept = -1;
+
+	if (fabs(tan(mlx->player->rotation)) > 1e-6)
+		x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(mlx->player->rotation);
+	else
+		x_intercept = -1;
+	
+	if (x_intercept < 0 || x_intercept > mlx->map_x_max * TILE_SIZE)
+		x_intercept = -1;
+	else
+	{
+		int x1 = (int) x_intercept;
+		int y1 = (int) y_intercept;
+		if (x1 / TILE_SIZE <= mlx->map_x_max && y1 / TILE_SIZE <= mlx->map_y_max)
+		{
+			if (mlx->map[y1 / TILE_SIZE][x1 / TILE_SIZE] == '1')
+			{
+				printf("\001\x1b[33m\002HITTT!!!\n\001\x1b[0m\002");
+			}
+			printf("map == %c\n", mlx->map[y1 / TILE_SIZE][x1 / TILE_SIZE]);
+		}
+		printf("x = %d  y = %d\n", x1 / TILE_SIZE, y1 / TILE_SIZE);
+	}
+
+	
+	int y_step;
+	int x_step;
+	
+	if (sin(mlx->player->rotation) < 0)
+		y_step = -TILE_SIZE;
+	else
+		y_step = TILE_SIZE;
+	
+	x_step = TILE_SIZE / tan(mlx->player->rotation);
+	
+	printf("x_step %d  y_step %d\n", x_step/TILE_SIZE, y_step/TILE_SIZE);
+	
+	*x = (int)x_intercept;
+	*y = (int)y_intercept;
+	printf("find_horizontal_inter   x = %f | y = %f\n", x_intercept, y_intercept);
 }
 
 int scene(t_mlx *mlx)
@@ -135,47 +194,54 @@ int scene(t_mlx *mlx)
 
 	
 	//this part from chatgpt ofc to calculate horizontal hit
-	double y_intercept;
-	double x_intercept;
+	// double y_intercept;
+	// double x_intercept;
 	
-	t_line ln;
+	// t_line ln;
 	
-	if (rad_to_deg(mlx->player->rotation) != 90 && rad_to_deg(mlx->player->rotation) != 270)
-	{
+	// if (rad_to_deg(mlx->player->rotation) != 90 && rad_to_deg(mlx->player->rotation) != 270)
+	// {
 		
-		if (fabs(tan(mlx->player->rotation)) > 1e-6)
-		{
-			// Facing up
-			if (sin(mlx->player->rotation) < 0)
-			y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE;
-			// Facing down
-			else
-			y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
+	// 	if (fabs(tan(mlx->player->rotation)) > 1e-6)
+	// 	{
+	// 		// Facing up
+	// 		if (sin(mlx->player->rotation) < 0)
+	// 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE;
+	// 		// Facing down
+	// 		else
+	// 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
 			
-			x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(mlx->player->rotation);
-		}
-		else
-		{
-			//tmp handle for 0 && 180 degs
-			fprintf(stderr, "%f not defined!\n",rad_to_deg(mlx->player->rotation));
-			x_intercept = mlx->player->x + cos(mlx->player->rotation) * 100;
-			y_intercept = mlx->player->y + sin(mlx->player->rotation) * 100;
-		}
+	// 		x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(mlx->player->rotation);
+	// 	}
+	// 	else
+	// 	{
+	// 		//tmp handle for 0 && 180 degs
+	// 		fprintf(stderr, "%f not defined!\n",rad_to_deg(mlx->player->rotation));
+	// 		x_intercept = mlx->player->x + cos(mlx->player->rotation) * 100;
+	// 		y_intercept = mlx->player->y + sin(mlx->player->rotation) * 100;
+	// 	}
 
-		// finish here
-	}
-	else {
-		fprintf(stderr, "%f not defined!\n",rad_to_deg(mlx->player->rotation));
-		x_intercept = mlx->player->x + cos(mlx->player->rotation) * 100;
-		y_intercept = mlx->player->y + sin(mlx->player->rotation) * 100;
-	}
+	// 	// finish here
+	// }
+	// else {
+	// 	fprintf(stderr, "%f not defined!\n",rad_to_deg(mlx->player->rotation));
+	// 	x_intercept = mlx->player->x + cos(mlx->player->rotation) * 100;
+	// 	y_intercept = mlx->player->y + sin(mlx->player->rotation) * 100;
+	// }
 	
 	
 	// printf("%f   (x %f  |  y %f)\n", sin(mlx->player->rotation), x_intercept / TILE_SIZE, y_intercept / TILE_SIZE);
 	
 	// printf("%f  %f \n", rad_to_deg(mlx->player->rotation), tan(mlx->player->rotation));
 
-	printf("hit at (x= %f  |y= %f)\n", x_intercept, y_intercept);
+	// printf("hit at (x= %f  |y= %f)\n", x_intercept, y_intercept);
+	int x9,y9;
+	find_horizontal_inter(mlx, &x9, &y9);
+	if (x9 == -1 || y9 == -1)
+	{
+		x9 = mlx->player->x + cos(mlx->player->rotation) * 20;
+		y9 = mlx->player->y + sin(mlx->player->rotation) * 20;
+	}
 	
 	//this part suck
 	// if (((int)floor(x_intercept / 32) <= mlx->map_x_max)
@@ -187,11 +253,12 @@ int scene(t_mlx *mlx)
 	// }
 	// else
 	// 	printf("%d %d\n", (int)floor(x_intercept), (int)floor(y_intercept));
+	t_line ln;
 	
 	ln.x_start = mlx->player->x;
 	ln.y_start = mlx->player->y;
-	ln.x_finish = floor(x_intercept);
-	ln.y_finish = floor(y_intercept);
+	ln.x_finish = x9;
+	ln.y_finish = y9;
 	draw_line(mlx->img, ln, 0xFF0000);
 
 	// printf("%f\n", rad_to_deg(mlx->player->rotation));

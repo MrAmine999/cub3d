@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:03:17 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/22 15:51:46 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/25 15:21:10 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,13 +72,13 @@ t_mlx *mini_parsing(char *av)
 				mlx->player->x = (j * TILE_SIZE);
 				mlx->player->y = (i * TILE_SIZE);
 				if (mlx->map[i][j] == 'E')
-					mlx->player->rotation = deg_to_rad(0);
+					mlx->player->rotation = deg_to_rad(1);
 				else if (mlx->map[i][j] == 'S')
-					mlx->player->rotation = deg_to_rad(90);
+					mlx->player->rotation = deg_to_rad(91);
 				else if (mlx->map[i][j] == 'W')
-					mlx->player->rotation = deg_to_rad(180);
+					mlx->player->rotation = deg_to_rad(181);
 				else if (mlx->map[i][j] == 'N')
-					mlx->player->rotation = deg_to_rad(270);
+					mlx->player->rotation = deg_to_rad(271);
 				mlx->map[i][j] = '0';
 				break;
 			}
@@ -88,14 +88,14 @@ t_mlx *mini_parsing(char *av)
 	}
 	
 	// to add map_x_max && map_y_max
-	int x_max = 0;
-	int y_max;
-	while(mlx->map[x_max])
+	int y_max = 0;
+	int x_max;
+	while(mlx->map[y_max])
 	{
-		y_max = 0;
-		while(mlx->map[x_max][y_max])
-			y_max++;
-		x_max++;
+		x_max = 0;
+		while(mlx->map[y_max][x_max])
+			x_max++;
+		y_max++;
 	}
 	mlx->map_x_max = x_max;
 	mlx->map_y_max = y_max;
