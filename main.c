@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/25 17:19:03 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/25 22:55:56 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,8 @@ int	key_hook(int keycode, t_mlx *data)
 	{
 		// mlx_destroy_image(data->mlx, data->img->img);
 		mlx_destroy_window(data->mlx, data->win);
-		#ifdef __linux__ //to change to a if condition
-		mlx_destroy_display(data->mlx);
-		#endif
+		if (IS_LINUX)
+			mlx_destroy_display(data->mlx);
 		free_data(data);
 		exit(0);
 	}
@@ -107,7 +106,7 @@ void find_horizontal_inter(t_mlx *mlx, int *x, int *y)
 		{
 			if (mlx->map[y1 / TILE_SIZE][x1 / TILE_SIZE] == '1')
 			{
-				printf("\001\x1b[33m\002HITTT!!!\n\001\x1b[0m\002");
+				printf("\001\x1b[33m\002HITTT!!! in x = %d  y = %d\n\001\x1b[0m\002", x1 / TILE_SIZE, y1 / TILE_SIZE);
 			}
 			printf("map == %c\n", mlx->map[y1 / TILE_SIZE][x1 / TILE_SIZE]);
 		}

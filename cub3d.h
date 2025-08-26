@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/25 16:31:28 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/25 22:55:38 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 #define DOWN_ARROW 125
 #define LEFT_ARROW 123
 #define RIGHT_ARROW 124
+#define IS_LINUX 0
 
 #elif __linux__
 #define W_KEY 119
@@ -42,6 +43,8 @@
 #define DOWN_ARROW 65364
 #define LEFT_ARROW 65361
 #define RIGHT_ARROW 65363
+#define IS_LINUX 1
+
 #endif
 
 #define SCR_WIDTH  1280

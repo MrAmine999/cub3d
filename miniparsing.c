@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:03:17 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/25 15:21:10 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/25 21:15:34 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,16 +69,16 @@ t_mlx *mini_parsing(char *av)
 		{
 			if (mlx->map[i][j] == 'E' || mlx->map[i][j] == 'S' || mlx->map[i][j] == 'W' || mlx->map[i][j] == 'N')
 			{
-				mlx->player->x = (j * TILE_SIZE);
-				mlx->player->y = (i * TILE_SIZE);
+				mlx->player->x = (j * TILE_SIZE) + TILE_SIZE / 2;
+				mlx->player->y = (i * TILE_SIZE) + TILE_SIZE / 2;
 				if (mlx->map[i][j] == 'E')
-					mlx->player->rotation = deg_to_rad(1);
+					mlx->player->rotation = deg_to_rad(0);
 				else if (mlx->map[i][j] == 'S')
-					mlx->player->rotation = deg_to_rad(91);
+					mlx->player->rotation = deg_to_rad(90);
 				else if (mlx->map[i][j] == 'W')
-					mlx->player->rotation = deg_to_rad(181);
+					mlx->player->rotation = deg_to_rad(180);
 				else if (mlx->map[i][j] == 'N')
-					mlx->player->rotation = deg_to_rad(271);
+					mlx->player->rotation = deg_to_rad(270);
 				mlx->map[i][j] = '0';
 				break;
 			}
