@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/25 22:55:38 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/27 14:15:53 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@
 #define ROT_ANG 1
 
 //to delete later
-#define TILE_SIZE 64
+#define TILE_SIZE 32
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846264338327950288
@@ -100,14 +100,17 @@ typedef struct s_mlx
 // 	int		endian;
 // }				t_img;
 
-char **map_parsing(char *map_name);
-t_mlx *mini_parsing(char *av);
+char	**map_parsing(char *map_name);
+t_mlx	*mini_parsing(char *av);
+int		key_hook(int keycode, t_mlx *data);
 void	free_data(t_mlx *mlx);
 
 char	*get_next_line(int fd);
 double	deg_to_rad(double deg);
 double	rad_to_deg(double rad);
 
+double normalize_deg(double angle);
+double normalize_rad(double angle);
 
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	draw_line(t_img *img, t_line line, int color);
@@ -115,6 +118,11 @@ void	draw_circle(t_img *img, t_circle circle, int color);
 void	draw_rectangle(t_img *img, t_rectangle rectangle, int color);
 void	draw_square(t_img *img, t_square square, int color);
 void	draw_empty_square(t_img *img, t_square square, int color);
+
+// void find_horizontal_hit(t_mlx *mlx, int *x, int *y);
+void find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y);
+void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y);
+int check_wall_hit(t_mlx *mlx, double x, double y);
 
 // void	draw_line(t_data *data, t_line line, int color);
 // void	draw_circle(t_data *data, t_circle circle, int color);

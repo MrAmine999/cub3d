@@ -6,69 +6,27 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 09:57:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/25 22:55:56 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/27 10:33:56 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-//normalize deg
-double normalize_deg(double angle)
+int check_wall_hit(t_mlx *mlx, double x, double y)
 {
-    angle = fmod(angle, 360.0);
-    if (angle < 0)
-        angle += 360.0;
-    return angle;
-}
+	int x_map;
+	int y_map;
 
-double normalize_rad(double angle)
-{
-    angle = fmod(angle, 2.0 * M_PI);
-    if (angle < 0)
-        angle += 2.0 * M_PI;
-    return angle;
-}
-
-int	key_hook(int keycode, t_mlx *data)
-{
-	if (keycode == ESC_KEY)
-	{
-		// mlx_destroy_image(data->mlx, data->img->img);
-		mlx_destroy_window(data->mlx, data->win);
-		if (IS_LINUX)
-			mlx_destroy_display(data->mlx);
-		free_data(data);
-		exit(0);
-	}
-
-
-
-	int x = (int)floor(data->player->x / TILE_SIZE);
-	int y = (int)floor(data->player->y / TILE_SIZE);
-	if (keycode == W_KEY && data->map[(int)floor((data->player->y - MVT_SPD) / TILE_SIZE)][x] != '1')
-	{
-		data->player->y -= MVT_SPD;
-	}
-	if (keycode == S_KEY && data->map[(int)floor((data->player->y + MVT_SPD) / TILE_SIZE)][x] != '1')
-	{
-		data->player->y += MVT_SPD;
-	}
-	if (keycode == A_KEY && data->map[y][(int)floor((data->player->x - MVT_SPD) / TILE_SIZE)] == '0')
-	{
-		data->player->x -= MVT_SPD;
-	}
-	if (keycode == D_KEY && data->map[y][(int)floor((data->player->x + MVT_SPD) / TILE_SIZE)] == '0')
-	{
-		data->player->x += MVT_SPD;
-	}
-	if (keycode == LEFT_ARROW)
-		data->player->rotation = normalize_rad(data->player->rotation - deg_to_rad(ROT_ANG));
-	if (keycode == RIGHT_ARROW)
-		data->player->rotation = normalize_rad(data->player->rotation + deg_to_rad(ROT_ANG));
-	if (keycode == UP_ARROW)
-		data->player->rotation = 0;
-
+	x_map = (int)x;
+	y_map = (int)y;
 	
+	if (x_map / TILE_SIZE <= mlx->map_x_max && x_map >= 0
+		&& y_map / TILE_SIZE <= mlx->map_y_max && y_map >= 0)
+	{
+		if (mlx->map[y_map / TILE_SIZE][x_map / TILE_SIZE] == '1')
+			return (printf("\001\x1b[33m\002HITTT!!! in x = %d  y = %d\n\001\x1b[0m\002", x_map / TILE_SIZE, y_map /TILE_SIZE)
+					,(1));
+	}
 	return (0);
 }
 
@@ -80,51 +38,49 @@ void find_horizontal_inter(t_mlx *mlx, int *x, int *y)
 
 	if (sin(mlx->player->rotation) < 0)
 	{
-		printf("1\n");
 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE - 1e-6;
 	}
 	else if (sin(mlx->player->rotation) > 0)
 	{
-		printf("2\n");
 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
 	}
-	else
-		y_intercept = -1;
+	else //is sin(angle) == 0 >>> angle is 0 or 180 (360?)
+	{
+		*x = -1;
+		*y = -1;
+		printf("\001\x1b[34m\002sin(%f) == 0\n\001\x1b[0m\002", mlx->player->rotation);
+		return ;
+	}
 
 	if (fabs(tan(mlx->player->rotation)) > 1e-6)
 		x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(mlx->player->rotation);
 	else
-		x_intercept = -1;
-	
-	if (x_intercept < 0 || x_intercept > mlx->map_x_max * TILE_SIZE)
-		x_intercept = -1;
-	else
 	{
-		int x1 = (int) x_intercept;
-		int y1 = (int) y_intercept;
-		if (x1 / TILE_SIZE <= mlx->map_x_max && y1 / TILE_SIZE <= mlx->map_y_max)
-		{
-			if (mlx->map[y1 / TILE_SIZE][x1 / TILE_SIZE] == '1')
-			{
-				printf("\001\x1b[33m\002HITTT!!! in x = %d  y = %d\n\001\x1b[0m\002", x1 / TILE_SIZE, y1 / TILE_SIZE);
-			}
-			printf("map == %c\n", mlx->map[y1 / TILE_SIZE][x1 / TILE_SIZE]);
-		}
-		printf("x = %d  y = %d\n", x1 / TILE_SIZE, y1 / TILE_SIZE);
+		*x = -1;
+		*y = -1;
+		return ;
 	}
+	
+	check_wall_hit(mlx, x_intercept, y_intercept);
 
 	
-	int y_step;
-	int x_step;
+	// double x_step;
+	double y_step;
 	
 	if (sin(mlx->player->rotation) < 0)
 		y_step = -TILE_SIZE;
 	else
 		y_step = TILE_SIZE;
 	
-	x_step = TILE_SIZE / tan(mlx->player->rotation);
+	printf("\001\x1b[31m\002 y_step = %f\n\001\x1b[0m\002", y_step);
+	// if (sin(mlx->player->rotation) < 0)
+	// 	y_step = -TILE_SIZE;
+	// else
+	// 	y_step = TILE_SIZE;
 	
-	printf("x_step %d  y_step %d\n", x_step/TILE_SIZE, y_step/TILE_SIZE);
+	// x_step = TILE_SIZE / tan(mlx->player->rotation);
+	
+	// printf("x_step %d  y_step %d\n", x_step/TILE_SIZE, y_step/TILE_SIZE);
 	
 	*x = (int)x_intercept;
 	*y = (int)y_intercept;

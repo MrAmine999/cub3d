@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 11:48:13 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/20 15:19:03 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/27 11:41:55 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	draw_line(t_img *img, t_line line, int color)
 	i = 0;
 	while (i <= steps)
 	{
-		my_mlx_pixel_put(img, round(x), round(y), color);
+		my_mlx_pixel_put(img, (int)round(x), (int)round(y), color);
 		x += line.distance_x;
 		y += line.distance_y;
 		i++;
