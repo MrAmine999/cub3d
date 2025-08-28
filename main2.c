@@ -9,11 +9,14 @@ int check_wall_hit(t_mlx *mlx, double x, double y)
 	y_map = (int)y;
 	
 	if (x_map / TILE_SIZE <= mlx->map_x_max && x_map >= 0
-		&& y_map / TILE_SIZE <= mlx->map_y_max && y_map >= 0)
+		&& y_map / TILE_SIZE < mlx->map_y_max && y_map >= 0)
 	{
+		printf("cheking x = %d & y = %d     %d  %d\n", x_map / TILE_SIZE, y_map / TILE_SIZE,  mlx->map_x_max, mlx->map_y_max);
 		if (mlx->map[y_map / TILE_SIZE][x_map / TILE_SIZE] == '1')
-			return (printf("\001\x1b[33m\002HITTT!!! in x = %d  y = %d\n\001\x1b[0m\002", x_map / TILE_SIZE, y_map /TILE_SIZE)
-					,(1));
+		{
+			printf("\001\x1b[33m\002HITTT!!! in x = %d  y = %d\n\001\x1b[0m\002", x_map / TILE_SIZE, y_map /TILE_SIZE);
+			return (1);
+		}
 	}
 	return (0);
 }
@@ -150,7 +153,7 @@ int scene(t_mlx *mlx)
 
 
 
-	int x9,y9;
+	int x9,y9,x8,y8;
 	t_line ln;
 	ln.x_start = mlx->player->x;
 	ln.y_start = mlx->player->y;
@@ -168,13 +171,31 @@ int scene(t_mlx *mlx)
     // int i = -(FOV / 2);
     // while (i < FOV / 2)
     // {
-        // find_horizontal_hit(mlx, mlx->player->rotation, &x9, &y9);
+        find_horizontal_hit(mlx, mlx->player->rotation, &x8, &y8);
 
         find_vertical_hit(mlx, mlx->player->rotation, &x9, &y9);
+		
+		int xxx = sqrt(x8 * x8 + y8 * y8);
+		int yyy = sqrt(x9 * x9 + y9 * y9);
 
-	    ln.x_finish = x9;
-	    ln.y_finish = y9;
-        printf("x%d y%d\n", x9, y9);
+		if (x8 == -1 && x9 == -1 && y8 == -1 && y9 == -1)
+		{
+			printf("error\n");
+			exit(1);
+		}
+
+		if (xxx < yyy && (x8 != -1 || y8 != -1)) // to fix
+		{
+			ln.x_finish = x8;
+			ln.y_finish = y8;
+		}
+		else if (xxx > yyy && (x9 != -1 || y9 != -1))
+		{
+			ln.x_finish = x9;
+			ln.y_finish = y9;
+		}
+	    
+        // printf("x%d y%d\n", x9, y9);
 	    draw_line(mlx->img, ln, 0xFF0000);
     //     i++;
     // }

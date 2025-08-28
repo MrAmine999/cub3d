@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 14:08:58 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/27 16:02:13 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/27 22:57:43 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,9 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 	(void)y;
 	double	x_intercept;
 	double	y_intercept;
-	// double	x_step;
-	// double	y_step;
+	double	x_step;
+	double	y_step;
 
-	// double deg = rad_to_deg(angle);
 
 	if (fabs(cos(angle)) < 1e-6)
 	{
@@ -43,8 +42,37 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 
 	y_intercept = mlx->player->y + (x_intercept - mlx->player->x) * tan(angle);
 	
-		
-	*x = x_intercept;
-	*y = y_intercept;
-	// printf("ver >> %f\n", x_intercept / TILE_SIZE); 
+	if (check_wall_hit(mlx, x_intercept, y_intercept) == 1)
+	{
+		*x = x_intercept;
+		*y = y_intercept;
+		return;
+	}
+	
+	if (cos(angle) < 0)
+		x_step = -TILE_SIZE;
+	else
+		x_step = TILE_SIZE;
+	
+	y_step = TILE_SIZE * tan(angle);
+	
+	if ((sin(angle) < 0 && y_step > 0) || (sin(angle) > 0 && y_step < 0))
+	{
+		y_step = -y_step;
+	}
+
+	x_intercept += x_step;
+	y_intercept += y_step;
+	while (1)
+    {
+        if (check_wall_hit(mlx, x_intercept, y_intercept)                                                           // !!
+            || (int)x_intercept/TILE_SIZE > mlx->map_x_max || x_intercept < 0 //need to do ((int)x_intercept/TILE_SIZE >= mlx->map_x_max)
+            || ((int)y_intercept/TILE_SIZE > mlx->map_y_max) || x_intercept < 0)
+            break;
+        x_intercept += x_step;
+        y_intercept += y_step;
+    }
+	
+	*x = (int)x_intercept;
+	*y = (int)y_intercept;
 }

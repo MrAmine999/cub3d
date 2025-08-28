@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 13:26:21 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/27 14:24:33 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/27 22:47:52 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,7 +145,7 @@ void find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y)
 
     //to fix sign
     // if cos is positif so it facing right (and ves ver ca) but the step is negatif so need to change sign!!
-    if ((cos(mlx->player->rotation) < 0 && x_step > 0) || (cos(mlx->player->rotation) > 0 && x_step < 0))
+    if ((cos(angle) < 0 && x_step > 0) || (cos(angle) > 0 && x_step < 0))
     {
         x_step = -x_step;
     }
