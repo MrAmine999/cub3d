@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/29 10:31:55 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/29 16:05:45 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,12 @@
 
 #define SCR_WIDTH  1280
 #define SCR_HEIGHT 720
-#define MVT_SPD 1
+#define MVT_SPD 10
 #define FOV 60
 #define ROT_ANG 1
 
 //to delete later
-#define TILE_SIZE 32
+#define TILE_SIZE 64
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846264338327950288
@@ -91,19 +91,33 @@ typedef struct s_mlx
 	t_player *player;
 } t_mlx;
 
-// typedef struct	s_img
-// {
-// 	void	*img;
-// 	char	*addr;
-// 	int		bits_per_pixel;
-// 	int		line_length;
-// 	int		endian;
-// }				t_img;
+typedef struct s_ray_cast
+{
+	int	x_hor; // x coordinate for horizontal ray
+	int	y_hor; // y coordinate for horizontal ray
+
+	int	x_ver; // x coordinate for vertical ray
+	int	y_ver; // y coordinate for vertical ray
+
+	double	hor_dx; // horizontal distance along x-axis
+	double	hor_dy; // horizontal distance along y-axis
+	double	hor_dr; // total horizontal ray distance
+
+	double	ver_dx; // vertical distance along x-axis
+	double	ver_dy; // vertical distance along y-axis
+	double	ver_dr; // total vertical ray distance
+
+	int hor_ray; // hor_dr to int type
+	int ver_ray; // ver_dr to int type
+
+}	t_ray_cast;
 
 char	**map_parsing(char *map_name);
 t_mlx	*mini_parsing(char *av);
 int		key_hook(int keycode, t_mlx *data);
 void	free_data(t_mlx *mlx);
+
+void	free_game_data(t_mlx *mlx);
 
 char	*get_next_line(int fd);
 double	deg_to_rad(double deg);
@@ -123,6 +137,7 @@ void	draw_empty_square(t_img *img, t_square square, int color);
 void find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y);
 void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y);
 int check_wall_hit(t_mlx *mlx, double x, double y);
+void ray_casting(t_mlx *mlx, double angle, int *x, int *y);
 
 // void	draw_line(t_data *data, t_line line, int color);
 // void	draw_circle(t_data *data, t_circle circle, int color);

@@ -5,9 +5,8 @@ SRCS 		= get_next_line/get_next_line.c \
 			miniparsing.c \
 			key_hook.c \
 			normalize_deg_rad.c \
-			horizontal_hit.c \
-			vertical_hit.c \
-			main2.c
+			raycasting.c \
+			main.c
 OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
 CC			= cc

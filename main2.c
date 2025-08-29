@@ -1,115 +1,5 @@
 #include "cub3d.h"
 
-int check_wall_hit(t_mlx *mlx, double x, double y)
-{
-	int x_map;
-	int y_map;
-
-	x_map = (int)x;
-	y_map = (int)y;
-	
-	if (x_map / TILE_SIZE <= mlx->map_x_max && x_map >= 0
-		&& y_map / TILE_SIZE < mlx->map_y_max && y_map >= 0)
-	{
-		printf("cheking x = %d & y = %d     %d  %d\n", x_map / TILE_SIZE, y_map / TILE_SIZE,  mlx->map_x_max, mlx->map_y_max);
-		if (mlx->map[y_map / TILE_SIZE][x_map / TILE_SIZE] == '1')
-		{
-			printf("\001\x1b[33m\002HITTT!!! in x = %d  y = %d\n\001\x1b[0m\002", x_map / TILE_SIZE, y_map /TILE_SIZE);
-			return (1);
-		}
-	}
-	return (0);
-}
-
-// void find_horizontal_inter(t_mlx *mlx, int *x, int *y)
-// {
-// 	double y_intercept;
-// 	double x_intercept;
-
-
-// 	if (sin(mlx->player->rotation) < 0)
-// 	{
-// 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE - 1e-6;
-// 	}
-// 	else if (sin(mlx->player->rotation) > 0)
-// 	{
-// 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
-// 	}
-// 	else //is sin(angle) == 0 >>> angle is 0 or 180 (360?)
-// 	{
-// 		*x = -1;
-// 		*y = -1;
-// 		printf("\001\x1b[34m\002sin(%f) == 0\n\001\x1b[0m\002", mlx->player->rotation);
-// 		return ;
-// 	}
-
-// 	if (fabs(tan(mlx->player->rotation)) > 1e-6)
-// 		x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(mlx->player->rotation);
-// 	else
-// 	{
-// 		*x = -1;
-// 		*y = -1;
-// 		return ;
-// 	}
-	
-// 	if (check_wall_hit(mlx, x_intercept, y_intercept) == 1)
-//     {
-//         *x = (int)x_intercept;
-// 	    *y = (int)y_intercept;
-//         return ;
-//     }
-
-	
-// 	double x_step;
-// 	double y_step;
-	
-// 	if (sin(mlx->player->rotation) < 0)
-// 		y_step = -TILE_SIZE;
-// 	else
-// 		y_step = TILE_SIZE;
-    
-//     x_step = TILE_SIZE / tan(mlx->player->rotation);
-
-//     if (sin(mlx->player->rotation) < 0)
-//         x_step = -x_step;
-    
-//     //to fix sign
-//     // if cos is positif so it facing right (and ves ver ca) but the step is negatif so need to change sign!!
-//     if ((cos(mlx->player->rotation) < 0 && x_step > 0) || (cos(mlx->player->rotation) > 0 && x_step < 0))
-//     {
-//         x_step = -x_step;
-//     }
-
-    
-	
-// 	// printf("\001\x1b[31m\002next check x_step = %f  |  y_step = %f\n\001\x1b[0m\002", x_intercept + x_step, y_intercept + y_step);
-
-//     x_intercept += x_step;
-//     y_intercept += y_step;
-//     while (1)
-//     {
-//         if (check_wall_hit(mlx, x_intercept, y_intercept)
-//             || (int)x_intercept/TILE_SIZE > mlx->map_x_max || x_intercept < 0
-//             || ((int)y_intercept/TILE_SIZE > mlx->map_y_max) || x_intercept < 0)
-//             break;
-//         x_intercept += x_step;
-//         y_intercept += y_step;
-//         printf("increament x= %f y= %f\n", x_intercept, y_intercept);
-//     }
-    
-//     t_circle crr;
-//     crr.radius = 3;
-//     crr.x = (int)x_intercept;
-//     crr.y = (int)y_intercept;
-
-//     draw_circle(mlx->img, crr, 0x0000FF);
-	
-
-	
-// 	*x = (int)x_intercept;
-// 	*y = (int)y_intercept;
-// }
-
 int scene(t_mlx *mlx)
 {
 	mlx->img->img = mlx_new_image(mlx->mlx, SCR_WIDTH, SCR_HEIGHT);
@@ -144,7 +34,7 @@ int scene(t_mlx *mlx)
 	// }
 
 
-	t_circle cr;
+	t_circle cr;//player
 	
 	cr.x = mlx->player->x;
 	cr.y = mlx->player->y;
@@ -228,48 +118,6 @@ int scene(t_mlx *mlx)
 			exit(1);
 		}
 
-
-		// if (xxx < yyy && (x8 != -1 || y8 != -1)) // to fix
-		// {
-		// 	ln.x_finish = x8;
-		// 	ln.y_finish = y8;
-		// }
-		// else if (xxx > yyy && (x9 != -1 || y9 != -1))
-		// {
-		// 	ln.x_finish = x9;
-		// 	ln.y_finish = y9;
-		// }
-	    
-        // printf("x%d y%d\n", x9, y9);
-		// ln.x_finish = x8;
-		// ln.y_finish = y8;
-	    // draw_line(mlx->img, ln, 0xFF0000);
-
-		// for (double f = 0; f < 360; f += 0.01)
-		// {
-		// 	find_horizontal_hit(mlx, mlx->player->rotation + deg_to_rad(f), &x9, &y9);
-
-		// 	ln.x_finish = x9;
-		// 	ln.y_finish = y9;
-	    // 	draw_line(mlx->img, ln, 0x0000FF);
-		// }
-
-    //     i++;
-    // }
-
-	// if (x9 == -1 || y9 == -1)
-	// {
-	// 	x9 = mlx->player->x + cos(mlx->player->rotation) * 20;
-	// 	y9 = mlx->player->y + sin(mlx->player->rotation) * 20;
-	// }
-
-
-
-    // find_vertical_hit(mlx, mlx->player->rotation, &x9, &y9);
-    
-
-
-
 	mlx_put_image_to_window(mlx->mlx, mlx->win, mlx->img->img, 0, 0);
 	mlx_destroy_image(mlx->mlx, mlx->img->img);
 
@@ -311,3 +159,81 @@ int main(int ac, char **av)
 	mlx_loop(mlx->mlx);
 	
 }
+
+// typedef struct s_ray_cast
+// {
+// 	double	x_hor; // x coordinate for horizontal ray
+// 	double	y_hor; // y coordinate for horizontal ray
+
+// 	double	x_ver; // x coordinate for vertical ray
+// 	double	y_ver; // y coordinate for vertical ray
+
+// 	double	hor_dx; // horizontal distance along x-axis
+// 	double	hor_dy; // horizontal distance along y-axis
+// 	double	hor_dr; // total horizontal ray distance
+
+// 	double	ver_dx; // vertical distance along x-axis
+// 	double	ver_dy; // vertical distance along y-axis
+// 	double	ver_dr; // total vertical ray distance
+
+// 	int hor_ray; // hor_dr to int type
+// 	int ver_ray; // ver_dr to int type
+
+// }	t_ray_cast;
+
+// void ray_casting(t_mlx *mlx, double angle, int *x, int *y)
+// {
+// 	t_ray_cast *ray_cast;
+
+// 	ray_cast = malloc(sizeof(t_ray_cast));
+// 	if (!ray_cast)
+// 	{
+// 		free_game_data(mlx);
+// 		exit(1);
+// 	}
+
+// 	find_horizontal_hit(mlx, angle, &ray_cast->x_hor, &ray_cast->y_hor);
+// 	find_vertical_hit(mlx, angle, &ray_cast->x_ver, &ray_cast->y_ver);
+
+// 	ray_cast->hor_dx = ray_cast->x_hor - mlx->player->x;
+// 	ray_cast->hor_dy = ray_cast->y_hor - mlx->player->y;
+// 	ray_cast->hor_dr = sqrt(pow(ray_cast->hor_dx, 2) + pow(ray_cast->hor_dy, 2));
+
+// 	ray_cast->ver_dx = ray_cast->x_ver - mlx->player->x;
+// 	ray_cast->ver_dy = ray_cast->y_ver - mlx->player->y;
+// 	ray_cast->ver_dr = sqrt(pow(ray_cast->ver_dx, 2) + pow(ray_cast->ver_dy, 2));
+
+// 	ray_cast->hor_ray = (int)ray_cast->hor_dr;
+// 	ray_cast->ver_ray = (int)ray_cast->ver_dr;
+
+// 	if (ray_cast->x_hor == -1 && ray_cast->y_hor == -1)
+// 	{
+// 		*x = ray_cast->x_ver;
+// 		*y = ray_cast->y_ver;
+// 		return;
+// 	}
+// 	else if (ray_cast->x_ver == -1 && ray_cast->y_ver == -1)
+// 	{
+// 		*x = ray_cast->x_hor;
+// 		*y = ray_cast->y_hor;
+// 		return;
+// 	}
+// 	else if (ray_cast->hor_ray > ray_cast->ver_ray)
+// 	{
+// 		*x = ray_cast->x_ver;
+// 		*y = ray_cast->y_ver;
+// 		return;
+// 	}
+// 	else if (ray_cast->hor_ray < ray_cast->ver_ray)
+// 	{
+// 		*x = ray_cast->x_hor;
+// 		*y = ray_cast->y_hor;
+// 		return;
+// 	}
+// 	else
+// 	{
+// 		free_game_data(mlx);
+// 		write(2, "an error has been occure!\n", 26);
+// 		exit(1);
+// 	}
+// }

@@ -6,21 +6,27 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:10:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/27 10:10:42 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/29 15:27:23 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+//msg to me: you can exit from here you just need to send exit code!
+void	free_game_data(t_mlx *mlx)
+{
+	mlx_destroy_window(mlx->mlx, mlx->win);
+	if (IS_LINUX)
+		mlx_destroy_display(mlx->mlx);
+	free_data(mlx);
+}
 
 int	key_hook(int keycode, t_mlx *data)
 {
 	if (keycode == ESC_KEY)
 	{
 		// mlx_destroy_image(data->mlx, data->img->img);
-		mlx_destroy_window(data->mlx, data->win);
-		if (IS_LINUX)
-			mlx_destroy_display(data->mlx);
-		free_data(data);
+		free_game_data(data);
 		exit(0);
 	}
 
