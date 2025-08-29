@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/29 17:08:26 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/29 18:04:07 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,12 @@ int scene(t_mlx *mlx)
 	ln.x_start = mlx->player->x;
 	ln.y_start = mlx->player->y;
 
-	for(double f = -FOV/2; f < FOV/2; f += 1)
+	for(double f = -FOV/2; f <= 0; f += 0.1)
 	{
-		ray_casting(mlx, mlx->player->rotation + f, &ln.x_finish, &ln.y_finish);
-		
+		ray_casting(mlx, mlx->player->rotation + deg_to_rad(f), &ln.x_finish, &ln.y_finish);
+		draw_line(mlx->img, ln, 0xFF0000);
+
+		ray_casting(mlx, mlx->player->rotation - deg_to_rad(f), &ln.x_finish, &ln.y_finish);
 		draw_line(mlx->img, ln, 0xFF0000);
 	}
 
