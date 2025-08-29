@@ -133,15 +133,15 @@ int scene(t_mlx *mlx)
 	}
 
     //draw grid (empty square!)
-	for(int i = 0; mlx->map[i]; i++)
-	{
-		for(int j = 0; mlx->map[i][j]; j++)
-		{
-			sq.x = j * TILE_SIZE;
-			sq.y = i * TILE_SIZE;
-			draw_empty_square(mlx->img, sq, 0xFFFFFF);
-		}
-	}
+	// for(int i = 0; mlx->map[i]; i++)
+	// {
+	// 	for(int j = 0; mlx->map[i][j]; j++)
+	// 	{
+	// 		sq.x = j * TILE_SIZE;
+	// 		sq.y = i * TILE_SIZE;
+	// 		draw_empty_square(mlx->img, sq, 0xFFFFFF);
+	// 	}
+	// }
 
 
 	t_circle cr;
@@ -175,28 +175,85 @@ int scene(t_mlx *mlx)
 
         find_vertical_hit(mlx, mlx->player->rotation, &x9, &y9);
 		
-		int xxx = sqrt(x8 * x8 + y8 * y8);
-		int yyy = sqrt(x9 * x9 + y9 * y9);
-
 		if (x8 == -1 && x9 == -1 && y8 == -1 && y9 == -1)
 		{
 			printf("error\n");
 			exit(1);
 		}
 
-		if (xxx < yyy && (x8 != -1 || y8 != -1)) // to fix
-		{
-			ln.x_finish = x8;
-			ln.y_finish = y8;
-		}
-		else if (xxx > yyy && (x9 != -1 || y9 != -1))
+		double x_x = x8 - mlx->player->x;
+		double y_x = y8 - mlx->player->y;
+		double dis_x = sqrt(x_x * x_x + y_x * y_x);
+
+		double x_y = x9 - mlx->player->x;
+		double y_y = y9 - mlx->player->y;
+		double dis_y = sqrt(x_y * x_y + y_y * y_y);
+
+		int hhh = (int)dis_x;
+		int vvv = (int)dis_y;
+
+		if (x8 == -1 && y8 == -1)
 		{
 			ln.x_finish = x9;
 			ln.y_finish = y9;
+	    	draw_line(mlx->img, ln, 0xFF0000);
 		}
+		else if (x9 == -1 && y9 == -1)
+		{
+			ln.x_finish = x8;
+			ln.y_finish = y8;
+	    	draw_line(mlx->img, ln, 0xFF0000);
+		}
+		else if (hhh > vvv)
+		{
+			ln.x_finish = x9;
+			ln.y_finish = y9;
+	    	draw_line(mlx->img, ln, 0xFF0000);
+		}
+		else if (hhh < vvv)
+		{
+			ln.x_finish = x8;
+			ln.y_finish = y8;
+	    	draw_line(mlx->img, ln, 0xFF0000);
+		}
+		else if (hhh == vvv)
+		{
+			ln.x_finish = x8;
+			ln.y_finish = y8;
+	    	draw_line(mlx->img, ln, 0xFF0000);
+		}
+		else
+		{
+			printf("error!\n");
+			exit(1);
+		}
+
+
+		// if (xxx < yyy && (x8 != -1 || y8 != -1)) // to fix
+		// {
+		// 	ln.x_finish = x8;
+		// 	ln.y_finish = y8;
+		// }
+		// else if (xxx > yyy && (x9 != -1 || y9 != -1))
+		// {
+		// 	ln.x_finish = x9;
+		// 	ln.y_finish = y9;
+		// }
 	    
         // printf("x%d y%d\n", x9, y9);
-	    draw_line(mlx->img, ln, 0xFF0000);
+		// ln.x_finish = x8;
+		// ln.y_finish = y8;
+	    // draw_line(mlx->img, ln, 0xFF0000);
+
+		// for (double f = 0; f < 360; f += 0.01)
+		// {
+		// 	find_horizontal_hit(mlx, mlx->player->rotation + deg_to_rad(f), &x9, &y9);
+
+		// 	ln.x_finish = x9;
+		// 	ln.y_finish = y9;
+	    // 	draw_line(mlx->img, ln, 0x0000FF);
+		// }
+
     //     i++;
     // }
 
