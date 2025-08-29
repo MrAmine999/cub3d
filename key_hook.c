@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:10:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/29 15:27:23 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/29 16:47:44 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ int	key_hook(int keycode, t_mlx *data)
 {
 	if (keycode == ESC_KEY)
 	{
-		// mlx_destroy_image(data->mlx, data->img->img);
 		free_game_data(data);
 		exit(0);
 	}
