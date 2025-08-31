@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/31 18:36:02 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/31 21:40:57 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@
 #define SCR_HEIGHT 720
 #define MVT_SPD 10
 #define FOV 60
-#define ROT_ANG 1
+#define ROT_ANG 10
 
 //to delete later
 #define TILE_SIZE 32
