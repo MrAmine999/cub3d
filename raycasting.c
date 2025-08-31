@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 14:39:02 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/29 16:46:57 by monabati         ###   ########.fr       */
+/*   Updated: 2025/08/29 20:19:10 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void	find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y)
 		y_intercept = floor(mlx->player->y / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
 	else
 	{
-		(1) && (*x = -1), (*y = -1);
+		(*x = -1), (*y = -1);
 		return ;
 	}
 	if (fabs(tan(angle)) > 1e-6)
@@ -80,16 +80,16 @@ void	find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y)
 			+ (y_intercept - mlx->player->y) / tan(angle);
 	else
 	{
-		(1) && (*x = -1), (*y = -1);
+		(*x = -1), (*y = -1);
 		return ;
 	}
 	if (check_wall_hit(mlx, x_intercept, y_intercept) == 1)
 	{
-		(1) && (*x = (int)x_intercept), (*y = (int)y_intercept);
+		(*x = (int)x_intercept), (*y = (int)y_intercept);
 		return ;
 	}
 	find_horizontal_hit2(mlx, angle, &x_intercept, &y_intercept);
-	(1) && (*x = (int)x_intercept), (*y = (int)y_intercept);
+	(*x = (int)x_intercept), (*y = (int)y_intercept);
 }
 
 static void	find_vertical_hit2(t_mlx *mlx, double angle, double *x_intercept,
@@ -131,7 +131,7 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 
 	if (fabs(cos(angle)) < 1e-6)
 	{
-		(1) && (*x = -1), (*y = -1);
+		(*x = -1), (*y = -1);
 		return ;
 	}
 	if (cos(angle) < 0)
@@ -140,13 +140,13 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 		x_intercept = floor(mlx->player->x / TILE_SIZE) * TILE_SIZE + TILE_SIZE;
 	else
 	{
-		(1) && (*x = -1), (*y = -1);
+		(*x = -1), (*y = -1);
 		return ;
 	}
 	y_intercept = mlx->player->y + (x_intercept - mlx->player->x) * tan(angle);
 	if (check_wall_hit(mlx, x_intercept, y_intercept) == 1)
 	{
-		(1) && (*x = x_intercept), (*y = y_intercept);
+		(*x = x_intercept), (*y = y_intercept);
 		return ;
 	}
 	
