@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/01 18:33:05 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/01 22:04:31 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@
 #define SCR_HEIGHT 1080
 #define MVT_SPD 10
 #define FOV 60
-#define ROT_ANG 1
+#define ROT_ANG 10
 
 //to delete later
 #define TILE_SIZE 64
@@ -123,8 +123,8 @@ char	*get_next_line(int fd);
 double	deg_to_rad(double deg);
 double	rad_to_deg(double rad);
 
-double normalize_deg(double angle);
-double normalize_rad(double angle);
+double	normalize_deg(double angle);
+double	normalize_rad(double angle);
 
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void	draw_line(t_img *img, t_line line, int color);
@@ -133,11 +133,9 @@ void	draw_rectangle(t_img *img, t_rectangle rectangle, int color);
 void	draw_square(t_img *img, t_square square, int color);
 void	draw_empty_square(t_img *img, t_square square, int color);
 
-// void find_horizontal_hit(t_mlx *mlx, int *x, int *y);
-void find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y);
+void	find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y);
 void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y);
-// int check_wall_hit(t_mlx *mlx, double x, double y);
-void ray_casting(t_mlx *mlx, double angle, int *x, int *y);
+void	ray_casting(t_mlx *mlx, double angle, int *x, int *y);
 
 // void	draw_line(t_data *data, t_line line, int color);
 // void	draw_circle(t_data *data, t_circle circle, int color);

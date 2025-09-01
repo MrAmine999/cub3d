@@ -31,6 +31,7 @@ endif
 
 
 all: libmlx $(LIBFT) $(NAME)
+	@echo "\n\e[33mif you run cub3d in linux with valgrind it will be laggy !!!\n\e[0m"
 
 libmlx:
 	@$(MAKE) -C $(LIBMLX)
