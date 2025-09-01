@@ -5,6 +5,8 @@ SRCS 		= get_next_line/get_next_line.c \
 			miniparsing.c \
 			key_hook.c \
 			normalize_deg_rad.c \
+			ray_horizontal_hit.c \
+			ray_vertical_hit.c \
 			raycasting.c \
 			main.c
 OBJS		= $(SRCS:.c=.o)

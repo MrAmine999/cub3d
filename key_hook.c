@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:10:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/31 18:59:40 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/01 14:54:11 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	wasd_move(t_mlx *mlx, int keycode)
 	if (check_keycode(keycode, &dx, &dy) == -1)
 		return (-1);
 	i = 0;
-	while (i <= MVT_SPD)
+	while (i < MVT_SPD)
 	{
 		px = (int)((mlx->player->x + (i * dx)) / TILE_SIZE);
 		py = (int)((mlx->player->y + (i * dy)) / TILE_SIZE);

@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/31 22:09:46 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:04:22 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,14 +47,14 @@
 
 #endif
 
-#define SCR_WIDTH  1280
-#define SCR_HEIGHT 720
+#define SCR_WIDTH  1920
+#define SCR_HEIGHT 1080
 #define MVT_SPD 10
 #define FOV 60
-#define ROT_ANG 10
+#define ROT_ANG 1
 
 //to delete later
-#define TILE_SIZE 32
+#define TILE_SIZE 64
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846264338327950288
@@ -136,7 +136,7 @@ void	draw_empty_square(t_img *img, t_square square, int color);
 // void find_horizontal_hit(t_mlx *mlx, int *x, int *y);
 void find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y);
 void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y);
-int check_wall_hit(t_mlx *mlx, double x, double y);
+// int check_wall_hit(t_mlx *mlx, double x, double y);
 void ray_casting(t_mlx *mlx, double angle, int *x, int *y);
 
 // void	draw_line(t_data *data, t_line line, int color);
