@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   vertical_hit.c                                     :+:      :+:    :+:   */
+/*   ray_vertical_hit.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 11:54:18 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/01 15:31:31 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/02 21:58:06 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,13 +86,21 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 	y_intercept = mlx->player->y + (x_intercept - mlx->player->x) * tan(angle);
 	if (check_wall_hit_vert(mlx, angle, x_intercept, y_intercept) == 1)
 	{
-		*x = (int)x_intercept;
+		if (cos(angle) > 0)
+			*x = (int)x_intercept - 1;
+		else
+			*x = (int)x_intercept;
+
 		*y = (int)y_intercept;
 		return ;
 	}
 	
 	find_vertical_hit2(mlx, angle, &x_intercept, &y_intercept);
 
-	*x = (int)x_intercept;
+	if (cos(angle) > 0)
+		*x = (int)x_intercept - 1;
+	else
+		*x = (int)x_intercept;
+
 	*y = (int)y_intercept;
 }

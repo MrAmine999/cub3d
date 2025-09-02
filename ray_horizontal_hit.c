@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 11:52:38 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/01 15:32:46 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/02 22:13:39 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,7 @@ void	find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y)
 		return ;
 	}
 	if (fabs(tan(angle)) > 1e-6)
-		x_intercept = mlx->player->x
-			+ (y_intercept - mlx->player->y) / tan(angle);
+		x_intercept = mlx->player->x + (y_intercept - mlx->player->y) / tan(angle);
 	else
 	{
 		(*x = -1), (*y = -1);
@@ -88,11 +87,20 @@ void	find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y)
 	if (check_wall_hit_horz(mlx, angle, x_intercept, y_intercept) == 1)
 	{
 		*x = (int)x_intercept;
-		*y = (int)y_intercept;
+
+		if (sin(angle) > 0)
+			*y = (int)y_intercept - 1;
+		else
+			*y = (int)y_intercept;
 		return ;
 	}
 
 	find_horizontal_hit2(mlx, angle, &x_intercept, &y_intercept);
+
 	*x = (int)x_intercept;
-	*y = (int)y_intercept;
+
+	if (sin(angle) > 0)
+		*y = (int)y_intercept - 1;
+	else
+		*y = (int)y_intercept;
 }
