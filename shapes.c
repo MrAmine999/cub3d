@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 11:48:13 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/27 11:41:55 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 10:59:00 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,33 @@ void	draw_line(t_img *img, t_line line, int color)
 		i++;
 	}
 }
+
+// void draw_line(t_img *img, t_line line, int color)
+// {
+//     line.distance_x = line.x_finish - line.x_start;
+// 	line.distance_y = line.y_finish - line.y_start;
+//     double length = sqrt(line.distance_x * line.distance_x + line.distance_y * line.distance_y);
+
+//     if (length < 0.001) // Very short line, just draw one pixel
+//     {
+//         my_mlx_pixel_put(img, (int)round(line.x_start), (int)round(line.y_start), color);
+//         return;
+//     }
+
+//     int steps = (int)ceil(length);
+//     double x_step = line.distance_x / steps;
+//     double y_step = line.distance_y / steps;
+
+//     double x = line.x_start;
+//     double y = line.y_start;
+
+//     for (int i = 0; i <= steps; i++)
+//     {
+//         my_mlx_pixel_put(img, (int)round(x), (int)round(y), color);
+//         x += x_step;
+//         y += y_step;
+//     }
+// }
 
 void	draw_circle(t_img *img, t_circle circle, int color)
 {

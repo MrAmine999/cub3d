@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:53:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/13 11:56:09 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 10:59:14 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ typedef struct s_line
 	int		y_start;
 	int		x_finish;
 	int		y_finish;
-	float	distance_x;
-	float	distance_y;
+	double	distance_x;
+	double	distance_y;
 }	t_line;
 
 /*

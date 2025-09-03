@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/01 21:24:42 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 11:31:08 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,12 @@ void	cast_rays(t_mlx *mlx)
 	rays_angle = normalize_rad(mlx->player->rotation - deg_to_rad(FOV / 2));
 	rot_angl = deg_to_rad((double)FOV / SCR_WIDTH);
 	i = 0;
-	
+
 	while (i < SCR_WIDTH)
 	{
 		ray_casting(mlx, rays_angle, &line.x_finish, &line.y_finish);
 		draw_line(mlx->img, line, 0xFF0000);
 		rays_angle = normalize_rad(rays_angle + rot_angl);
-		// printf("ray %d  distance %f\n", i, sqrt(pow(line.x_finish - mlx->player->x, 2) + pow(line.y_finish - mlx->player->y, 2)));
 		i++;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 11:52:38 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/02 22:13:39 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 10:23:20 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,8 @@ static void	find_horizontal_hit2(t_mlx *mlx, double angle, double *x_intercept, 
 	while (1)
 	{
 		if (check_wall_hit_horz(mlx, angle, *x_intercept, *y_intercept)
-			|| *x_intercept < 0 || (int)*x_intercept / TILE_SIZE > mlx->map_x_max
-			|| *y_intercept < 0 || ((int)*y_intercept / TILE_SIZE > mlx->map_y_max))
+			|| *x_intercept < 0 || (int)(*x_intercept / TILE_SIZE) > mlx->map_x_max
+			|| *y_intercept < 0 || ((int)(*y_intercept / TILE_SIZE) > mlx->map_y_max))
 			break ;
 		*x_intercept += x_step;
 		*y_intercept += y_step;
