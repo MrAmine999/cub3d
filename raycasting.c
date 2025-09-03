@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 14:39:02 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/03 11:06:00 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 12:12:22 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,8 @@ static void	compare_value2(t_mlx *mlx, t_ray_cast *ray_cast, int *x, int *y)
 	}
 	else if (ray_cast->hor_ray == ray_cast->ver_ray)
 	{
-		*x = ray_cast->x_ver;
-		*y = ray_cast->y_ver;
+		*x = ray_cast->x_hor;
+		*y = ray_cast->y_hor;
 		free(ray_cast);
 		return ;
 	}

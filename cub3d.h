@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/03 11:30:27 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 17:39:40 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@
 #define ROT_ANG 10
 
 //to delete later
-#define TILE_SIZE 64
+#define TILE_SIZE 32
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846264338327950288
