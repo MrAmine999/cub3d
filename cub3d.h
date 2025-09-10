@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/03 17:39:40 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/10 16:28:28 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,16 @@
 
 #endif
 
-#define SCR_WIDTH  1920
+#define SCR_WIDTH 1920
 #define SCR_HEIGHT 1080
-#define MVT_SPD 10
-#define FOV 60
-#define ROT_ANG 10
+#define MVT_SPD 2
 
-//to delete later
+//FOV is in deg convert it to rad to use it
+#define FOV 54
+
+//ROT_ANG is in deg convert it to rad to use it
+#define ROT_ANG 5
+
 #define TILE_SIZE 32
 
 #ifndef M_PI
@@ -85,6 +88,14 @@ typedef struct s_mlx
     char **map;
     int map_x_max;
     int map_y_max;
+
+	//button for player movement
+	int w_press;
+	int a_press;
+	int s_press;
+	int d_press;
+	int lft_press;
+	int rgt_press;
     
     t_img *img;
 
@@ -93,11 +104,11 @@ typedef struct s_mlx
 
 typedef struct s_ray_cast
 {
-	int	x_hor; // x coordinate for horizontal ray
-	int	y_hor; // y coordinate for horizontal ray
+	double	x_hor; // x coordinate for horizontal ray
+	double	y_hor; // y coordinate for horizontal ray
 
-	int	x_ver; // x coordinate for vertical ray
-	int	y_ver; // y coordinate for vertical ray
+	double	x_ver; // x coordinate for vertical ray
+	double	y_ver; // y coordinate for vertical ray
 
 	double	hor_dx; // horizontal distance along x-axis
 	double	hor_dy; // horizontal distance along y-axis
@@ -107,14 +118,37 @@ typedef struct s_ray_cast
 	double	ver_dy; // vertical distance along y-axis
 	double	ver_dr; // total vertical ray distance
 
-	int hor_ray; // hor_dr to int type
-	int ver_ray; // ver_dr to int type
+	double hor_ray; // hor_dr to int type
+	double ver_ray; // ver_dr to int type
 
 }	t_ray_cast;
+
+typedef struct s_render_walls
+{
+	double rays_angle;//this for rays for start to end
+	double rot_angl;//for rotation angle betwin rays
+	double ray_x;
+	double ray_y;
+	double dis_proj_plan; //distance betwin the player and the projection plan
+	double wall_height; //wall height in projection plan
+	double ray_distance;
+	double corrected_ray_dis;
+	double wall_top;
+	double wall_bottom;
+} t_render_walls;
 
 char	**map_parsing(char *map_name);
 t_mlx	*mini_parsing(char *av);
 int		key_hook(int keycode, t_mlx *data);
+int key_realease(int keycode, t_mlx *mlx);
+void player_movement(t_mlx *mlx);
+
+//key action
+void	w_key_action(t_mlx *mlx);
+void	s_key_action(t_mlx *mlx);
+void	a_key_action(t_mlx *mlx);
+void	d_key_action(t_mlx *mlx);
+
 void	free_data(t_mlx *mlx);
 
 void	free_game_data(t_mlx *mlx);
@@ -133,9 +167,11 @@ void	draw_rectangle(t_img *img, t_rectangle rectangle, int color);
 void	draw_square(t_img *img, t_square square, int color);
 void	draw_empty_square(t_img *img, t_square square, int color);
 
-void	find_horizontal_hit(t_mlx *mlx, double angle, int *x, int *y);
-void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y);
-void	ray_casting(t_mlx *mlx, double angle, int *x, int *y);
+void	find_horizontal_hit(t_mlx *mlx, double angle, double *x, double *y);
+void	find_vertical_hit(t_mlx *mlx, double angle, double *x, double *y);
+void	ray_casting(t_mlx *mlx, double angle, double *x, double *y);
+
+void    render_walls(t_mlx *mlx);
 
 // void	draw_line(t_data *data, t_line line, int color);
 // void	draw_circle(t_data *data, t_circle circle, int color);

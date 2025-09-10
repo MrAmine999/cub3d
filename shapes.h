@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 11:53:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/03 10:59:14 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 20:59:01 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,12 @@ the other variable is used in function (norminette ofc!).
 */
 typedef struct s_line
 {
-	int		x_start;
-	int		y_start;
-	int		x_finish;
-	int		y_finish;
-	double	distance_x;
-	double	distance_y;
+	double		x_start;
+	double		y_start;
+	double		x_finish;
+	double		y_finish;
+	float	distance_x;
+	float	distance_y;
 }	t_line;
 
 /*

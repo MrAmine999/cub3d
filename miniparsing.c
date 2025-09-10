@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:03:17 by monabati          #+#    #+#             */
-/*   Updated: 2025/08/25 21:15:34 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/10 11:44:05 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,14 @@ t_mlx *mini_parsing(char *av)
 	}
 	mlx->map_x_max = x_max;
 	mlx->map_y_max = y_max;
-	
+
+	mlx->w_press = 0;
+	mlx->a_press = 0;
+	mlx->s_press = 0;
+	mlx->d_press = 0;
+	mlx->lft_press = 0;
+	mlx->rgt_press = 0;
+
 	return (mlx);
 }
 

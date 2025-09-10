@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 11:54:18 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/03 17:07:45 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/03 23:05:13 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	check_wall_hit_vert(t_mlx *mlx, double angle, double x, double y)
 {
-	(void)angle;
 	int	x_map;
 	int	y_map;
 
@@ -57,15 +56,15 @@ int	check_wall_hit_vert(t_mlx *mlx, double angle, double x, double y)
 // 	while (1)
 // 	{
 // 		if (check_wall_hit_vert(mlx, angle, *x_intercept, *y_intercept)
-// 			|| *x_intercept < 0 || ((int)(*x_intercept / TILE_SIZE) >= mlx->map_x_max)
-// 			|| *y_intercept < 0 || ((int)(*y_intercept / TILE_SIZE) >= mlx->map_y_max))
+// 			|| *x_intercept < 0 || ((int)*x_intercept / TILE_SIZE >= mlx->map_x_max)
+// 			|| *y_intercept < 0 || ((int)*y_intercept / TILE_SIZE >= mlx->map_y_max))
 // 			break ;
 // 		*x_intercept += x_step;
 // 		*y_intercept += y_step;
 // 	}
 // }
 
-void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
+void	find_vertical_hit(t_mlx *mlx, double angle, double *x, double *y)
 {
 	double	x_intercept;
 	double	y_intercept;
@@ -90,15 +89,15 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 	if (check_wall_hit_vert(mlx, angle, x_intercept, y_intercept) == 1)
 	{
 		// if (cos(angle) > 0)
-		// 	*x = (int)x_intercept - 1;
+		// 	*x = (int)x_intercept - 1e-6;
 		// else
-			*x = (int)floor(x_intercept);
-
-		*y = (int)floor(y_intercept);
+		// 	*x = (int)x_intercept;
+		*x = x_intercept;
+		*y = y_intercept;
 		return ;
 	}
 	
-	//PART TWO !!!
+	// find_vertical_hit2(mlx, angle, &x_intercept, &y_intercept);
 
 	if (cos(angle) < 0)
 		x_step = -TILE_SIZE;
@@ -117,17 +116,18 @@ void	find_vertical_hit(t_mlx *mlx, double angle, int *x, int *y)
 	while (1)
 	{
 		if (check_wall_hit_vert(mlx, angle, x_intercept, y_intercept)
-			|| x_intercept < 0 || ((int)(x_intercept / TILE_SIZE) >= mlx->map_x_max)
-			|| y_intercept < 0 || ((int)(y_intercept / TILE_SIZE) >= mlx->map_y_max))
+			|| x_intercept < 0 || (int)(x_intercept / TILE_SIZE) >= mlx->map_x_max
+			|| y_intercept < 0 || (int)(y_intercept / TILE_SIZE) >= mlx->map_y_max)
 			break ;
 		x_intercept += x_step;
 		y_intercept += y_step;
 	}
 
 	// if (cos(angle) > 0)
-	// 	*x = (int)x_intercept - 1;
+	// 	*x = (int)x_intercept - 1e-6;
 	// else
-		*x = (int)floor(x_intercept);
+	// 	*x = (int)x_intercept;
 
-	*y = (int)floor(y_intercept);
+	*x = x_intercept;
+	*y = y_intercept;
 }

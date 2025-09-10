@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:10:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/03 17:48:03 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/10 11:54:21 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,101 +21,78 @@ void	free_game_data(t_mlx *mlx)
 	free_data(mlx);
 }
 
-int	check_keycode(int keycode, int *dx, int *dy)
+int	wasd_move(t_mlx *mlx, int keycode)
 {
-	*dx = 0;
-	*dy = 0;
 	if (keycode == W_KEY)
-		*dy = -1;
+	{
+		// w_key_action(mlx);
+		mlx->w_press = 1;
+	}
 	else if (keycode == S_KEY)
-		*dy = 1;
+	{
+		// s_key_action(mlx);
+		mlx->s_press = 1;
+	}
 	else if (keycode == A_KEY)
-		*dx = -1;
+	{
+		// a_key_action(mlx);
+		mlx->a_press = 1;
+	}
 	else if (keycode == D_KEY)
-		*dx = 1;
+	{
+		// d_key_action(mlx);
+		mlx->d_press = 1;	
+	}
+	else if (keycode == LEFT_ARROW)
+	{
+		mlx->lft_press = 1;
+	}
+	else if (keycode == RIGHT_ARROW)
+	{
+		mlx->rgt_press = 1;
+	}
 	else
 		return (-1);
 	return (0);
 }
 
-// int	wasd_move(t_mlx *mlx, int keycode)
+// void	rotation_move(t_mlx *mlx, int keycode)
 // {
-// 	int dx;
-// 	int dy;
-// 	int px;
-// 	int py;
-// 	int i;
-
-// 	if (check_keycode(keycode, &dx, &dy) == -1)
-// 		return (-1);
-// 	i = 0;
-// 	while (i < MVT_SPD)
-// 	{
-// 		px = (int)((mlx->player->x + (i * dx)) / TILE_SIZE);
-// 		py = (int)((mlx->player->y + (i * dy)) / TILE_SIZE);
-
-// 		if (mlx->map[py][px] == '1')
-// 		{
-// 			i--;
-// 			break ;
-// 		}
-// 		i++;
-// 	}
-// 	mlx->player->x += (i * dx);
-// 	mlx->player->y += (i * dy);
-// 	return (0);
+// 	if (keycode == LEFT_ARROW)
+// 		mlx->player->rotation = normalize_rad(mlx->player->rotation - deg_to_rad(ROT_ANG));
+	
+// 	if (keycode == RIGHT_ARROW)
+// 		mlx->player->rotation = normalize_rad(mlx->player->rotation + deg_to_rad(ROT_ANG));
 // }
 
-void	rotation_move(t_mlx *mlx, int keycode)
+
+//to be rendred
+void player_movement(t_mlx *mlx)
 {
-	if (keycode == LEFT_ARROW)
+	if (mlx->w_press)
+	{
+		w_key_action(mlx);
+	}
+	if (mlx->a_press)
+	{
+		a_key_action(mlx);
+	}
+	if (mlx->s_press)
+	{
+		s_key_action(mlx);
+	}
+	if (mlx->d_press)
+	{
+		d_key_action(mlx);
+	}
+	if (mlx->lft_press)
+	{
 		mlx->player->rotation = normalize_rad(mlx->player->rotation - deg_to_rad(ROT_ANG));
-	else if (keycode == RIGHT_ARROW)
+	}
+	if (mlx->rgt_press)
+	{
 		mlx->player->rotation = normalize_rad(mlx->player->rotation + deg_to_rad(ROT_ANG));
-	else if (keycode == UP_ARROW)
-		mlx->player->rotation = 0;
-}
-
-int	wasd_move(t_mlx *mlx, int keycode)
-{
-	double x;
-	double y;
-
-	if (keycode == W_KEY)
-	{
-		x = mlx->player->x + cos(mlx->player->rotation) * MVT_SPD;
-		y = mlx->player->y + sin(mlx->player->rotation) * MVT_SPD;
-		mlx->player->x = (int)x;
-		mlx->player->y = (int)y;
-		printf("%d %d\n", (int)x / TILE_SIZE, (int)y / TILE_SIZE);
 	}
-	else if (keycode == S_KEY)
-	{
-		x = mlx->player->x - cos(mlx->player->rotation) * MVT_SPD;
-		y = mlx->player->y - sin(mlx->player->rotation) * MVT_SPD;
-		mlx->player->x = (int)x;
-		mlx->player->y = (int)y;
-		printf("%d %d\n", (int)x / TILE_SIZE, (int)y / TILE_SIZE);
-	}
-	else if (keycode == A_KEY)
-	{
-		x = mlx->player->x + cos(mlx->player->rotation - deg_to_rad(90)) * MVT_SPD;
-		y = mlx->player->y + sin(mlx->player->rotation - deg_to_rad(90)) * MVT_SPD;
-		mlx->player->x = (int)x;
-		mlx->player->y = (int)y;
-		printf("%d %d\n", (int)x / TILE_SIZE, (int)y / TILE_SIZE);
-	}
-	else if (keycode == D_KEY)
-	{
-		x = mlx->player->x + cos(mlx->player->rotation + deg_to_rad(90)) * MVT_SPD;
-		y = mlx->player->y + sin(mlx->player->rotation + deg_to_rad(90)) * MVT_SPD;
-		mlx->player->x = (int)x;
-		mlx->player->y = (int)y;
-		printf("%d %d\n", (int)x / TILE_SIZE, (int)y / TILE_SIZE);
-	}
-	else
-		return -1;
-	return (0);
 }
 
 int	key_hook(int keycode, t_mlx *data)
@@ -125,9 +102,45 @@ int	key_hook(int keycode, t_mlx *data)
 		free_game_data(data);
 		exit(0);
 	}
-	if (wasd_move(data, keycode) == 0)
-		return (0);
+	wasd_move(data, keycode);
+	// if (wasd_move(data, keycode) == 0)
+	// 	return (0);
+	// else
+	// 	rotation_move(data, keycode);
+	return (0);
+}
+
+int key_realease(int keycode, t_mlx *mlx)
+{
+	if (keycode == W_KEY)
+	{
+		// w_key_action(mlx);
+		mlx->w_press = 0;
+	}
+	else if (keycode == S_KEY)
+	{
+		// s_key_action(mlx);
+		mlx->s_press = 0;
+	}
+	else if (keycode == A_KEY)
+	{
+		// a_key_action(mlx);
+		mlx->a_press = 0;
+	}
+	else if (keycode == D_KEY)
+	{
+		// d_key_action(mlx);
+		mlx->d_press = 0;	
+	}
+	else if (keycode == LEFT_ARROW)
+	{
+		mlx->lft_press = 0;
+	}
+	else if (keycode == RIGHT_ARROW)
+	{
+		mlx->rgt_press = 0;
+	}
 	else
-		rotation_move(data, keycode);
+		return (-1);
 	return (0);
 }

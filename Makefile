@@ -4,10 +4,12 @@ SRCS 		= get_next_line/get_next_line.c \
 			rad_deg.c \
 			miniparsing.c \
 			key_hook.c \
+			key_action.c \
 			normalize_deg_rad.c \
 			ray_horizontal_hit.c \
 			ray_vertical_hit.c \
 			raycasting.c \
+			render_walls.c \
 			main.c
 OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
@@ -36,6 +38,7 @@ all: libmlx $(LIBFT) $(NAME)
 libmlx:
 	@$(MAKE) -C $(LIBMLX)
 
+#to remove wildcard !!!
 $(LIBFT): $(wildcard $(LIBFT_DIR)/*.c) libft/libft.h
 	$(MAKE) -C $(LIBFT_DIR)
 
