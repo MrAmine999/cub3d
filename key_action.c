@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 10:40:45 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/10 11:07:50 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/10 19:58:46 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void w_key_action(t_mlx *mlx)
 	while(dx > 0 || dy > 0)
 	{
 		if (dx > 0 && dy > 0 &&
-			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x += x_sign;
 			mlx->player->y += y_sign;
@@ -49,13 +49,13 @@ void w_key_action(t_mlx *mlx)
 			dy--;
 		}
 		else if (dx > 0 &&
-			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x += x_sign;
 			dx--;
 		}
 		else if (dy > 0 &&
-			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] != '1')
 		{
 			mlx->player->y += y_sign;
 			dy--;
@@ -81,7 +81,7 @@ void s_key_action(t_mlx *mlx)
 	while(dx > 0 || dy > 0)
 	{
 		if (dx > 0 && dy > 0 &&
-			mlx->map[(int)((mlx->player->y - y_sign) / TILE_SIZE)][(int)((mlx->player->x - x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y - y_sign) / TILE_SIZE)][(int)((mlx->player->x - x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x -= x_sign;
 			mlx->player->y -= y_sign;
@@ -89,13 +89,13 @@ void s_key_action(t_mlx *mlx)
 			dy--;
 		}
 		else if (dx > 0 &&
-			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x - x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x - x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x -= x_sign;
 			dx--;
 		}
 		else if (dy > 0 &&
-			mlx->map[(int)((mlx->player->y - y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y - y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] != '1')
 		{
 			mlx->player->y -= y_sign;
 			dy--;
@@ -121,7 +121,7 @@ void a_key_action(t_mlx *mlx)
 	while(dx > 0 || dy > 0)
 	{
 		if (dx > 0 && dy > 0 &&
-			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x += x_sign;
 			mlx->player->y += y_sign;
@@ -129,13 +129,13 @@ void a_key_action(t_mlx *mlx)
 			dy--;
 		}
 		else if (dx > 0 &&
-			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x += x_sign;
 			dx--;
 		}
 		else if (dy > 0 &&
-			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] != '1')
 		{
 			mlx->player->y += y_sign;
 			dy--;
@@ -161,7 +161,7 @@ void d_key_action(t_mlx *mlx)
 	while(dx > 0 || dy > 0)
 	{
 		if (dx > 0 && dy > 0 &&
-			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x += x_sign;
 			mlx->player->y += y_sign;
@@ -169,13 +169,13 @@ void d_key_action(t_mlx *mlx)
 			dy--;
 		}
 		else if (dx > 0 &&
-			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y) / TILE_SIZE)][(int)((mlx->player->x + x_sign) / TILE_SIZE)] != '1')
 		{
 			mlx->player->x += x_sign;
 			dx--;
 		}
 		else if (dy > 0 &&
-			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] == '0')
+			mlx->map[(int)((mlx->player->y + y_sign) / TILE_SIZE)][(int)((mlx->player->x) / TILE_SIZE)] != '1')
 		{
 			mlx->player->y += y_sign;
 			dy--;

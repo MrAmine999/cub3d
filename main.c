@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/10 16:43:50 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/11 11:44:33 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,47 +27,47 @@ int game_loop(t_mlx *mlx)
 	render_walls(mlx);
 
 	
-	t_square sq;
-	for(int i = 0; mlx->map[i]; i++)
-	{
-		for(int j = 0; mlx->map[i][j]; j++)
-		{
-			if (mlx->map[i][j] == '1')
-			{
-				sq.size = TILE_SIZE;
-				sq.x = j * TILE_SIZE;
-				sq.y = i * TILE_SIZE;
-				draw_square(mlx->img, sq, 0x00FFFF);
-			}
-		}
-	}
+	// t_square sq;
+	// for(int i = 0; mlx->map[i]; i++)
+	// {
+	// 	for(int j = 0; mlx->map[i][j]; j++)
+	// 	{
+	// 		if (mlx->map[i][j] == '1')
+	// 		{
+	// 			sq.size = TILE_SIZE;
+	// 			sq.x = j * TILE_SIZE;
+	// 			sq.y = i * TILE_SIZE;
+	// 			draw_square(mlx->img, sq, 0x00FFFF);
+	// 		}
+	// 	}
+	// }
 
     // draw grid (empty square!)
-	for(int i = 0; mlx->map[i]; i++)
-	{
-		for(int j = 0; mlx->map[i][j]; j++)
-		{
-			sq.x = j * TILE_SIZE;
-			sq.y = i * TILE_SIZE;
-			draw_empty_square(mlx->img, sq, 0xFFFFFF);
-		}
-	}
+	// for(int i = 0; mlx->map[i]; i++)
+	// {
+	// 	for(int j = 0; mlx->map[i][j]; j++)
+	// 	{
+	// 		sq.x = j * TILE_SIZE;
+	// 		sq.y = i * TILE_SIZE;
+	// 		draw_empty_square(mlx->img, sq, 0xFFFFFF);
+	// 	}
+	// }
 
 
-	t_circle cr;//player
+	// t_circle cr;//player
 
-	cr.x = mlx->player->x;
-	cr.y = mlx->player->y;
-	cr.radius = 5;
-	draw_circle(mlx->img, cr, 0x00FF00);
+	// cr.x = mlx->player->x;
+	// cr.y = mlx->player->y;
+	// cr.radius = 5;
+	// draw_circle(mlx->img, cr, 0x00FF00);
 
-	t_line ln;
-	ln.x_start = mlx->player->x;
-	ln.y_start = mlx->player->y;
-	ln.x_finish = mlx->player->x + cos(mlx->player->rotation) * 50;
-	ln.y_finish = mlx->player->y + sin(mlx->player->rotation) * 50;
+	// t_line ln;
+	// ln.x_start = mlx->player->x;
+	// ln.y_start = mlx->player->y;
+	// ln.x_finish = mlx->player->x + cos(mlx->player->rotation) * 50;
+	// ln.y_finish = mlx->player->y + sin(mlx->player->rotation) * 50;
 
-	draw_line(mlx->img, ln, 0xFF0000);
+	// draw_line(mlx->img, ln, 0xFF0000);
 
 	
 	// cast_rays(mlx);
@@ -110,6 +110,7 @@ int main(int ac, char **av)
 	// printf("%f\n", round(1.5));
 	mlx_hook(mlx->win, 2, 1L << 0, key_hook, mlx);
 	mlx_hook(mlx->win, 3, 1L << 1, key_realease, mlx);
+	mlx_hook(mlx->win, 17, 0, exit_game, mlx);
 	mlx_loop_hook(mlx->mlx, game_loop, mlx);
 	mlx_loop(mlx->mlx);
 	

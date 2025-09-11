@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/10 16:28:28 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/11 11:45:41 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,6 +152,7 @@ void	d_key_action(t_mlx *mlx);
 void	free_data(t_mlx *mlx);
 
 void	free_game_data(t_mlx *mlx);
+int exit_game(t_mlx *mlx);
 
 char	*get_next_line(int fd);
 double	deg_to_rad(double deg);

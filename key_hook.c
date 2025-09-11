@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:10:24 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/10 11:54:21 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/11 12:02:30 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,5 +142,12 @@ int key_realease(int keycode, t_mlx *mlx)
 	}
 	else
 		return (-1);
+	return (0);
+}
+
+int exit_game(t_mlx *mlx)
+{
+	free_game_data(mlx);
+	exit(0);
 	return (0);
 }
