@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/11 11:45:41 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/11 12:17:17 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,7 +139,7 @@ typedef struct s_render_walls
 
 char	**map_parsing(char *map_name);
 t_mlx	*mini_parsing(char *av);
-int		key_hook(int keycode, t_mlx *data);
+int	key_press(int keycode, t_mlx *data);
 int key_realease(int keycode, t_mlx *mlx);
 void player_movement(t_mlx *mlx);
 
@@ -162,6 +162,8 @@ double	normalize_deg(double angle);
 double	normalize_rad(double angle);
 
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
+
+//to delete need just the line and square for minimap in bonus
 void	draw_line(t_img *img, t_line line, int color);
 void	draw_circle(t_img *img, t_circle circle, int color);
 void	draw_rectangle(t_img *img, t_rectangle rectangle, int color);
@@ -174,9 +176,5 @@ void	ray_casting(t_mlx *mlx, double angle, double *x, double *y);
 
 void    render_walls(t_mlx *mlx);
 
-// void	draw_line(t_data *data, t_line line, int color);
-// void	draw_circle(t_data *data, t_circle circle, int color);
-// void	draw_rectangle(t_data *data, t_rectangle rectangle, int color);
-// void	draw_square(t_data *data, t_square square, int color);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 11:03:17 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/10 11:44:05 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/11 12:19:24 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,14 +110,14 @@ t_mlx *mini_parsing(char *av)
 	return (mlx);
 }
 
-void	free_data(t_mlx *mlx)
-{
-	//free allocated data	
-	for(int i = 0; mlx->map[i]; i++)
-		free(mlx->map[i]);
-	free(mlx->map);
-	free(mlx->img);
-	free(mlx->player);
-	free(mlx->mlx);
-	free(mlx);
-}
+// void	free_data(t_mlx *mlx)
+// {
+// 	//free allocated data	
+// 	for(int i = 0; mlx->map[i]; i++)
+// 		free(mlx->map[i]);
+// 	free(mlx->map);
+// 	free(mlx->img);
+// 	free(mlx->player);
+// 	free(mlx->mlx);
+// 	free(mlx);
+// }

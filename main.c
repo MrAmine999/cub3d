@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/11 11:44:33 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/11 12:14:35 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,16 @@
 
 int game_loop(t_mlx *mlx)
 {
-	// printf("%d %d %d %d %d %d\n", mlx->w_press,mlx->a_press,mlx->s_press,mlx->d_press,mlx->lft_press,mlx->rgt_press);
-	
 	player_movement(mlx);
-
+	
 	mlx->img->img = mlx_new_image(mlx->mlx, SCR_WIDTH, SCR_HEIGHT);
 	mlx->img->addr = mlx_get_data_addr(mlx->img->img, &mlx->img->bits_per_pixel, &mlx->img->line_length, &mlx->img->endian);
 	if (!mlx->img->addr)
+	{
+		free_game_data(mlx);
 		exit(42);
-	
+	}
+
 
 	render_walls(mlx);
 
@@ -108,7 +109,7 @@ int main(int ac, char **av)
 		exit(1);
 	}
 	// printf("%f\n", round(1.5));
-	mlx_hook(mlx->win, 2, 1L << 0, key_hook, mlx);
+	mlx_hook(mlx->win, 2, 1L << 0, key_press, mlx);
 	mlx_hook(mlx->win, 3, 1L << 1, key_realease, mlx);
 	mlx_hook(mlx->win, 17, 0, exit_game, mlx);
 	mlx_loop_hook(mlx->mlx, game_loop, mlx);
