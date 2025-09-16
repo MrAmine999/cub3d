@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/11 12:17:17 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/16 14:27:58 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,21 +49,21 @@
 
 #define SCR_WIDTH 1920
 #define SCR_HEIGHT 1080
-#define MVT_SPD 2
+
+//MVT_SPD in pixels
+#define MVT_SPD 7
 
 //FOV is in deg convert it to rad to use it
-#define FOV 54
+#define FOV 60
 
 //ROT_ANG is in deg convert it to rad to use it
 #define ROT_ANG 5
 
-#define TILE_SIZE 32
+#define TILE_SIZE 64
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846264338327950288
 #endif
-
-// #define ROTATION_ANG (M_PI / 2)
 
 typedef struct s_player
 {
