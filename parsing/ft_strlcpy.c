@@ -6,13 +6,13 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 18:21:10 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/19 18:21:22 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/09/21 21:01:48 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
+size_t	ft_strlcpy_parsing(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;
 	size_t	src_len;

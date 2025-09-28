@@ -6,13 +6,13 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 20:49:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/07/15 14:05:23 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/09/21 20:56:37 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-static char	*ft_print_strings(char *str, const char *s, int j, int word_len)
+static char	*ft_print_strings_parsing(char *str, const char *s, int j, int word_len)
 {
 	int	i;
 
@@ -27,7 +27,7 @@ static char	*ft_print_strings(char *str, const char *s, int j, int word_len)
 	return (str);
 }
 
-static char	**ft_split_string(char const *s, char c, char **s1, int c_words)
+static char	**ft_split_string_parsing(char const *s, char c, char **s1, int c_words)
 {
 	int	j;
 	int	word;
@@ -45,10 +45,10 @@ static char	**ft_split_string(char const *s, char c, char **s1, int c_words)
 			j++;
 			word_len++;
 		}
-		s1[word] = (char *)ft_alloc((word_len + 1) * sizeof(char));
+		s1[word] = (char *)ft_alloc_parsing((word_len + 1) * sizeof(char));
 		if (!s1[word])
 			return (0);
-		ft_print_strings(s1[word], s, j, word_len);
+		ft_print_strings_parsing(s1[word], s, j, word_len);
 		word_len = 0;
 		word++;
 	}
@@ -56,7 +56,7 @@ static char	**ft_split_string(char const *s, char c, char **s1, int c_words)
 	return (s1);
 }
 
-static int	ft_count_words(const char *s, char ch)
+static int	ft_count_words_parsing(const char *s, char ch)
 {
 	int	i;
 	int	c_word;
@@ -77,17 +77,17 @@ static int	ft_count_words(const char *s, char ch)
 	return (c_word);
 }
 
-char	**ft_split(char const *s, char c)
+char	**ft_split_parsing(char const *s, char c)
 {
 	char			**s1;
 	unsigned int	c_words;
 
 	if (!s)
 		return (NULL);
-	c_words = ft_count_words(s, c);
-	s1 = (char **)ft_alloc((c_words + 1) * sizeof(char *));
+	c_words = ft_count_words_parsing(s, c);
+	s1 = (char **)ft_alloc_parsing((c_words + 1) * sizeof(char *));
 	if (!s1)
 		return (NULL);
-	s1 = ft_split_string(s, c, s1, c_words);
+	s1 = ft_split_string_parsing(s, c, s1, c_words);
 	return (s1);
 }
