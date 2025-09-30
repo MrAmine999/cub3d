@@ -38,18 +38,9 @@ LIBFT_CFILE	= libft/ft_atoi.c libft/ft_bzero.c libft/ft_isalnum.c libft/ft_isalp
 			libft/ft_strjoin.c libft/ft_strtrim.c libft/ft_split.c libft/ft_itoa.c libft/ft_strmapi.c  libft/ft_striteri.c \
 			libft/ft_putchar_fd.c libft/ft_putstr_fd.c libft/ft_putendl_fd.c libft/ft_putnbr_fd.c
 LIBFT		= $(LIBFT_DIR)/libft.a
-
-ifeq ($(shell uname -s), Linux)
-	LIBMLX		= ./minilibx-linux
-	INCLUDES	= -Imlx
-	LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
-else ifeq ($(shell uname -s), Darwin)
-	LIBMLX		= ./minilibx_opengl_20191021
-	INCLUDES	= -Imlx
-	LIBS		= -Lminilibx_opengl_20191021 -lmlx -framework OpenGL -framework AppKit
-else
-$(error Unsupported OS: $(shell uname -s))
-endif
+LIBMLX		= ./minilibx-linux
+INCLUDES	= -Imlx
+LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
 
 all: libmlx $(NAME)
 	@clear
@@ -68,7 +59,7 @@ $(LIBFT): $(LIBFT_CFILE) libft/libft.h
 $(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
 
-%.o: %.c cub3d.h shapes.h
+%.o: %.c mendatory/cub3d.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
