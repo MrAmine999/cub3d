@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/30 11:56:29 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/30 12:58:54 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ int game_loop(t_mlx *mlx)
 
 	
 	// cast_rays(mlx);
-
+	// printf("x= %c y= %c\n", mlx->player->x, mlx->player->y);
 
 	mlx_put_image_to_window(mlx->mlx, mlx->win, mlx->img->img, 0, 0);
 	mlx_destroy_image(mlx->mlx, mlx->img->img);

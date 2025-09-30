@@ -10,7 +10,7 @@ SRCS 		= shapes.c \
 			free_data.c parsing/check_color_floor_ceiling.c parsing/check_map.c parsing/check_texture_paths.c \
 			parsing/ft_malloc.c parsing/ft_memset.c parsing/ft_putendl_fd.c parsing/ft_split.c parsing/ft_strlcpy.c \
 			parsing/parsin.c parsing/parsin_cub.c parsing/utlite_fonction.c get_next_line-42-main/get_next_line.c get_next_line-42-main/get_next_line_utils.c \
-			main.c texture_gun.c  render_gun.c
+			main.c
 OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
 CC			= cc

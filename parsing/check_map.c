@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/09/21 22:02:16 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/09/30 12:59:45 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,7 +137,8 @@ int map_characters_parsing(t_mlx *data)
     while (lines[j])
     {
         i = 0;
-        str = ft_strtrim_parsing(lines[j], " \t\n");
+        // str = ft_strtrim_parsing(lines[j], " \t\n");
+        str = lines[j];
         while (str[i])
         {
             if (str[i] != '1' && str[i] != '0' && str[i] != 'N' &&
