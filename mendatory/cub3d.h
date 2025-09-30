@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/30 16:58:47 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/30 17:08:55 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@
 # define VERTICAL 2
 
 // MVT_SPD in pixels
-# define MVT_SPD 7
+# define MVT_SPD 10
 
 // FOV is in deg convert it to rad to use it
 # define FOV 60
@@ -204,8 +204,8 @@ double	normalize_rad(double angle);
 
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
 
-void	find_horizontal_hit(t_mlx *mlx, double angle, double *x, double *y);
-void	find_vertical_hit(t_mlx *mlx, double angle, double *x, double *y);
+int		find_horizontal_hit(t_mlx *mlx, double angle, double *x, double *y);
+int		find_vertical_hit(t_mlx *mlx, double angle, double *x, double *y);
 void	ray_casting(t_mlx *mlx, double angle, double *x, double *y);
 void	render_walls(t_mlx *mlx);
 
