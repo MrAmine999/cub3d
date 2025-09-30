@@ -38,11 +38,26 @@ LIBFT_CFILE	= libft/ft_atoi.c libft/ft_bzero.c libft/ft_isalnum.c libft/ft_isalp
 			libft/ft_strjoin.c libft/ft_strtrim.c libft/ft_split.c libft/ft_itoa.c libft/ft_strmapi.c  libft/ft_striteri.c \
 			libft/ft_putchar_fd.c libft/ft_putstr_fd.c libft/ft_putendl_fd.c libft/ft_putnbr_fd.c
 LIBFT		= $(LIBFT_DIR)/libft.a
-LIBMLX		= ./minilibx-linux
-INCLUDES	= -Imlx
-LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
+
+ifeq ($(shell uname -s), Linux)
+	LIBMLX		= ./minilibx-linux
+	INCLUDES	= -Imlx
+	LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
+else ifeq ($(shell uname -s), Darwin)
+	LIBMLX		= ./minilibx_opengl_20191021
+	INCLUDES	= -Imlx
+	LIBS		= -Lminilibx_opengl_20191021 -lmlx -framework OpenGL -framework AppKit
+else
+$(error Unsupported OS: $(shell uname -s))
+endif
 
 all: libmlx $(NAME)
+	@clear
+	@echo "              __   _____ ____ "
+	@echo "  _______  __/ /_ |__  // __ \\"
+	@echo " / ___/ / / / __ \ /_ </ / / /"
+	@echo "/ /__/ /_/ / /_/ /__/ / /_/ / "
+	@echo "\___/\__,_/_.___/____/_____/  \n"
 
 libmlx:
 	@$(MAKE) -C $(LIBMLX)
