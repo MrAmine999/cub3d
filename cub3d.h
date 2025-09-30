@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/27 18:53:19 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/09/30 11:56:43 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,11 +118,6 @@ typedef  struct texters_wall
 	t_img_info *info_we;
 	t_img_info *info_ea;
 	int wall_orientation;
-	
-	int frames_gun;
-	int conter_fps;
-	int tmp_fps;
-	t_img_info **info_guns;
 	
 } t_wall;
 

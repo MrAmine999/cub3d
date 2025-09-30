@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_walls.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 15:21:14 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/27 19:54:24 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/09/30 11:57:59 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ void	render_walls(t_mlx *mlx)
 
 		// Render ceiling
 		while (ceiling < rend_wall->wall_top)
-			my_mlx_pixel_put(mlx->img, src_colunm, ceiling++, 0x0000);
+			my_mlx_pixel_put(mlx->img, src_colunm, ceiling++, mlx->color_data->color_ceiling);
 
 		// Render textured wall
 		double tex_step = (double)info->height_image / rend_wall->wall_height;
@@ -127,7 +127,7 @@ void	render_walls(t_mlx *mlx)
 
 		// Render floor
 		while (floor < SCR_HEIGHT)
-			my_mlx_pixel_put(mlx->img, src_colunm, floor++, 0x0);
+			my_mlx_pixel_put(mlx->img, src_colunm, floor++, mlx->color_data->color_floor);
 
 		rend_wall->rays_angle = normalize_rad(rend_wall->rays_angle + rend_wall->rot_angl);
 		src_colunm++;

@@ -49,48 +49,42 @@ static int	load_texture(t_mlx *mlx, t_img_info *info, char *path)
 	return (0);
 }
 
-int	uplode_all_textures(t_mlx *mlx)
+int uplode_all_textures(t_mlx *mlx)
 {
-	int	loaded_no;
-	int	loaded_so;
-	int	loaded_we;
-	int	loaded_ea;
 
-	if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
-		|| !mlx->wall->info_we || !mlx->wall->info_ea)
+    if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
+        || !mlx->wall->info_we || !mlx->wall->info_ea )
 		return (1);
-	if (mlx->wall->info_no->img_p && mlx->wall->info_so->img_p
-		&& mlx->wall->info_we->img_p && mlx->wall->info_ea->img_p)
-		return (0);
-	loaded_no = 0;
-	loaded_so = 0;
-	loaded_we = 0;
-	loaded_ea = 0;
-	if (load_texture(mlx, mlx->wall->info_no, mlx->wall->path_no))
-		goto error;
-	loaded_no = 1;
-	if (load_texture(mlx, mlx->wall->info_so, mlx->wall->path_so))
-		goto error;
-	loaded_so = 1;
-	if (load_texture(mlx, mlx->wall->info_we, mlx->wall->path_we))
-		goto error;
-	loaded_we = 1;
-	if (load_texture(mlx, mlx->wall->info_ea, mlx->wall->path_ea))
-		goto error;
-	loaded_ea = 1;
-	(void)loaded_no;
-	(void)loaded_so;
-	(void)loaded_we;
-	(void)loaded_ea;
-	return (0);
-error:
-	if (loaded_ea)
-		destroy_texture(mlx, mlx->wall->info_ea);
-	if (loaded_we)
-		destroy_texture(mlx, mlx->wall->info_we);
-	if (loaded_so)
-		destroy_texture(mlx, mlx->wall->info_so);
-	if (loaded_no)
-		destroy_texture(mlx, mlx->wall->info_no);
-	return (1);
+
+    // Try loading each texture one by one
+	if (load_texture(mlx, mlx->wall->info_no, mlx->wall->path_no) != 0)
+    {  
+		return (1);
+	}
+
+    if (load_texture(mlx, mlx->wall->info_so, mlx->wall->path_so) != 0)
+    {
+        destroy_texture(mlx, mlx->wall->info_no);  // Clean up previously loaded textures
+        return (1); 
+    }
+
+
+    if (load_texture(mlx, mlx->wall->info_we, mlx->wall->path_we) != 0)
+    {
+        destroy_texture(mlx, mlx->wall->info_no);  // Clean up north texture
+        destroy_texture(mlx, mlx->wall->info_so);  // Clean up south texture
+        return (1); 
+    }
+
+
+    if (load_texture(mlx, mlx->wall->info_ea, mlx->wall->path_ea) != 0)
+    {
+        destroy_texture(mlx, mlx->wall->info_no);  // Clean up north texture
+        destroy_texture(mlx, mlx->wall->info_so);  // Clean up south texture
+        destroy_texture(mlx, mlx->wall->info_we);  // Clean up west texture
+        return (1); 
+    }
+
+
+    return (0);
 }

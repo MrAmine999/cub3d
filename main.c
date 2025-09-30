@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/28 10:12:25 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/09/30 11:56:29 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int game_loop(t_mlx *mlx)
 	render_walls(mlx);
 	
 	//rending gun =------
-	render_gun(mlx);
+	// render_gun(mlx);
 
 	
 	// t_square sq;
@@ -145,16 +145,6 @@ int main(int ac, char **av)
 	
 	if (!mlx->win)
 	{
-		mlx_destroy_display(mlx->mlx);
-		free(mlx->mlx);
-		ft_gc_free_all_parsing();		
-		exit(1);
-	}
-	
-	if (uplode_all_guns(mlx) == 1)
-	{
-		mlx_clear_window(mlx->mlx, mlx->win);
-		mlx_destroy_window(mlx->mlx, mlx->win);
 		mlx_destroy_display(mlx->mlx);
 		free(mlx->mlx);
 		ft_gc_free_all_parsing();		
