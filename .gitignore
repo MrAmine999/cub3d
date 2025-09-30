@@ -1,8 +1,0 @@
-*.o
-*.out
-*/*.o
-*/*.out
-.vscode
-.DS_Store
-cub3D
-*.pdf
