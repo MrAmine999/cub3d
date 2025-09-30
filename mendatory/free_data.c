@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/11 12:16:05 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/30 15:05:38 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/30 16:51:26 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,8 @@ void	free_game_data(t_mlx *mlx)
 		ft_memset(mlx->wall->info_ea, 0, sizeof(t_img_info));
 	}
 	mlx_destroy_window(mlx->mlx, mlx->win);
-	mlx_destroy_display(mlx->mlx);
+	if (IS_LINUX)
+		mlx_destroy_display(mlx->mlx);
 	free(mlx->mlx);
 	ft_gc_free_all_parsing();
 }

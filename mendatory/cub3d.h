@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/30 15:19:59 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/30 16:52:11 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,19 +17,39 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include "../libft/libft.h"
-# include "../minilibx-linux/mlx.h"
+// # include "../minilibx-linux/mlx.h"
 # include <math.h>
 # include <limits.h>
 
-# define W_KEY 119
-# define S_KEY 115
-# define A_KEY 97
-# define D_KEY 100
-# define ESC_KEY 65307
-# define UP_ARROW 65362
-# define DOWN_ARROW 65364
-# define LEFT_ARROW 65361
-# define RIGHT_ARROW 65363
+#ifdef __APPLE__
+# include "minilibx_opengl_20191021/mlx.h"
+#define W_KEY 13
+#define S_KEY 1
+#define A_KEY 0
+#define D_KEY 2
+#define ESC_KEY 53
+#define UP_ARROW 126
+#define DOWN_ARROW 125
+#define LEFT_ARROW 123
+#define RIGHT_ARROW 124
+#define SPACE 49
+#define IS_LINUX 0
+
+#elif __linux__
+# include "../minilibx-linux/mlx.h"
+#define W_KEY 119
+#define S_KEY 115
+#define A_KEY 97
+#define D_KEY 100
+#define ESC_KEY 65307
+#define UP_ARROW 65362
+#define DOWN_ARROW 65364
+#define LEFT_ARROW 65361
+#define RIGHT_ARROW 65363
+#define SPACE 32
+#define IS_LINUX 1
+
+#endif
 
 # define SCR_WIDTH 1920
 # define SCR_HEIGHT 1080
