@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/09/30 17:47:20 by monabati         ###   ########.fr       */
+/*   Updated: 2025/09/30 18:19:38 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,6 +158,18 @@ typedef struct s_render_walls
 	double	corrected_ray_dis;
 	double	wall_top;
 	double	wall_bottom;
+	//added to fix norm
+	int				src_colunm;
+	int				ceiling;
+	int				wall;
+	int				floor;
+	double img_x;
+	int color;
+	int tex_x;
+	double tex_step;
+	double tex_y;
+	t_img_info *info;
+	//end
 }	t_render_walls;
 
 // for mlx hook
