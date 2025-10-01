@@ -3,311 +3,116 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/09/30 12:59:45 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/01 13:37:38 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-int check_map_last_parsing(int fd)
+int	check_line_char_parsing(t_mlx *data)
 {
-    char *line;
-    int i;
-    while ((line = get_next_line_parsing(fd)))
-    {
-        i = 0;
-        while (ft_isspace_parsing(line[i]))
-            i++;
-        if (line[i] && line[i] == '1')
-        {
-            while ((line = get_next_line_parsing(fd)))
-            {
-                i = 0;
-                while (ft_isspace_parsing(line[i])) 
-                    i++;
-                if (line[i] && (line[i] == '1') )
-                    continue;
-                else  // hna dok blan dyal tow map mafsolin be new line 
-                {
-                    return (-1); 
-                }
-            }
-        }
-    }
-    return (0);
+	char	**lines;
+	int		i;
+
+	lines = data->map;
+	i = data->line_map;
+	if (check_fr_ls_line_map_parsing(lines[0]) == -1
+		|| check_fr_ls_line_map_parsing(lines[i]) == -1)
+		return (-1);
+	if (map_characters_parsing(data) == -1)
+		return (-1);
+	return (0);
 }
 
-int this_is_fist_line_parsing(char *line)
+void	normalize_map_parsing(t_mlx *data)
 {
-    int i;
+	t_var	var;
 
-    i = 0;
-    while (ft_isspace_parsing(line[i]))
-        i++;
-    if (line[i] && line[i] == '1')
-    {
-        return (0);
-    }
-    else
-        return (-1);
-}
-
-
-int stord_map_parsing(t_mlx *data)
-{
-    char *line;
-    int line_map;
-    int j;
-
-    line_map = 0;
-    line = NULL;
-
-    while ((line = get_next_line_parsing(data->fd_cub)))
-    {
-        //if (this_is_fist_line(line) == 0 && is_emty(line) == 0)
-        if (this_is_fist_line_parsing(line) == 0 )
-        {
-            line_map++;
-
-            while ((line = get_next_line_parsing(data->fd_cub)))
-            {
-                line_map++;
-            }
-            break;
-        }
-    }
-
-    if (line_map == 0)
-    {
-        ft_putendl_fd("Error : Map must not be empty", 2);
-        return (-1);
-    }
-
-    data->line_map = line_map - 1;
-    data->map = ft_alloc_parsing(sizeof(char *) * (line_map + 1));
-
-    close(data->fd_cub);
-    data->fd_cub = open(data->file_cub, O_RDONLY);
-    if (data->fd_cub < 0)
-        return (ft_putendl_fd("Error : Failed to reopen .cub file", 2), -1);
-
-    j = 0;
-    while ((line = get_next_line_parsing(data->fd_cub)))
-    {
-        if (this_is_fist_line_parsing(line) == 0)
-        {
-            data->map[j++] = ft_strtrim_parsing(line, "\n");
-
-            while ((line = get_next_line_parsing(data->fd_cub)) && j < line_map)
-            {
-                data->map[j++] = ft_strtrim_parsing(line, "\n");
-            }
-            data->map[j] = NULL;
-            break;
-        }
-    }
-    close(data->fd_cub);
-    data->fd_cub = -1;
-    return (0);
-}
-
-int check_fr_ls_line_map_parsing(char *line)
-{
-    int i = 0;
-    line = ft_strtrim_parsing(line, " \t\n");
-    while (line[i])
-    {
-        if (line[i] != '1' && !(ft_isspace_parsing(line[i])))
-            return (ft_putendl_fd("Error : Invalid Map !", 2), -1);
-        else
-            i++;
-    }
-    return (0);
-}
-int map_characters_parsing(t_mlx *data)
-{
-    char **lines = data->map;
-    int i = 0;
-    int j = 0;
-    char *str;
-
-    while (lines[j])
-    {
-        i = 0;
-        // str = ft_strtrim_parsing(lines[j], " \t\n");
-        str = lines[j];
-        while (str[i])
-        {
-            if (str[i] != '1' && str[i] != '0' && str[i] != 'N' &&
-                str[i] != 'S' && str[i] != 'E' && str[i] != 'W' && str[i] != ' ')
-                return (ft_putendl_fd("Error s: Invalid character in Map", 2), -1);
-            else
-            {
-                if (str[i] == 'N' || str[i] == 'S' || str[i] == 'E' || str[i] == 'W')
-                {
-                    if (data->player->x != 0 || data->player->y != 0)
-                        return (ft_putendl_fd("Error : player position is more than one", 2), -1);
-                    
-                    data->player->x = (i * TILE_SIZE) + TILE_SIZE / 2;
-				    data->player->y = (j * TILE_SIZE) + TILE_SIZE / 2;
-                    if (str[i] == 'N')
-                    {
-                        data->player->rotation = deg_to_rad(270);
-                    }
-                    else if (str[i] == 'S')
-                    {
-                        data->player->rotation = deg_to_rad(90);
-                    } 
-                    else if (str[i] == 'E')
-                    {
-                        data->player->rotation = deg_to_rad(0);
-                    }
-                    else if (str[i] == 'W')
-                    {   
-                        data->player->rotation = deg_to_rad(180);
-                    }
-                }
-            }
-            i++;
-        }
-        j++;
-        
-    }
-
-    int real_x_max = 0;
-    int y_max = 0;
-    int x_max;
-    while(data->map[y_max])
-    {
-        x_max = 0;
-        while(data->map[y_max][x_max])
-        {
-            if (x_max > real_x_max)
-                real_x_max++;    
-            x_max++;
-        }
-        y_max++;
-    }
-    data->map_x_max = real_x_max;
-    data->map_y_max = y_max;
-
-	data->w_press = 0;
-	data->a_press = 0;
-	data->s_press = 0;
-	data->d_press = 0;
-	data->lft_press = 0;
-	data->rgt_press = 0;
-    return (0);
-}
-
-int check_line_char_parsing(t_mlx *data)
-{
-    char **lines = data->map;
-
-    int i = data->line_map;
-    if (check_fr_ls_line_map_parsing(lines[0]) == -1 || check_fr_ls_line_map_parsing(lines[i]) == -1)
-        return (-1);
-    if (map_characters_parsing(data) == -1)
-        return (-1);
-
-    return (0);
-}
-
-void normalize_map_parsing(t_mlx *data)
-{
-    int max_width = 0;
-    size_t i = 0;
-    int save = 0;
-    size_t j;
-
-    while (data->map[i])
-    {
-        save = ft_strlen(data->map[i]);
-        if (save > max_width)
-            max_width = save;
-        i++;
-    }
-    i = 0;
-    char *str;
-    str = NULL;
-
-    while (data->map[i])
-    {
-        j = -1;
-        str = ft_alloc_parsing(sizeof(char) * (max_width + 1)); // maybe leak
-        ft_memset(str, 32, max_width);
-        str[max_width] = '\0';
-        while (++j < ft_strlen(data->map[i]))
-            str[j] = data->map[i][j];
-        data->map[i] = str;
-        i++;
-    }
-}
-
-int surround_wall_check_parsing(t_mlx *data)
-{
-	char	**map = data->map;
-	int		i = 0;
-	int		j;
-
-	while (map[i])
+	ft_memset_parsing(&var, 0, sizeof(var));
+	while (data->map[var.i])
 	{
-		j = 0;
-		while (map[i][j])
-		{
-			char c = map[i][j];
-			if (c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W')
-			{
-				if (i == 0 || j == 0 || !map[i + 1] || !map[i][j + 1])
-					ft_putendl_fd("Error: map open at border", 2), exit(1);
-
-				if (map[i - 1][j] == ' ' || map[i + 1][j] == ' ' ||
-					map[i][j - 1] == ' ' || map[i][j + 1] == ' ' ||
-					map[i - 1][j] == '\0' || map[i + 1][j] == '\0' ||
-					map[i][j - 1] == '\0' || map[i][j + 1] == '\0')
-				{
-					ft_putendl_fd("Error: invalid wall surround", 2);
-                    return (-1);
-				}
-			}
-			j++;
-		}
-		i++;
+		var.save = ft_strlen(data->map[var.i]);
+		if (var.save > var.max_width)
+			var.max_width = var.save;
+		var.i++;
 	}
-    return(0);
+	var.i = 0;
+	var.str = NULL;
+	while (data->map[var.i])
+	{
+		var.j = -1;
+		var.str = ft_alloc_parsing(sizeof(char) * (var.max_width + 1));
+		ft_memset(var.str, 32, var.max_width);
+		var.str[var.max_width] = '\0';
+		while (++var.j < ft_strlen(data->map[var.i]))
+			var.str[var.j] = data->map[var.i][var.j];
+		data->map[var.i] = var.str;
+		var.i++;
+	}
 }
 
-
-int check_map_parsing(t_mlx *data)
+int	map_parsing_v1(char **map, int i, int j)
 {
-    if (data->fd_cub > 2)
-        close(data->fd_cub);
-    data->fd_cub = open(data->file_cub, O_RDONLY);
-    if (data->fd_cub < 0)
-    {
-        ft_putendl_fd("Error opening .cub file",2);
-        return -1;
-    }
-    if (check_map_last_parsing(data->fd_cub) == -1)
-    {
-        ft_putendl_fd("Error : MAP is need be the last in file .cub", 2);
-        return -1;
-    }
-    close(data->fd_cub);
-    data->fd_cub = open(data->file_cub, O_RDONLY);
-    if (stord_map_parsing(data) == -1)
-        return (-1);
+	if (map[i - 1][j] == ' '
+		|| map[i + 1][j] == ' '
+		|| map[i][j - 1] == ' '
+		|| map[i][j + 1] == ' '
+		|| map[i - 1][j] == '\0'
+		|| map[i + 1][j] == '\0'
+		|| map[i][j - 1] == '\0'
+		|| map[i][j + 1] == '\0')
+		return (ft_putendl_fd("Error: invalid wall", 2), -1);
+	return (0);
+}
 
-    if (check_line_char_parsing(data) == -1)
-        return (-1);
+int	surround_wall_check_parsing(t_mlx *data)
+{
+	t_var	var;
 
+	ft_memset_parsing(&var, 0, sizeof(t_var));
+	var.map = data->map;
+	while (var.map[var.i])
+	{
+		var.j = 0;
+		while (var.map[var.i][var.j])
+		{
+			var.c = var.map[var.i][var.j];
+			if (var.c == '0' || var.c == 'N' || var.c == 'S'
+				|| var.c == 'E' || var.c == 'W')
+			{
+				if (var.i == 0 || var.j == 0 || !var.map[var.i + 1]
+					|| !var.map[var.i][var.j + 1])
+					return (ft_putendl_fd("Error: map open at border", 2), -1);
+				if (map_parsing_v1(var.map, var.i, var.j) == -1)
+					return (ft_putendl_fd("Error: invalid wall", 2), -1);
+			}
+			var.j++;
+		}
+		var.i++;
+	}
+	return (0);
+}
 
-    normalize_map_parsing(data);
-
-    if (surround_wall_check_parsing(data) == -1)
-        return (-1);
-    return 0;
+int	check_map_parsing(t_mlx *data)
+{
+	if (data->fd_cub > 2)
+		close(data->fd_cub);
+	data->fd_cub = open(data->file_cub, O_RDONLY);
+	if (data->fd_cub < 0)
+		return (ft_putendl_fd("Error opening .cub file", 2), -1);
+	if (check_map_last_parsing(data->fd_cub) == -1)
+		return (ft_putendl_fd("Error : MAP is need be the last", 2), -1);
+	close(data->fd_cub);
+	data->fd_cub = open(data->file_cub, O_RDONLY);
+	if (stord_map_parsing(data) == -1)
+		return (-1);
+	if (check_line_char_parsing(data) == -1)
+		return (-1);
+	normalize_map_parsing(data);
+	if (surround_wall_check_parsing(data) == -1)
+		return (-1);
+	return (0);
 }

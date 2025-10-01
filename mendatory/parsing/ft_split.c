@@ -6,13 +6,13 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 20:49:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/09/21 20:56:37 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 14:17:54 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-static char	*ft_print_strings_parsing(char *str, const char *s, int j, int word_len)
+char	*ft_print_strings_parsing(char *str, const char *s, int j, int word_len)
 {
 	int	i;
 
@@ -27,7 +27,7 @@ static char	*ft_print_strings_parsing(char *str, const char *s, int j, int word_
 	return (str);
 }
 
-static char	**ft_split_string_parsing(char const *s, char c, char **s1, int c_words)
+char	**ft_split_string_parsing(char const *s, char c, char **s1, int c_words)
 {
 	int	j;
 	int	word;

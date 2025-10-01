@@ -6,10 +6,9 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 13:11:17 by hdazia            #+#    #+#             */
-/*   Updated: 2025/09/21 21:11:18 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 14:43:37 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../cub3d.h"
 
@@ -28,7 +27,7 @@ void	*check_null_parsing(char **buffer, char **storing)
 	return (*buffer);
 }
 
-int		ft_find_parsing(const char *str)
+int	ft_find_parsing(const char *str)
 {
 	int	i;
 
@@ -45,6 +44,7 @@ int		ft_find_parsing(const char *str)
 char	*ft_get_parsing(char **storing, int place_nline)
 {
 	char	*line;
+
 	if (!*storing)
 		return (NULL);
 	line = ft_substr_parsing(*storing, 0, place_nline + 1);
@@ -69,7 +69,7 @@ char	*get_next_line_parsing(int fd)
 {
 	static char	*stord;
 	char		*buff;
-	ssize_t			read_return;
+	ssize_t		read_return;
 
 	buff = ft_alloc_parsing((size_t)90 + 1);
 	if (!stord)
@@ -82,14 +82,14 @@ char	*get_next_line_parsing(int fd)
 		buff[read_return] = '\0';
 		stord = ft_strjoin_parsing(stord, buff);
 		if (!stord)
-			break;
+			break ;
 		if (ft_find_parsing(stord) != -1)
-			return ( ft_get_parsing(&stord, ft_find_parsing(stord)));
+			return (ft_get_parsing(&stord, ft_find_parsing(stord)));
 		if (!read_return && !stord[0])
 			break ;
 		if (!read_return)
-			return ( ft_stored_string_parsing(&stord, 0));
+			return (ft_stored_string_parsing(&stord, 0));
 		read_return = read(fd, buff, 90);
 	}
-	return ( (stord = NULL), NULL);
+	return ((stord = NULL), NULL);
 }

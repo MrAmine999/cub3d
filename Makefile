@@ -2,6 +2,9 @@ SRCS		= mendatory/get_next_line/get_next_line.c \
 			mendatory/get_next_line/get_next_line_utils.c \
 			mendatory/parsing/check_color_floor_ceiling.c \
 			mendatory/parsing/check_map.c \
+			mendatory/parsing/check_map1.c \
+			mendatory/parsing/check_map2.c \
+			mendatory/parsing/parsing_helper.c\
 			mendatory/parsing/check_texture_paths.c \
 			mendatory/parsing/ft_malloc.c \
 			mendatory/parsing/ft_memset.c \
@@ -29,7 +32,7 @@ OBJS		= $(SRCS:.c=.o)
 NAME		= cub3D
 CC			= cc
 RM			= rm -f
-CFLAGS		= -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -g
 LIBFT_DIR	= libft
 LIBFT_CFILE	= libft/ft_atoi.c libft/ft_bzero.c libft/ft_isalnum.c libft/ft_isalpha.c libft/ft_isascii.c libft/ft_isdigit.c \
 			libft/ft_isprint.c  libft/ft_memchr.c libft/ft_memcmp.c libft/ft_memcpy.c libft/ft_memmove.c libft/ft_memset.c \
