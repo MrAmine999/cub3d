@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 23:09:37 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 23:18:29 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,7 @@ int	check_map_parsing(t_mlx *data)
 	normalize_map_parsing(data);
 	if (surround_wall_check_parsing(data) == -1)
 		return (-1);
-    if (check_door_parsing(data) == -1)
-        return (-1);
+	if (check_door_parsing(data) == -1)
+		return (-1);
 	return (0);
 }

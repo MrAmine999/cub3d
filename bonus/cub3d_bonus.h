@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 23:11:23 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 23:18:29 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -309,6 +309,10 @@ int				check_argc_parsing(int ac, char **av);
 t_mlx			*parsing_parsing(int ac, char **av);
 char			**ft_split_parsing(char const *s, char c);
 void			*ft_memset_parsing(void *b, int c, size_t len);
+int				is_not_number_or_comma_parsing(char *line);
+int				check_file_descriptore(t_mlx *data);
+int				ft_isdigit_parsing(int c);
+int				ftt_counter_word_parsing(char *str);
 
 // void free_data_game(t_mlx *mlx);
 
@@ -325,6 +329,10 @@ int	check_door_parsing(t_mlx *data);
 int	map_characters_parsing(t_mlx *data);
 int	check_fr_ls_line_map_parsing(char *line);
 int	surround_wall_check_parsing(t_mlx *data);
+int	check_map_last_parsing(int fd);
+int	stord_map_parsing(t_mlx *data);
+int	check_line_char_parsing(t_mlx *data);
+void	normalize_map_parsing(t_mlx *data);
 // gun texture
 int				uplode_all_guns(t_mlx *mlx);	
 void			render_gun(t_mlx *mlx);
