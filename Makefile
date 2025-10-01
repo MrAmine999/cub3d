@@ -27,9 +27,45 @@ SRCS		= mendatory/get_next_line/get_next_line.c \
 			mendatory/raycasting.c \
 			mendatory/render_walls.c \
 			mendatory/texture_cub.c \
-			mendatory/main.c
+			main.c
+
+SRCS_BONUS	= bonus/calculation_imge.c \
+			bonus/free_data.c \
+			bonus/get_next_line/get_next_line.c \
+			bonus/get_next_line/get_next_line_utils.c \
+			bonus/key_action2.c \
+			bonus/key_action.c \
+			bonus/key_hook.c \
+			bonus/minimap.c \
+			bonus/my_mlx_pixel_put.c \
+			bonus/normalize_deg_rad.c \
+			bonus/opendoors.c \
+			bonus/parsing/check_color_floor_ceiling.c \
+			bonus/parsing/check_map.c \
+			bonus/parsing/check_texture_paths.c \
+			bonus/parsing/ft_malloc.c \
+			bonus/parsing/ft_memset.c \
+			bonus/parsing/ft_putendl_fd.c \
+			bonus/parsing/ft_split.c \
+			bonus/parsing/ft_strlcpy.c \
+			bonus/parsing/parsin.c \
+			bonus/parsing/parsin_cub.c \
+			bonus/parsing/utlite_fonction.c \
+			bonus/rad_deg.c \
+			bonus/raycasting.c \
+			bonus/ray_horizontal_hit.c \
+			bonus/ray_vertical_hit.c \
+			bonus/render_gun.c \
+			bonus/render_walls.c \
+			bonus/render_walls_calc.c \
+			bonus/texture_cub.c \
+			bonus/texture_gun.c \
+			main_bonus.c
+
 OBJS		= $(SRCS:.c=.o)
+OBJS_BONUS	= $(SRCS_BONUS:.c=.o)
 NAME		= cub3D
+BONUS		= cub3D_bonus
 CC			= cc
 RM			= rm -f
 CFLAGS		= -Wall -Wextra -Werror -g
@@ -45,13 +81,22 @@ LIBMLX		= ./minilibx-linux
 INCLUDES	= -Imlx
 LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
 
-all: libmlx $(NAME)
-	@clear
+all: libmlx $(LIBFT) $(NAME)
+# 	@clear
 	@echo "              __   _____ ____ "
 	@echo "  _______  __/ /_ |__  // __ \\"
 	@echo " / ___/ / / / __ \ /_ </ / / /"
 	@echo "/ /__/ /_/ / /_/ /__/ / /_/ / "
 	@echo "\___/\__,_/_.___/____/_____/  \n"
+
+bonus: libmlx $(LIBFT) $(BONUS)
+# 	@clear
+	@echo "              __   _____     __     __                          "
+	@echo "  _______  __/ /_ |__  /____/ /    / /_  ____  ____  __  _______"
+	@echo " / ___/ / / / __ \ /_ </ __  /    / __ \/ __ \/ __ \/ / / / ___/"
+	@echo "/ /__/ /_/ / /_/ /__/ / /_/ /    / /_/ / /_/ / / / / /_/ (__  ) "
+	@echo "\___/\__,_/_.___/____/\__,_/____/_.___/\____/_/ /_/\__,_/____/  "
+	@echo "                          /_____/                               \n"
 
 libmlx:
 	@$(MAKE) -C $(LIBMLX)
@@ -62,16 +107,26 @@ $(LIBFT): $(LIBFT_CFILE) libft/libft.h
 $(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(LIBS) -o $(NAME)
 
-%.o: %.c mendatory/cub3d.h
+$(BONUS): $(LIBFT) $(OBJS_BONUS)
+	$(CC) $(CFLAGS) $(OBJS_BONUS) $(LIBFT) $(LIBS) -o $(BONUS)
+
+mendatory/%.o: mendatory/%.c mendatory/cub3d.h
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
+bonus/%.o: bonus/%.c bonus/cub3d_bonus.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	$(MAKE) clean -C $(LIBMLX)
 	$(MAKE) clean -C $(LIBFT_DIR)
 	$(RM) $(OBJS)
+	$(RM) $(OBJS_BONUS)
 
 fclean: clean
 	$(MAKE) fclean -C $(LIBFT_DIR)
 	$(RM) $(NAME)
+	$(RM) $(BONUS)
 
 re: fclean all
+
+bre: fclean bonus
