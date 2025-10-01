@@ -6,7 +6,7 @@
 /*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 11:48:13 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 13:52:21 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/01 17:43:24 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@ void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
 	char	*dst;
 
 	if (x < 0 || x >= SCR_WIDTH)
-		return;
+		return ;
 	if (y < 0 || y >= SCR_HEIGHT)
-		return;
+		return ;
 	dst = img->addr + (y * img->line_length + x * (img->bits_per_pixel / 8));
-	*(unsigned int*)dst = color;
+	*(unsigned int *)dst = color;
 }
 
 void	draw_line(t_img *img, t_line line, int color)
@@ -39,10 +39,8 @@ void	draw_line(t_img *img, t_line line, int color)
 		steps = fabs(line.distance_x);
 	else
 		steps = fabs(line.distance_y);
-
 	line.distance_x = line.distance_x / steps;
 	line.distance_y = line.distance_y / steps;
-
 	i = 0;
 	while (i <= steps)
 	{
@@ -55,8 +53,8 @@ void	draw_line(t_img *img, t_line line, int color)
 
 void	draw_square(t_img *img, t_square square, int color)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	while (i < square.size)
