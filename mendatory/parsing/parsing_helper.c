@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 10:39:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 14:40:29 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 16:25:54 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,12 +48,13 @@ int	ft_isdigit_parsing(int c)
 
 long	ft_atoi_parsing(char *str)
 {
-	int				i;
-	long			res;
+	int			i;
+	long		res;
 
-	(1) && (i = 0, res = 0);
-	if (*str == '\0')
+	if (!str || *str == '\0')
 		return (-1);
+	i = 0;
+	res = 0;
 	while (ft_isspace_parsing(str[i]))
 		i++;
 	if (str[i] == '-')
@@ -62,11 +63,12 @@ long	ft_atoi_parsing(char *str)
 		i++;
 	if (!ft_isdigit_parsing(str[i]))
 		return (-1);
-	while (ft_isdigit_parsing(str[i++]))
+	while (ft_isdigit_parsing(str[i]))
 	{
 		res = res * 10 + (str[i] - '0');
 		if (res > INT_MAX)
 			return (-1);
+		i++;
 	}
 	while (ft_isspace_parsing(str[i]))
 		i++;
