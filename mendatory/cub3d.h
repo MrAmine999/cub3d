@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 14:40:48 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 17:17:44 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,16 @@
 # include "../libft/libft.h"
 # include "../minilibx-linux/mlx.h"
 
-#define W_KEY 119
-#define S_KEY 115
-#define A_KEY 97
-#define D_KEY 100
-#define ESC_KEY 65307
-#define UP_ARROW 65362
-#define DOWN_ARROW 65364
-#define LEFT_ARROW 65361
-#define RIGHT_ARROW 65363
-#define SPACE 32
+# define W_KEY 119
+# define S_KEY 115
+# define A_KEY 97
+# define D_KEY 100
+# define ESC_KEY 65307
+# define UP_ARROW 65362
+# define DOWN_ARROW 65364
+# define LEFT_ARROW 65361
+# define RIGHT_ARROW 65363
+# define SPACE 32
 
 # define SCR_WIDTH 1920
 # define SCR_HEIGHT 1080
@@ -52,7 +52,6 @@
 # ifndef M_PI
 #  define M_PI 3.14159265358979323846264338327950288
 # endif
-
 
 typedef struct s_player
 {
@@ -104,7 +103,6 @@ typedef struct texters_wall
 
 typedef struct s_mlx
 {
-	// strat hdazia pramater
 	char		*file_cub;
 	int			flag_no;
 	int			flag_so;
@@ -112,7 +110,6 @@ typedef struct s_mlx
 	int			flag_ea;
 	int			fd_cub;
 	int			line_map;
-	// end
 	void		*mlx;
 	void		*win;
 	char		**map;
@@ -132,20 +129,20 @@ typedef struct s_mlx
 
 typedef struct s_varibles
 {
-	char *line;
-	char *range;
-	int save;
+	char	*line;
+	char	*range;
+	int		save;
 	char	**map;
-	size_t i;
-	size_t j;
-	int max_width;
-	char **lines;
+	size_t	i;
+	size_t	j;
+	int		max_width;
+	char	**lines;
 	char	c;
-	int id_len;
-	char *texture_path;
-	char *str;
-	int fd;
-} t_var;
+	int		id_len;
+	char	*texture_path;
+	char	*str;
+	int		fd;
+}	t_var;
 
 typedef struct s_ray_cast
 {
@@ -165,28 +162,26 @@ typedef struct s_ray_cast
 
 typedef struct s_render_walls
 {
-	double	rays_angle;
-	double	rot_angl;
-	double	ray_x;
-	double	ray_y;
-	double	dis_proj_plan;
-	double	wall_height;
-	double	ray_distance;
-	double	corrected_ray_dis;
-	double	wall_top;
-	double	wall_bottom;
-	//added to fix norm
-	int				src_colunm;
-	int				ceiling;
-	int				wall;
-	int				floor;
-	double img_x;
-	int color;
-	int tex_x;
-	double tex_step;
-	double tex_y;
-	t_img_info *info;
-	//end
+	double		rays_angle;
+	double		rot_angl;
+	double		ray_x;
+	double		ray_y;
+	double		dis_proj_plan;
+	double		wall_height;
+	double		ray_distance;
+	double		corrected_ray_dis;
+	double		wall_top;
+	double		wall_bottom;
+	int			src_colunm;
+	int			ceiling;
+	int			wall;
+	int			floor;
+	double		img_x;
+	int			color;
+	int			tex_x;
+	double		tex_step;
+	double		tex_y;
+	t_img_info	*info;
 }	t_render_walls;
 
 // for mlx hook
@@ -228,9 +223,6 @@ typedef struct s_gc
 	struct s_gc	*next;
 }	t_gc;
 
-// t_mlx *parsing(int ac, char **av);
-// int check_argc(int ac, char **av);
-
 void	ft_putendl_fd(char *s, int fd);
 void	*ft_memset(void *b, int c, size_t len);
 
@@ -263,19 +255,20 @@ int		check_argc_parsing(int ac, char **av);
 t_mlx	*parsing_parsing(int ac, char **av);
 char	**ft_split_parsing(char const *s, char c);
 void	*ft_memset_parsing(void *b, int c, size_t len);
-int	is_not_number_or_comma_parsing(char *line);
-int check_file_descriptore(t_mlx *data);
-int	check_map_last_parsing(int fd);
-int	stord_map_parsing(t_mlx *data);
-int     check_line_char_parsing(t_mlx *data);
-int	check_fr_ls_line_map_parsing(char *line);
-int	map_characters_parsing(t_mlx *data);
+int		is_not_number_or_comma_parsing(char *line);
+int		check_file_descriptore(t_mlx *data);
+int		check_map_last_parsing(int fd);
+int		stord_map_parsing(t_mlx *data);
+int		check_line_char_parsing(t_mlx *data);
+int		check_fr_ls_line_map_parsing(char *line);
+int		map_characters_parsing(t_mlx *data);
 // void free_data_game(t_mlx *mlx);
 
 // texture
 char	*choose_texture(t_mlx *mlx, double ray_angle);
 int		uplode_all_textures(t_mlx *mlx);
-void	calculat_img_x(double *img_x, t_render_walls *rend_wall, int wall_orientation);
+void	calculat_img_x(double *img_x, t_render_walls *rend_wall,
+			int wall_orientation);
 // void calculat_img_y(int *img_y, int *start, int *step, t_img_info *info);
 int		get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
 
