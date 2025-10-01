@@ -1,22 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_color_floor_ceiling.c                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
+/*   Updated: 2025/10/01 22:56:13 by hdazia           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../cub3d_bonus.h"
-
-int	is_not_number_or_comma_parsing(char *line)
-{
-	int	i = 0;
-
-	while (line[i] != '\0')
-	{
-		if (line[i] == '\n')
-			break;;
-		if ((line[i] >= '0' && line[i] <= '9') || line[i] == ',')
-		{
-			i++;
-		}
-		else
-			return (-1);
-	}
-	return (0);
-}
 
 int	check_valide_range_parsing(char *line)
 {
@@ -27,21 +21,24 @@ int	check_valide_range_parsing(char *line)
 
 int	check_range_parsing(char *str)
 {
-	int	res = ft_atoi_parsing(str);
+	int	res;
 
+	res = ft_atoi_parsing(str);
 	if (res >= 0 && res <= 255)
 		return (0);
 	return (-1);
 }
 
-int	save_parame_color_parsing(t_mlx *data, char *line, char c)
+int	save_color(t_mlx *data, char *line, char c)
 {
 	char	**rgb;
-	int		r, g, b;
+	int		r;
+	int		g;
+	int		b;
 
 	rgb = ft_split_parsing(line, ',');
 	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2] || rgb[3])
-		return (ft_putendl_fd("Error: Color must have exactly 3 values", 2), -1);
+		return (ft_putendl_fd("Error: Color must have 3 values", 2), -1);
 	if (check_range_parsing(rgb[0]) == -1 || check_range_parsing(rgb[1]) == -1
 		|| check_range_parsing(rgb[2]) == -1)
 		return (ft_putendl_fd("Error: RGB values must be in 0-255", 2), -1);
@@ -49,17 +46,19 @@ int	save_parame_color_parsing(t_mlx *data, char *line, char c)
 	g = ft_atoi_parsing(rgb[1]);
 	b = ft_atoi_parsing(rgb[2]);
 	if (c == 'F')
-		data->color_data->color_floor = (r << 16) | (g << 8) | b;
+		data->color->floor = (r << 16) | (g << 8) | b;
 	else if (c == 'C')
-		data->color_data->color_ceiling = (r << 16) | (g << 8) | b;
+		data->color->ceiling = (r << 16) | (g << 8) | b;
 	return (0);
 }
 
-int	handle_fc_color_parsing(char *line, char *id, int *flag, char **range)
+int	handle_color_parsing(char *line, char *id, int *flag, char **range)
 {
-	int		i = 0;
-	int		id_len = ft_strlen(id);
+	int	i;
+	int	id_len;
 
+	i = 0;
+	id_len = ft_strlen(id);
 	while (line[i] && ft_isspace_parsing(line[i]))
 		i++;
 	if (ft_strncmp_parsing(&line[i], id, id_len) != 0)
@@ -82,30 +81,29 @@ int	handle_fc_color_parsing(char *line, char *id, int *flag, char **range)
 
 int	check_color_floor_ceiling_parsing(t_mlx *data)
 {
-	char	*line = NULL;
-	char	*range = NULL;
-	int		save;
+	t_var	var;
 
-	if (data->fd_cub > 2)
-		close(data->fd_cub);
-	data->fd_cub = open(data->file_cub, O_RDONLY);
-	if (data->fd_cub < 0)
+	ft_memset(&var, 0, sizeof(var));
+	if (check_file_descriptore(data) < 0)
 		return (ft_putendl_fd("Error: Cannot open .cub file", 2), -1);
-	while ((line = get_next_line_parsing(data->fd_cub)))
+	var.line = get_next_line_parsing(data->fd_cub);
+	while (var.line)
 	{
-		ft_gc_add_parsing(line);
-		save = handle_fc_color_parsing(line, "F", &data->color_data->flag_floor, &range);
-		if (save == -1)
-			return ( -1);
-		if (save == 0 && save_parame_color_parsing(data, range, 'F') == -1)
-			return ( -1);
-		range = NULL;
-
-		save = handle_fc_color_parsing(line, "C", &data->color_data->flag_ceiling, &range);
-		if (save == -1)
-			return ( -1);
-		if (save == 0 && save_parame_color_parsing(data, range, 'C') == -1)
-			return ( -1);
+		ft_gc_add_parsing(var.line);
+		var.save = handle_color_parsing(var.line, "F", &data->color->floor,
+				&var.range);
+		if (var.save == -1)
+			return (-1);
+		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
+			return (-1);
+		var.range = NULL;
+		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling,
+				&var.range);
+		if (var.save == -1)
+			return (-1);
+		if (var.save == 0 && save_color(data, var.range, 'C') == -1)
+			return (-1);
+		var.line = get_next_line_parsing(data->fd_cub);
 	}
 	return (0);
 }
