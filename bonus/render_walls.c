@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_walls.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 15:21:14 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 23:21:37 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 13:54:30 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static void	render(t_mlx *mlx, t_render_walls *rend_wall)
 {
 	while (rend_wall->ceiling < rend_wall->wall_top)
 		my_mlx_pixel_put(mlx->img, rend_wall->src_colunm, rend_wall->ceiling++,
-			mlx->color->ceiling);
+			mlx->color_data->color_ceiling);
 	rend_wall->tex_step = (double)rend_wall->info->height_image
 		/ rend_wall->wall_height;
 	rend_wall->tex_y = (rend_wall->wall_top - SCR_HEIGHT / 2
@@ -57,7 +57,7 @@ static void	render(t_mlx *mlx, t_render_walls *rend_wall)
 	}
 	while (rend_wall->floor < SCR_HEIGHT)
 		my_mlx_pixel_put(mlx->img, rend_wall->src_colunm, rend_wall->floor++,
-			mlx->color->floor);
+			mlx->color_data->color_floor);
 	rend_wall->rays_angle = normalize_rad(rend_wall->rays_angle
 			+ rend_wall->rot_angl);
 }

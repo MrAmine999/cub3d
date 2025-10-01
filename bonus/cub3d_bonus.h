@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 23:18:29 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 17:41:32 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,36 +75,11 @@ typedef struct s_img
 
 typedef struct s_color
 {
-	int	floor;
-	int	ceiling;
+	int	color_floor;
+	int	color_ceiling;
 	int	flag_floor;
 	int	flag_ceiling;
 }	t_color;
-
-typedef struct s_varibles
-{
-	char	*line;
-	char	*range;
-	int		save;
-	char	**map;
-	size_t	i;
-	size_t	j;
-	int		max_width;
-	char	**lines;
-	char	c;
-	int		id_len;
-	char	*texture_path;
-	char	*str;
-	int		fd;
-	int		res;
-		int			hor_is_door;
-	int			ver_is_door;
-	double		angle;
-	double		x;
-	double		y;
-	int			local_door;
-	int			floor;
-}	t_var;
 
 typedef struct texters_info
 {
@@ -116,6 +91,16 @@ typedef struct texters_info
 	int		size_line;
 	int		endian;
 }	t_img_info;
+
+typedef struct s_varibles
+{
+	int			hor_is_door;
+	int			ver_is_door;
+	double		angle;
+	double		x;
+	double		y;
+	int			local_door;
+}	t_var;
 
 typedef struct texters_wall
 {
@@ -157,7 +142,7 @@ typedef struct s_mlx
 	int			lft_press;
 	int			rgt_press;
 	t_img		*img;
-	t_color		*color;
+	t_color		*color_data;
 	t_wall		*wall;
 	t_player	*player;
 }	t_mlx;
@@ -309,10 +294,6 @@ int				check_argc_parsing(int ac, char **av);
 t_mlx			*parsing_parsing(int ac, char **av);
 char			**ft_split_parsing(char const *s, char c);
 void			*ft_memset_parsing(void *b, int c, size_t len);
-int				is_not_number_or_comma_parsing(char *line);
-int				check_file_descriptore(t_mlx *data);
-int				ft_isdigit_parsing(int c);
-int				ftt_counter_word_parsing(char *str);
 
 // void free_data_game(t_mlx *mlx);
 
@@ -323,16 +304,7 @@ void			calculat_img_x(double *img_x, t_render_walls *rend_wall,
 					int wall_orientation);
 // void calculat_img_y(int *img_y, int *start, int *step, t_img_info *info);
 int				get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
-int	ends_with_xpm_parsing(char *path);
-int	check_fd_texter(char *texture_path);
-int	check_door_parsing(t_mlx *data);
-int	map_characters_parsing(t_mlx *data);
-int	check_fr_ls_line_map_parsing(char *line);
-int	surround_wall_check_parsing(t_mlx *data);
-int	check_map_last_parsing(int fd);
-int	stord_map_parsing(t_mlx *data);
-int	check_line_char_parsing(t_mlx *data);
-void	normalize_map_parsing(t_mlx *data);
+
 // gun texture
 int				uplode_all_guns(t_mlx *mlx);	
 void			render_gun(t_mlx *mlx);

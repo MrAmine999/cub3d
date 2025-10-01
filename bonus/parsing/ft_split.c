@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 20:49:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 22:48:32 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 17:25:19 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d_bonus.h"
 
-char	*ft_print_strings_parsing(char *str, const char *s, int j, int word_len)
+static char	*ft_print_strings_parsing(char *str, const char *s,
+int j, int word_len)
 {
 	int	i;
 
@@ -27,7 +28,8 @@ char	*ft_print_strings_parsing(char *str, const char *s, int j, int word_len)
 	return (str);
 }
 
-char	**ft_split_string_parsing(char const *s, char c, char **s1, int c_words)
+static char	**ft_split_string_parsing(char const *s, char c,
+char **s1, int c_words)
 {
 	int	j;
 	int	word;
