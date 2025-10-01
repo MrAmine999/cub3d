@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   texture_cub.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/01 22:31:27 by hdazia            #+#    #+#             */
+/*   Updated: 2025/10/01 22:32:53 by hdazia           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 char	*choose_texture(t_mlx *mlx, double ray_angle)
@@ -36,11 +48,11 @@ static int	load_texture(t_mlx *mlx, t_img_info *info, char *path)
 	info->weight_image = 0;
 	info->height_image = 0;
 	info->img_p = mlx_xpm_file_to_image(mlx->mlx, path, &info->weight_image,
-		&info->height_image);
+			&info->height_image);
 	if (!info->img_p)
 		return (1);
 	info->img_data = mlx_get_mlx_addr(info->img_p, &info->bits_per_pixel,
-		&info->size_line, &info->endian);
+			&info->size_line, &info->endian);
 	if (!info->img_data)
 	{
 		destroy_texture(mlx, info);
@@ -49,42 +61,25 @@ static int	load_texture(t_mlx *mlx, t_img_info *info, char *path)
 	return (0);
 }
 
-int uplode_all_textures(t_mlx *mlx)
+int	uplode_all_textures(t_mlx *mlx)
 {
-
-    if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
-        || !mlx->wall->info_we || !mlx->wall->info_ea )
+	if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
+		|| !mlx->wall->info_we || !mlx->wall->info_ea)
 		return (1);
-
-    // Try loading each texture one by one
 	if (load_texture(mlx, mlx->wall->info_no, mlx->wall->path_no) != 0)
-    {  
 		return (1);
+	if (load_texture(mlx, mlx->wall->info_so, mlx->wall->path_so) != 0)
+		return (destroy_texture(mlx, mlx->wall->info_no), 1);
+	if (load_texture(mlx, mlx->wall->info_we, mlx->wall->path_we) != 0)
+	{
+		destroy_texture(mlx, mlx->wall->info_no);
+		return (destroy_texture(mlx, mlx->wall->info_so), 1);
 	}
-
-    if (load_texture(mlx, mlx->wall->info_so, mlx->wall->path_so) != 0)
-    {
-        destroy_texture(mlx, mlx->wall->info_no);  // Clean up previously loaded textures
-        return (1); 
-    }
-
-
-    if (load_texture(mlx, mlx->wall->info_we, mlx->wall->path_we) != 0)
-    {
-        destroy_texture(mlx, mlx->wall->info_no);  // Clean up north texture
-        destroy_texture(mlx, mlx->wall->info_so);  // Clean up south texture
-        return (1); 
-    }
-
-
-    if (load_texture(mlx, mlx->wall->info_ea, mlx->wall->path_ea) != 0)
-    {
-        destroy_texture(mlx, mlx->wall->info_no);  // Clean up north texture
-        destroy_texture(mlx, mlx->wall->info_so);  // Clean up south texture
-        destroy_texture(mlx, mlx->wall->info_we);  // Clean up west texture
-        return (1); 
-    }
-
-
-    return (0);
+	if (load_texture(mlx, mlx->wall->info_ea, mlx->wall->path_ea) != 0)
+	{
+		destroy_texture(mlx, mlx->wall->info_no);
+		destroy_texture(mlx, mlx->wall->info_so);
+		return (destroy_texture(mlx, mlx->wall->info_we), 1);
+	}
+	return (0);
 }

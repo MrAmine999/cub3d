@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 10:39:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 16:25:54 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/01 22:28:34 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,33 +48,31 @@ int	ft_isdigit_parsing(int c)
 
 long	ft_atoi_parsing(char *str)
 {
-	int			i;
-	long		res;
+	t_var	var;
 
+	(1) && (var.i = 0, var.res = 0);
 	if (!str || *str == '\0')
 		return (-1);
-	i = 0;
-	res = 0;
-	while (ft_isspace_parsing(str[i]))
-		i++;
-	if (str[i] == '-')
+	while (ft_isspace_parsing(str[var.i]))
+		var.i++;
+	if (str[var.i] == '-')
 		return (-1);
-	if (str[i] == '+')
-		i++;
-	if (!ft_isdigit_parsing(str[i]))
+	if (str[var.i] == '+')
+		var.i++;
+	if (!ft_isdigit_parsing(str[var.i]))
 		return (-1);
-	while (ft_isdigit_parsing(str[i]))
+	while (ft_isdigit_parsing(str[var.i]))
 	{
-		res = res * 10 + (str[i] - '0');
-		if (res > INT_MAX)
+		var.res = var.res * 10 + (str[var.i] - '0');
+		if (var.res > INT_MAX)
 			return (-1);
-		i++;
+		var.i++;
 	}
-	while (ft_isspace_parsing(str[i]))
-		i++;
-	if (str[i] != '\0')
+	while (ft_isspace_parsing(str[var.i]))
+		var.i++;
+	if (str[var.i] != '\0')
 		return (-1);
-	return (res);
+	return (var.res);
 }
 
 int	ftt_counter_word_parsing(char *str)

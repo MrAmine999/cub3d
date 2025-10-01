@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 17:17:44 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/01 22:34:56 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,6 +142,7 @@ typedef struct s_varibles
 	char	*texture_path;
 	char	*str;
 	int		fd;
+	int		res;
 }	t_var;
 
 typedef struct s_ray_cast
@@ -229,7 +230,6 @@ void	*ft_memset(void *b, int c, size_t len);
 char	*get_next_line_parsing(int fd);
 char	*ft_strdup_parsing(const char *s1);
 char	*ft_strjoin_parsing(char *s1, char *s2);
-// int ft_strlen_parsing(const char *str);
 char	*ft_substr_parsing(const char *s, unsigned int start, size_t len);
 char	*ft_stored_string_parsing(char **str, int place_nline);
 char	*ft_get_parsing(char **storing, int place_nline);
@@ -262,14 +262,14 @@ int		stord_map_parsing(t_mlx *data);
 int		check_line_char_parsing(t_mlx *data);
 int		check_fr_ls_line_map_parsing(char *line);
 int		map_characters_parsing(t_mlx *data);
-// void free_data_game(t_mlx *mlx);
+int		ends_with_xpm_parsing(char *path);
+int		check_fd_texter(char *texture_path);
 
 // texture
 char	*choose_texture(t_mlx *mlx, double ray_angle);
 int		uplode_all_textures(t_mlx *mlx);
 void	calculat_img_x(double *img_x, t_render_walls *rend_wall,
 			int wall_orientation);
-// void calculat_img_y(int *img_y, int *start, int *step, t_img_info *info);
 int		get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
 
 // gun texture

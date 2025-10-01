@@ -6,6 +6,7 @@ SRCS		= mendatory/get_next_line/get_next_line.c \
 			mendatory/parsing/check_map2.c \
 			mendatory/parsing/parsing_helper.c\
 			mendatory/parsing/check_texture_paths.c \
+			mendatory/parsing/check_texture_paths1.c\
 			mendatory/parsing/ft_malloc.c \
 			mendatory/parsing/ft_memset.c \
 			mendatory/parsing/ft_putendl_fd.c \
