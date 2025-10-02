@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 13:31:34 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 17:50:04 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 17:55:12 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ int	map_characters_parsing(t_mlx *data)
 		var.j++;
 	}
 	stord_paramter_raycasthing(data);
-	if (data->flag_player < 1)
+	if (data->flag_player  != 1)
 		return (ft_putendl_fd("Error : we need player position", 2), -1);
 	return (0);
 }
