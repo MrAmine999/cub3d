@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 13:31:34 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 13:44:06 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 17:50:04 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,7 @@ int	check_doboul_palayer(t_mlx *data, int i, int j, char *str)
 	if (str[i] == 'N' || str[i] == 'S'
 		|| str[i] == 'E' || str[i] == 'W')
 	{
+		data->flag_player++;
 		if (data->player->x != 0 || data->player->y != 0)
 			return (ft_putendl_fd("Err: player more than one", 2), -1);
 		data->player->x = (i * TILE_SIZE) + TILE_SIZE / 2;
@@ -107,7 +108,7 @@ int	map_characters_parsing(t_mlx *data)
 		var.j++;
 	}
 	stord_paramter_raycasthing(data);
-	if (data->player->x == -1 || data->player->y == -1)
+	if (data->flag_player < 1)
 		return (ft_putendl_fd("Error : we need player position", 2), -1);
 	return (0);
 }

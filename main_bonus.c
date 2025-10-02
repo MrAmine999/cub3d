@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 17:49:30 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/02 17:41:06 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,9 @@ int	main(int ac, char **av)
 		ft_putendl_fd("Usage: ./cub3D [.cub file]", 2);
 		return (-1);
 	}
-	mlx = parsing_parsing(ac, av);
+	mlx = parsing_parsing(av);
+	if (mlx == NULL)
+		exit (1);
 	mlx_win_init(mlx);
 	load_textures(mlx);
 	mlx_hook(mlx->win, 2, 1L << 0, key_press, mlx);

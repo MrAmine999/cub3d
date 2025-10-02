@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/02 16:34:14 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/02 17:15:41 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -309,7 +309,7 @@ int				check_map_parsing(t_mlx *data);
 int				ftt_counter_word_parsing(char *str);
 size_t			ft_strlcpy_parsing(char *dst, const char *src, size_t dstsize);
 int				check_argc_parsing(int ac, char **av);
-t_mlx			*parsing_parsing(int ac, char **av);
+t_mlx			*parsing_parsing(char **av);
 void			*ft_memset_parsing(void *b, int c, size_t len);
 int				is_not_number_or_comma_parsing(char *line);
 

@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 22:34:56 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 17:49:32 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,6 +121,7 @@ typedef struct s_mlx
 	int			d_press;
 	int			lft_press;
 	int			rgt_press;
+	int			flag_player;
 	t_img		*img;
 	t_color		*color;
 	t_wall		*wall;
@@ -252,7 +253,7 @@ int		check_map_parsing(t_mlx *data);
 int		ftt_counter_word_parsing(char *str);
 size_t	ft_strlcpy_parsing(char *dst, const char *src, size_t dstsize);
 int		check_argc_parsing(int ac, char **av);
-t_mlx	*parsing_parsing(int ac, char **av);
+t_mlx	*parsing_parsing(char **av);
 char	**ft_split_parsing(char const *s, char c);
 void	*ft_memset_parsing(void *b, int c, size_t len);
 int		is_not_number_or_comma_parsing(char *line);

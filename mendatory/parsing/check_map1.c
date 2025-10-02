@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 13:31:34 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 13:40:26 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 17:45:59 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	check_map_last_parsing(int fd)
 			{
 				var.i = 0;
 				while (ft_isspace_parsing(var.line[var.i]))
-					var.i++;
+					var.i++; // flage space bash tchecki mochkil dyal map m3a spaces
 				if (var.line[var.i] && (var.line[var.i] == '1'))
 					var.line = get_next_line_parsing(fd);
 				else

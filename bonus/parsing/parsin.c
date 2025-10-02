@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 11:08:36 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 12:09:41 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 17:39:43 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,30 +61,39 @@ t_wall	*init_wall_info(t_wall *wall)
 	return (wall);
 }
 
-t_mlx	*parsing_parsing(int ac, char **av)
+t_img *init_img(void)
+{
+	t_img	*img;
+	img = ft_alloc_parsing(sizeof(t_img));
+	ft_memset_parsing(img, 0, sizeof(t_img));
+	return (img);
+}
+
+t_mlx	*parsing_parsing(char **av)
 {
 	t_mlx	*data;
 
-	(void)ac;
 	data = ft_alloc_parsing((sizeof(t_mlx)));
 	ft_memset_parsing(data, 0, sizeof(t_mlx));
 	data->color = ft_alloc_parsing(sizeof(t_color));
-	data->img = ft_alloc_parsing(sizeof(t_img));
 	data->player = ft_alloc_parsing(sizeof(t_player));
+	data->img = init_img();
 	data->wall = ft_alloc_parsing(sizeof(t_wall));
 	ft_memset_parsing(data->player, 0, sizeof(t_player));
 	ft_memset_parsing(data->color, 0, sizeof(t_color));
-	ft_memset_parsing((data->img), 0, sizeof(t_img));
 	ft_memset_parsing(data->wall, 0, sizeof(t_wall));
 	data->wall = init_wall_info(data->wall);
 	data->file_cub = ft_strdup_parsing(av[1]);
 	data->fd_cub = open(av[1], O_RDONLY);
 	if (data->fd_cub == -1)
-		exit(1);
+	{
+		ft_gc_free_all_parsing();
+		return (ft_putendl_fd("Error opening file", 2), NULL);
+	}
 	if (ft_parsing_cub_parsing(data) == -1)
 	{
 		ft_gc_free_all_parsing();
-		exit(1);
+		return (NULL);
 	}
 	return (data);
 }
