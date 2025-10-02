@@ -43,7 +43,11 @@ SRCS_BONUS	= bonus/calculation_imge.c \
 			bonus/opendoors.c \
 			bonus/parsing/check_color_floor_ceiling.c \
 			bonus/parsing/check_map.c \
+			bonus/parsing/check_map1.c \
+			bonus/parsing/check_map2.c \
+			bonus/parsing/check_map3.c \
 			bonus/parsing/check_texture_paths.c \
+			bonus/parsing/check_texture_paths1.c \
 			bonus/parsing/ft_malloc.c \
 			bonus/parsing/ft_memset.c \
 			bonus/parsing/ft_putendl_fd.c \
@@ -51,7 +55,9 @@ SRCS_BONUS	= bonus/calculation_imge.c \
 			bonus/parsing/ft_strlcpy.c \
 			bonus/parsing/parsin.c \
 			bonus/parsing/parsin_cub.c \
+			bonus/parsing/parsing_helper.c \
 			bonus/parsing/utlite_fonction.c \
+			bonus/parsing/utlite_fonction1.c\
 			bonus/rad_deg.c \
 			bonus/raycasting.c \
 			bonus/ray_horizontal_hit.c \

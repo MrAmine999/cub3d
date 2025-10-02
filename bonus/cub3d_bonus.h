@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/01 17:41:32 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/02 14:35:47 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,8 @@ typedef struct s_img
 
 typedef struct s_color
 {
-	int	color_floor;
-	int	color_ceiling;
+	int	floor;
+	int	ceiling;
 	int	flag_floor;
 	int	flag_ceiling;
 }	t_color;
@@ -94,6 +94,22 @@ typedef struct texters_info
 
 typedef struct s_varibles
 {
+	//varibels 
+	char	*line;
+	char	*range;
+	int		save;
+	char	**map;
+	size_t	i;
+	size_t	j;
+	int		max_width;
+	char	**lines;
+	char	c;
+	int		id_len;
+	char	*texture_path;
+	char	*str;
+	int		fd;
+	int		res;
+	//end
 	int			hor_is_door;
 	int			ver_is_door;
 	double		angle;
@@ -142,7 +158,7 @@ typedef struct s_mlx
 	int			lft_press;
 	int			rgt_press;
 	t_img		*img;
-	t_color		*color_data;
+	t_color		*color;
 	t_wall		*wall;
 	t_player	*player;
 }	t_mlx;
@@ -294,7 +310,7 @@ int				check_argc_parsing(int ac, char **av);
 t_mlx			*parsing_parsing(int ac, char **av);
 char			**ft_split_parsing(char const *s, char c);
 void			*ft_memset_parsing(void *b, int c, size_t len);
-
+int	is_not_number_or_comma_parsing(char *line);
 // void free_data_game(t_mlx *mlx);
 
 // texture
@@ -302,6 +318,15 @@ char			*choose_texture(t_mlx *mlx, double ray_angle);
 int				uplode_all_textures(t_mlx *mlx);
 void			calculat_img_x(double *img_x, t_render_walls *rend_wall,
 					int wall_orientation);
+int	ends_with_xpm_parsing(char *path);
+int	check_fd_texter(char *texture_path);
+int	check_file_descriptore(t_mlx *data);
+int check_dors_parsing(t_mlx *data);
+int	check_fr_ls_line_map_parsing(char *line);
+int		map_characters_parsing(t_mlx *data);
+int	check_map_last_parsing(int fd);
+int	stord_map_parsing(t_mlx *data);
+
 // void calculat_img_y(int *img_y, int *start, int *step, t_img_info *info);
 int				get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
 
