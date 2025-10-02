@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/02 17:15:41 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 18:04:30 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,6 +162,7 @@ typedef struct s_mlx
 	int			d_press;
 	int			lft_press;
 	int			rgt_press;
+	int 		flag_player;	
 	t_img		*img;
 	t_color		*color;
 	t_wall		*wall;
