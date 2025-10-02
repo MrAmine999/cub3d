@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/02 12:13:14 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 17:58:30 by hdazia           ###   ########.fr       */
+/*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
+/*   Updated: 2025/10/02 19:14:04 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	handle_color_parsing(char *line, char *id, int *flag, char **range)
 	while (line[i] && ft_isspace_parsing(line[i]))
 		i++;
 	if (ft_strncmp_parsing(&line[i], id, id_len) != 0)
-		return (1);
+		return (-1);
 	if (*flag == 1)
 		return (ft_putendl_fd("Error: Duplicate identifier", 2), -1);
 	i += id_len;
@@ -93,14 +93,14 @@ int	check_color_floor_ceiling_parsing(t_mlx *data)
 		var.save = handle_color_parsing(var.line, "F", &data->color->floor,
 				&var.range);
 		if (var.save == -1)
-			return (-1);
+			return (ft_putendl_fd("Error : paramter of Floor", 2), -1);
 		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
 			return (-1);
 		var.range = NULL;
 		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling,
 				&var.range);
 		if (var.save == -1)
-			return (-1);
+			return (ft_putendl_fd("Error : paramter of Ceiling", 2), -1);
 		if (var.save == 0 && save_color(data, var.range, 'C') == -1)
 			return (-1);
 		var.line = get_next_line_parsing(data->fd_cub);
