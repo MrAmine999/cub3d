@@ -3,47 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   render_gun.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/25 11:12:57 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 13:56:53 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/02 15:08:57 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-void draw_gun(t_mlx *mlx, t_img_info *gun)
+void	draw_gun(t_mlx *mlx, t_img_info *gun)
 {
-	int start_x;
-	int start_y;
-	int screen_x;
-	int screen_y;
-	int color;
-	int y;
-	int x;
+	t_var	var;
 
-	y = 0;
-	start_x = SCR_WIDTH / 2 - (gun->weight_image) / 2;
-	start_y = SCR_HEIGHT - gun->height_image;
-	while(y < gun->height_image)
+	var.y = 0;
+	var.start_x = SCR_WIDTH / 2 - (gun->weight_image) / 2;
+	var.start_y = SCR_HEIGHT - gun->height_image;
+	while (var.y < gun->height_image)
 	{
-		x = 0;
-		while(x < gun->weight_image)
+		var.x = 0;
+		while (var.x < gun->weight_image)
 		{
-			screen_x = start_x + x;
-			screen_y = start_y + y;
-
-			if (screen_x >= 0 && screen_x < SCR_WIDTH && screen_y >= 0 && screen_y < SCR_HEIGHT)
+			var.screen_x = var.start_x + var.x;
+			var.screen_y = var.start_y + var.y;
+			if (var.screen_x >= 0 && var.screen_x < SCR_WIDTH
+				&& var.screen_y >= 0 && var.screen_y < SCR_HEIGHT)
 			{
-				color = get_texture_pixel(gun, x, y);
-				if ((color & 0x00FFFFFF) != 0)
-				{
-					my_mlx_pixel_put(mlx->img, screen_x, screen_y, color);
-				}
+				var.color = get_texture_pixel(gun, var.x, var.y);
+				if ((var.color & 0x00FFFFFF) != 0)
+					my_mlx_pixel_put(mlx->img, var.screen_x,
+						var.screen_y, var.color);
 			}
-			x++;
+			var.x++;
 		}
-		y++;
+		var.y++;
 	}
 }
 

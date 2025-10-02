@@ -6,43 +6,41 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/25 10:31:36 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 14:50:21 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 14:58:21 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
 
-static void	cleanup_gun_frames(t_mlx *mlx, int loaded)
+static int	load_gun_image(t_mlx *mlx, int index, char *full_path)
 {
-	while (loaded-- > 0)
+	mlx->wall->info_guns[index]->img_p = mlx_xpm_file_to_image(mlx->mlx,
+			full_path, &mlx->wall->info_guns[index]->weight_image,
+			&mlx->wall->info_guns[index]->height_image);
+	if (!mlx->wall->info_guns[index]->img_p)
 	{
-		if (mlx->wall->info_guns[loaded])
-		{
-			if (mlx->wall->info_guns[loaded]->img_p)
-				mlx_destroy_image(mlx->mlx,
-					mlx->wall->info_guns[loaded]->img_p);
-			free(mlx->wall->info_guns[loaded]);
-			mlx->wall->info_guns[loaded] = NULL;
-		}
+		free(mlx->wall->info_guns[index]);
+		mlx->wall->info_guns[index] = NULL;
+		return (1);
 	}
+	return (0);
 }
 
-static char	*build_gun_path(int index)
+static int	setup_gun_image_data(t_mlx *mlx, int index)
 {
-	char	*frame_id;
-	char	*prefix_path;
-	char	*full_path;
-
-	frame_id = ft_itoa(index + 1);
-	if (!frame_id)
-		return (NULL);
-	prefix_path = ft_strjoin("textures/gun/", frame_id);
-	free(frame_id);
-	if (!prefix_path)
-		return (NULL);
-	full_path = ft_strjoin(prefix_path, ".xpm");
-	free(prefix_path);
-	return (full_path);
+	mlx->wall->info_guns[index]->img_data = mlx_get_mlx_addr(
+			mlx->wall->info_guns[index]->img_p,
+			&mlx->wall->info_guns[index]->bits_per_pixel,
+			&mlx->wall->info_guns[index]->size_line,
+			&mlx->wall->info_guns[index]->endian);
+	if (!mlx->wall->info_guns[index]->img_data)
+	{
+		mlx_destroy_image(mlx->mlx, mlx->wall->info_guns[index]->img_p);
+		free(mlx->wall->info_guns[index]);
+		mlx->wall->info_guns[index] = NULL;
+		return (1);
+	}
+	return (0);
 }
 
 static int	init_gun_frame(t_mlx *mlx, int index, char *full_path)
@@ -57,27 +55,10 @@ static int	init_gun_frame(t_mlx *mlx, int index, char *full_path)
 	if (!mlx->wall->info_guns[index])
 		return (1);
 	ft_memset(mlx->wall->info_guns[index], 0, sizeof(t_img_info));
-	mlx->wall->info_guns[index]->img_p = mlx_xpm_file_to_image(mlx->mlx,
-			full_path, &mlx->wall->info_guns[index]->weight_image,
-			&mlx->wall->info_guns[index]->height_image);
-	if (!mlx->wall->info_guns[index]->img_p)
-	{
-		free(mlx->wall->info_guns[index]);
-		mlx->wall->info_guns[index] = NULL;
+	if (load_gun_image(mlx, index, full_path) != 0)
 		return (1);
-	}
-	mlx->wall->info_guns[index]->img_data = mlx_get_mlx_addr(
-			mlx->wall->info_guns[index]->img_p,
-			&mlx->wall->info_guns[index]->bits_per_pixel,
-			&mlx->wall->info_guns[index]->size_line,
-			&mlx->wall->info_guns[index]->endian);
-	if (!mlx->wall->info_guns[index]->img_data)
-	{
-		mlx_destroy_image(mlx->mlx, mlx->wall->info_guns[index]->img_p);
-		free(mlx->wall->info_guns[index]);
-		mlx->wall->info_guns[index] = NULL;
+	if (setup_gun_image_data(mlx, index) != 0)
 		return (1);
-	}
 	return (0);
 }
 

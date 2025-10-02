@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/02 14:35:47 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 15:22:21 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,13 @@
 # define HORZIONTAL 1
 # define VERTICAL 2
 
-//MVT_SPD in pixels
+// MVT_SPD in pixels
 # define MVT_SPD 10
 
-//FOV is in deg convert it to rad to use it
+// FOV is in deg convert it to rad to use it
 # define FOV 60
 
-//ROT_ANG is in deg convert it to rad to use it
+// ROT_ANG is in deg convert it to rad to use it
 # define ROT_ANG 3
 
 # define FPS 3
@@ -81,7 +81,7 @@ typedef struct s_color
 	int	flag_ceiling;
 }	t_color;
 
-typedef struct texters_info
+typedef struct s_texters_info
 {
 	int		weight_image;
 	int		height_image;
@@ -94,7 +94,6 @@ typedef struct texters_info
 
 typedef struct s_varibles
 {
-	//varibels 
 	char	*line;
 	char	*range;
 	int		save;
@@ -109,16 +108,22 @@ typedef struct s_varibles
 	char	*str;
 	int		fd;
 	int		res;
-	//end
-	int			hor_is_door;
-	int			ver_is_door;
-	double		angle;
-	double		x;
-	double		y;
-	int			local_door;
+	int		hor_is_door;
+	int		ver_is_door;
+	double	angle;
+	double	x;
+	double	y;
+	int		local_door;
+	int		start_x;
+	int		start_y;
+	int		screen_x;
+	int		screen_y;
+	int		color;
+	int		y_var;
+	int		x_var;
 }	t_var;
 
-typedef struct texters_wall
+typedef struct s_texters_wall
 {
 	char		*path_so;
 	char		*path_no;
@@ -205,12 +210,12 @@ typedef struct s_render_walls
 
 typedef struct s_line
 {
-	double		x_start;
-	double		y_start;
-	double		x_finish;
-	double		y_finish;
-	float		distance_x;
-	float		distance_y;
+	double	x_start;
+	double	y_start;
+	double	x_finish;
+	double	y_finish;
+	float	distance_x;
+	float	distance_y;
 }	t_line;
 
 typedef struct s_square
@@ -229,110 +234,102 @@ typedef struct s_minimap
 	int	y_map;
 }	t_minimap;
 
-int				key_press(int keycode, t_mlx *data);
-int				key_realease(int keycode, t_mlx *mlx);
-void			player_movement(t_mlx *mlx);
+// Input handling
+int		key_press(int keycode, t_mlx *data);
+int		key_realease(int keycode, t_mlx *mlx);
+void	player_movement(t_mlx *mlx);
 
-//key action
-void			w_key_action(t_mlx *mlx);
-void			s_key_action(t_mlx *mlx);
-void			a_key_action(t_mlx *mlx);
-void			d_key_action(t_mlx *mlx);
-void			key_get_sign(int *d_xy, int *sign);
-int				mouse_move(int x, int y, t_mlx *mlx);
-void			open_doors(t_mlx *mlx);
-void			minimap(t_mlx *mlx);
+// Key actions
+void	w_key_action(t_mlx *mlx);
+void	s_key_action(t_mlx *mlx);
+void	a_key_action(t_mlx *mlx);
+void	d_key_action(t_mlx *mlx);
+void	key_get_sign(int *d_xy, int *sign);
+int		mouse_move(int x, int y, t_mlx *mlx);
+void	open_doors(t_mlx *mlx);
+void	minimap(t_mlx *mlx);
 
-void			free_game_data(t_mlx *mlx);
-int				exit_game(t_mlx *mlx);
+// Memory management
+void	free_game_data(t_mlx *mlx);
+int		exit_game(t_mlx *mlx);
 
-double			deg_to_rad(double deg);
-double			rad_to_deg(double rad);
+// Math utilities
+double	deg_to_rad(double deg);
+double	rad_to_deg(double rad);
+double	normalize_deg(double angle);
+double	normalize_rad(double angle);
 
-double			normalize_deg(double angle);
-double			normalize_rad(double angle);
+// Drawing functions
+void	my_mlx_pixel_put(t_img *img, int x, int y, int color);
+void	draw_line(t_img *img, t_line line, int color);
+void	draw_square(t_img *img, t_square square, int color);
 
-void			my_mlx_pixel_put(t_img *img, int x, int y, int color);
+// Raycasting
+int		find_horizontal_hit(t_mlx *mlx, t_var *var, double *x, double *y);
+int		find_vertical_hit(t_mlx *mlx, t_var *var, double *x, double *y);
+void	ray_casting(t_mlx *mlx, double angle, double *x, double *y);
+void	render_walls(t_mlx *mlx);
+void	calculate(t_mlx *mlx, t_render_walls *rend_wall);
+void	calculate2(t_mlx *mlx, t_render_walls *rend_wall);
+void	calculate3(t_mlx *mlx, t_render_walls *rend_wall);
 
-void			draw_line(t_img *img, t_line line, int color);
-void			draw_square(t_img *img, t_square square, int color);
-
-int				find_horizontal_hit(t_mlx *mlx, t_var *var,
-					double *x, double *y);
-int				find_vertical_hit(t_mlx *mlx, t_var *var, double *x, double *y);
-void			ray_casting(t_mlx *mlx, double angle, double *x, double *y);
-void			render_walls(t_mlx *mlx);
-void			calculate(t_mlx *mlx, t_render_walls *rend_wall);
-void			calculate2(t_mlx *mlx, t_render_walls *rend_wall);
-void			calculate3(t_mlx *mlx, t_render_walls *rend_wall);
-
-// fonction of hdazia
-
+// Parsing functions (hdazia)
 typedef struct s_gc
 {
-	void		*ptr;
-	struct s_gc	*next;
+	void			*ptr;
+	struct s_gc		*next;
 }	t_gc;
 
-// t_mlx *parsing(int ac , char **av);
-// int check_argc(int ac, char **av);
-
-void			ft_putendl_fd(char *s, int fd);
-void			*ft_memset(void *b, int c, size_t len);
-
-char			*get_next_line_parsing(int fd);
-char			*ft_strdup_parsing(const char *s1);
-char			*ft_strjoin_parsing(char *s1, char *s2);
-// int	ft_strlen_parsing(const char *str);
-char			*ft_substr_parsing(const char *s, unsigned int start,
-					size_t len);
-char			*ft_stored_string_parsing(char **str, int place_nline);
-char			*ft_get_parsing(char **storing, int place_nline);
-int				ft_find_parsing(const char *str);
-void			*check_null_parsing(char **buffer, char **storing);
-int				check_texture_paths_parsing(t_mlx *data);
-int				ft_parsing_cub_parsing(t_mlx *data);
-void			*ft_alloc_parsing(size_t size);
-void			ft_gc_free_all_parsing(void);
-int				check_color_floor_ceiling_parsing(t_mlx *data);
-char			*ft_strchr_parsing(const char *s, int c);
-int				ft_strncmp_parsing(const char *s1, const char *s2, size_t n);
-int				ft_isspace_parsing(int c);
-char			*ft_strtrim_parsing(char *s1, char *set);
-int				ft_isdigit_parsing(int c);
+void	ft_putendl_fd(char *s, int fd);
+void	*ft_memset(void *b, int c, size_t len);
+char	*get_next_line_parsing(int fd);
+char	*ft_strdup_parsing(const char *s1);
+char	*ft_strjoin_parsing(char *s1, char *s2);
+char	*ft_substr_parsing(const char *s, unsigned int start, size_t len);
+char	*ft_stored_string_parsing(char **str, int place_nline);
+char	*ft_get_parsing(char **storing, int place_nline);
+int		ft_find_parsing(const char *str);
+void	*check_null_parsing(char **buffer, char **storing);
+int		check_texture_paths_parsing(t_mlx *data);
+int		ft_parsing_cub_parsing(t_mlx *data);
+void	*ft_alloc_parsing(size_t size);
+void	ft_gc_free_all_parsing(void);
+int		check_color_floor_ceiling_parsing(t_mlx *data);
+char	*ft_strchr_parsing(const char *s, int c);
+int		ft_strncmp_parsing(const char *s1, const char *s2, size_t n);
+int		ft_isspace_parsing(int c);
+char	*ft_strtrim_parsing(char *s1, char *set);
+int		ft_isdigit_parsing(int c);
 unsigned long	ft_atoi_parsing(char *str);
-char			**ft_split_parsing(char const *s, char c);
-void			ft_gc_add_parsing(void *ptr);
-int				check_map_parsing(t_mlx *data);
-int				ftt_counter_word_parsing(char *str);
-size_t			ft_strlcpy_parsing(char *dst, const char *src, size_t dstsize);
-int				check_argc_parsing(int ac, char **av);
-t_mlx			*parsing_parsing(int ac, char **av);
-char			**ft_split_parsing(char const *s, char c);
-void			*ft_memset_parsing(void *b, int c, size_t len);
-int	is_not_number_or_comma_parsing(char *line);
-// void free_data_game(t_mlx *mlx);
+char	**ft_split_parsing(char const *s, char c);
+void	ft_gc_add_parsing(void *ptr);
+int		check_map_parsing(t_mlx *data);
+int		ftt_counter_word_parsing(char *str);
+size_t	ft_strlcpy_parsing(char *dst, const char *src, size_t dstsize);
+int		check_argc_parsing(int ac, char **av);
+t_mlx	*parsing_parsing(int ac, char **av);
+void	*ft_memset_parsing(void *b, int c, size_t len);
+int		is_not_number_or_comma_parsing(char *line);
 
-// texture
-char			*choose_texture(t_mlx *mlx, double ray_angle);
-int				uplode_all_textures(t_mlx *mlx);
-void			calculat_img_x(double *img_x, t_render_walls *rend_wall,
-					int wall_orientation);
-int	ends_with_xpm_parsing(char *path);
-int	check_fd_texter(char *texture_path);
-int	check_file_descriptore(t_mlx *data);
-int check_dors_parsing(t_mlx *data);
-int	check_fr_ls_line_map_parsing(char *line);
+// Texture handling
+char	*choose_texture(t_mlx *mlx, double ray_angle);
+int		uplode_all_textures(t_mlx *mlx);
+void	calculat_img_x(double *img_x, t_render_walls *rend_wall,
+			int wall_orientation);
+int		ends_with_xpm_parsing(char *path);
+int		check_fd_texter(char *texture_path);
+int		check_file_descriptore(t_mlx *data);
+int		check_dors_parsing(t_mlx *data);
+int		check_fr_ls_line_map_parsing(char *line);
 int		map_characters_parsing(t_mlx *data);
-int	check_map_last_parsing(int fd);
-int	stord_map_parsing(t_mlx *data);
+int		check_map_last_parsing(int fd);
+int		stord_map_parsing(t_mlx *data);
+void	cleanup_gun_frames(t_mlx *mlx, int loaded);
+char	*build_gun_path(int index);
+int		get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
 
-// void calculat_img_y(int *img_y, int *start, int *step, t_img_info *info);
-int				get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
+// Gun texture handling
+int		uplode_all_guns(t_mlx *mlx);
+void	render_gun(t_mlx *mlx);
 
-// gun texture
-int				uplode_all_guns(t_mlx *mlx);	
-void			render_gun(t_mlx *mlx);
-//end
-//end 
 #endif
