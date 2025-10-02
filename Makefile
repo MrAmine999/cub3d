@@ -67,6 +67,7 @@ SRCS_BONUS	= bonus/calculation_imge.c \
 			bonus/render_walls_calc.c \
 			bonus/texture_cub.c \
 			bonus/texture_gun.c \
+			bonus/texture_gun1.c \
 			main_bonus.c
 
 OBJS		= $(SRCS:.c=.o)

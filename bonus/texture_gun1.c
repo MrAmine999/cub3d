@@ -6,11 +6,11 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 14:52:58 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 15:14:00 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 15:23:37 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../cub3d_bonus.h"
+#include "cub3d_bonus.h"
 
 void	cleanup_gun_frames(t_mlx *mlx, int loaded)
 {
