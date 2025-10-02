@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cub.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:09:16 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 15:13:47 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/02 18:20:41 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	cleanup_textures(t_mlx *mlx, int loaded_count)
 int	uplode_all_textures(t_mlx *mlx)
 {
 	if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
-		|| !mlx->wall->info_we || !mlx->wall->info_ea || !mlx->wall->info_door)
+		|| !mlx->wall->info_we || !mlx->wall->info_ea || !mlx->wall->info_door)  //info_door katfaili !!!
 		return (1);
 	if (load_texture(mlx, mlx->wall->info_door, "./textures/door.xpm"))
 		return (1);
