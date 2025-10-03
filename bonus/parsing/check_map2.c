@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 13:31:34 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 18:05:18 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 13:43:23 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ int	map_characters_parsing(t_mlx *data)
 			if (var.str[var.i] != '1' && var.str[var.i] != '0'
 				&& var.str[var.i] != 'N' && var.str[var.i] != 'S'
 				&& var.str[var.i] != 'E' && var.str[var.i] != 'W'
-				&& var.str[var.i] != ' ')
+				&& var.str[var.i] != ' ' && var.str[var.i] != 'D')
 				return (ft_putendl_fd("Error: Invalid char in Map", 2), -1);
 			if (check_doboul_palayer(data, var.i, var.j, var.str) == -1)
 				return (-1);

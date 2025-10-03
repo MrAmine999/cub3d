@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/02 18:04:30 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 13:27:58 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -313,6 +313,7 @@ int				check_argc_parsing(int ac, char **av);
 t_mlx			*parsing_parsing(char **av);
 void			*ft_memset_parsing(void *b, int c, size_t len);
 int				is_not_number_or_comma_parsing(char *line);
+int					check_value_range_parsing(t_mlx *data);
 
 // Texture handling
 char			*choose_texture(t_mlx *mlx, double ray_angle);
@@ -334,5 +335,4 @@ int				get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
 // Gun texture handling
 int				uplode_all_guns(t_mlx *mlx);
 void			render_gun(t_mlx *mlx);
-
 #endif

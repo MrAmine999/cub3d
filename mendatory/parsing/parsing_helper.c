@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 10:39:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 22:28:34 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 13:20:51 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ int	is_not_number_or_comma_parsing(char *line)
 	{
 		if (line[i] == '\n')
 			break ;
-		if ((line[i] >= '0' && line[i] <= '9') || line[i] == ',')
+		if ((line[i] >= '0' && line[i] <= '9') || line[i] == ','
+			|| ft_isspace_parsing(line[i]))
 			i++;
 		else
 			return (-1);

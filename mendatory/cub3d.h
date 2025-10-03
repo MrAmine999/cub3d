@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/02 17:49:32 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 13:23:36 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -272,7 +272,7 @@ int		uplode_all_textures(t_mlx *mlx);
 void	calculat_img_x(double *img_x, t_render_walls *rend_wall,
 			int wall_orientation);
 int		get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
-
+int	check_value_range_parsing(t_mlx *data);
 // gun texture
 // int uplode_all_guns(t_mlx *mlx);
 // void render_gun(t_mlx *mlx);
