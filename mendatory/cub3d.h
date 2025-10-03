@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/03 13:23:36 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 16:51:35 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -272,7 +272,7 @@ int		uplode_all_textures(t_mlx *mlx);
 void	calculat_img_x(double *img_x, t_render_walls *rend_wall,
 			int wall_orientation);
 int		get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
-int	check_value_range_parsing(t_mlx *data);
+int		check_value_range_parsing(t_mlx *data);
 // gun texture
 // int uplode_all_guns(t_mlx *mlx);
 // void render_gun(t_mlx *mlx);
