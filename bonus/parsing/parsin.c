@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 11:08:36 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 17:39:43 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 16:42:16 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,12 @@ t_wall	*init_wall_info(t_wall *wall)
 	wall->info_so = ft_alloc_parsing(sizeof(t_img_info));
 	wall->info_we = ft_alloc_parsing(sizeof(t_img_info));
 	wall->info_ea = ft_alloc_parsing(sizeof(t_img_info));
+	wall->info_door = ft_alloc_parsing(sizeof(t_img_info));
 	ft_memset_parsing(wall->info_no, 0, sizeof(t_img_info));
 	ft_memset_parsing(wall->info_so, 0, sizeof(t_img_info));
 	ft_memset_parsing(wall->info_we, 0, sizeof(t_img_info));
 	ft_memset_parsing(wall->info_ea, 0, sizeof(t_img_info));
+	ft_memset_parsing(wall->info_door, 0, sizeof(t_img_info));
 	return (wall);
 }
 
