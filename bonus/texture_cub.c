@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cub.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:09:16 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 18:20:41 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/03 15:07:55 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ static int	load_texture(t_mlx *mlx, t_img_info *info, char *path)
 
 int	cleanup_textures(t_mlx *mlx, int loaded_count)
 {
+
 	if (loaded_count >= 1)
 		destroy_texture(mlx, mlx->wall->info_door);
 	if (loaded_count >= 2)
@@ -77,7 +78,7 @@ int	cleanup_textures(t_mlx *mlx, int loaded_count)
 int	uplode_all_textures(t_mlx *mlx)
 {
 	if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
-		|| !mlx->wall->info_we || !mlx->wall->info_ea || !mlx->wall->info_door)  //info_door katfaili !!!
+		|| !mlx->wall->info_we || !mlx->wall->info_ea || !mlx->wall->info_door)  
 		return (1);
 	if (load_texture(mlx, mlx->wall->info_door, "./textures/door.xpm"))
 		return (1);

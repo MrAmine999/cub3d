@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/03 13:27:58 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 16:34:03 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -335,4 +335,3 @@ int				get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
 // Gun texture handling
 int				uplode_all_guns(t_mlx *mlx);
 void			render_gun(t_mlx *mlx);
-#endif
