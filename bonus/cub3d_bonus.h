@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/03 16:35:17 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 16:52:37 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -162,7 +162,7 @@ typedef struct s_mlx
 	int			d_press;
 	int			lft_press;
 	int			rgt_press;
-	int 		flag_player;	
+	int			flag_player;	
 	t_img		*img;
 	t_color		*color;
 	t_wall		*wall;
@@ -313,7 +313,7 @@ int				check_argc_parsing(int ac, char **av);
 t_mlx			*parsing_parsing(char **av);
 void			*ft_memset_parsing(void *b, int c, size_t len);
 int				is_not_number_or_comma_parsing(char *line);
-int					check_value_range_parsing(t_mlx *data);
+int				check_value_range_parsing(t_mlx *data);
 
 // Texture handling
 char			*choose_texture(t_mlx *mlx, double ray_angle);
