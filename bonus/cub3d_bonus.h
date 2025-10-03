@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/03 16:52:37 by monabati         ###   ########.fr       */
+/*   Updated: 2025/10/03 17:40:12 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,10 +75,10 @@ typedef struct s_img
 
 typedef struct s_color
 {
-	int	floor;
-	int	ceiling;
-	int	flag_floor;
-	int	flag_ceiling;
+	int	floor_c;
+	int	ceiling_c;
+	int	floor_f;
+	int	ceiling_f;
 }	t_color;
 
 typedef struct s_texters_info

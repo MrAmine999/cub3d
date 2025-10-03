@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
-/*   Updated: 2025/10/03 13:26:04 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 17:41:40 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,14 +98,14 @@ int	check_color_floor_ceiling_parsing(t_mlx *data)
 		ft_gc_add_parsing(var.line);
 		var.save = handle_color_parsing(var.line, "F", &data->color->floor, &var.range);
 		if (var.save == -1)
-			return (ft_putendl_fd("Error : paramter of Floor", 2), -1);
+			return (-1);
 		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
 			return (-1);
 		var.range = NULL;
 		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling,
 				&var.range);
 		if (var.save == -1)
-			return (ft_putendl_fd("Error : paramter of Ceiling", 2), -1);
+			return (-1);
 		if (var.save == 0 && save_color(data, var.range, 'C') == -1)
 			return (-1);
 		var.line = get_next_line_parsing(data->fd_cub);

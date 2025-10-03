@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:02:53 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/03 13:27:28 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 17:43:56 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,8 +71,8 @@ int	ftt_counter_word_parsing(char *str)
 
 int	check_value_range_parsing(t_mlx *data)
 {
-	if (data->color->floor == 0 || data->color->ceiling == 0)
-		return (ft_putendl_fd("Error: Missing floor or ceiling color", 2), -1);
+	if (data->color->floor_f != 1 || data->color->ceiling_f != 1)
+		return (ft_putendl_fd("Error: Missing floor/ceiling color", 2), -1);
 	else
 		return (0);
 }

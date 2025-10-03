@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
-/*   Updated: 2025/10/03 13:27:06 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/03 17:43:30 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,9 @@ int	save_color(t_mlx *data, char *line, char c)
 	g = ft_atoi_parsing(rgb[1]);
 	b = ft_atoi_parsing(rgb[2]);
 	if (c == 'F')
-		data->color->floor = (r << 16) | (g << 8) | b;
+		data->color->floor_c = (r << 16) | (g << 8) | b;
 	else if (c == 'C')
-		data->color->ceiling = (r << 16) | (g << 8) | b;
+		data->color->ceiling_c = (r << 16) | (g << 8) | b;
 	return (0);
 }
 
@@ -96,16 +96,16 @@ int	check_color_floor_ceiling_parsing(t_mlx *data)
 	while (var.line)
 	{
 		ft_gc_add_parsing(var.line);
-		var.save = handle_color_parsing(var.line, "F", &data->color->floor, &var.range);
+		var.save = handle_color_parsing(var.line, "F", &data->color->floor_f, &var.range);
 		if (var.save == -1)
-			return (ft_putendl_fd("Error : paramter of Floor", 2), -1);
+			return (-1);
 		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
 			return (-1);
 		var.range = NULL;
-		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling,
+		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling_f,
 				&var.range);
 		if (var.save == -1)
-			return (ft_putendl_fd("Error : paramter of Ceiling", 2), -1);
+			return (-1);
 		if (var.save == 0 && save_color(data, var.range, 'C') == -1)
 			return (-1);
 		var.line = get_next_line_parsing(data->fd_cub);
