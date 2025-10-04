@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 15:09:16 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/03 15:07:55 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/04 15:56:27 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static int	load_texture(t_mlx *mlx, t_img_info *info, char *path)
 			&info->height_image);
 	if (!info->img_p)
 		return (1);
-	info->img_data = mlx_get_mlx_addr(info->img_p, &info->bits_per_pixel,
+	info->img_data = mlx_get_data_addr(info->img_p, &info->bits_per_pixel,
 			&info->size_line, &info->endian);
 	if (!info->img_data)
 	{
@@ -63,7 +63,6 @@ static int	load_texture(t_mlx *mlx, t_img_info *info, char *path)
 
 int	cleanup_textures(t_mlx *mlx, int loaded_count)
 {
-
 	if (loaded_count >= 1)
 		destroy_texture(mlx, mlx->wall->info_door);
 	if (loaded_count >= 2)
@@ -78,7 +77,7 @@ int	cleanup_textures(t_mlx *mlx, int loaded_count)
 int	uplode_all_textures(t_mlx *mlx)
 {
 	if (!mlx || !mlx->wall || !mlx->wall->info_no || !mlx->wall->info_so
-		|| !mlx->wall->info_we || !mlx->wall->info_ea || !mlx->wall->info_door)  
+		|| !mlx->wall->info_we || !mlx->wall->info_ea || !mlx->wall->info_door)
 		return (1);
 	if (load_texture(mlx, mlx->wall->info_door, "./textures/door.xpm"))
 		return (1);

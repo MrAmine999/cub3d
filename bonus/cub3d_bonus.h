@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/03 17:40:12 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/04 15:40:18 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@
 // ROT_ANG is in deg convert it to rad to use it
 # define ROT_ANG 3
 
-# define FPS 3
+# define FPS 2
 # define TILE_SIZE 64
 
 # ifndef M_PI
