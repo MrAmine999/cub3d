@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
-/*   Updated: 2025/10/03 17:41:40 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/04 15:49:59 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	save_color(t_mlx *data, char *line, char c)
 	return (0);
 }
 
-int	handle_color_parsing(char *line, char *id, int *flag, char **range)
+int	handle_color(char *line, char *id, int *flag, char **range)
 {
 	int	i;
 	int	id_len;
@@ -96,13 +96,13 @@ int	check_color_floor_ceiling_parsing(t_mlx *data)
 	while (var.line)
 	{
 		ft_gc_add_parsing(var.line);
-		var.save = handle_color_parsing(var.line, "F", &data->color->floor, &var.range);
+		var.save = handle_color(var.line, "F", &data->color->floor, &var.range);
 		if (var.save == -1)
 			return (-1);
 		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
 			return (-1);
 		var.range = NULL;
-		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling,
+		var.save = handle_color(var.line, "C", &data->color->ceiling,
 				&var.range);
 		if (var.save == -1)
 			return (-1);

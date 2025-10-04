@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 11:08:36 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/02 17:23:22 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/04 15:50:33 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,10 @@ t_wall	*init_wall_info(t_wall *wall)
 	return (wall);
 }
 
-t_img *init_img(void)
+t_img	*init_img(void)
 {
 	t_img	*img;
+
 	img = ft_alloc_parsing(sizeof(t_img));
 	ft_memset_parsing(img, 0, sizeof(t_img));
 	return (img);
