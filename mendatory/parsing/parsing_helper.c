@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 10:39:06 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/03 13:20:51 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 12:48:40 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ int	check_file_descriptore(t_mlx *data)
 {
 	if (data->fd_cub > 2)
 		close(data->fd_cub);
-	data->fd_cub = open(data->file_cub, O_RDONLY);
 	return (data->fd_cub = open(data->file_cub, O_RDONLY));
 }
 

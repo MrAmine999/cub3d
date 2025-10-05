@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/02 17:40:25 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 12:03:20 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	game_loop(t_mlx *mlx)
 	}
 	mlx->img->addr = mlx_get_mlx_addr(mlx->img->img, &mlx->img->bits_per_pixel,
 			&mlx->img->line_length, &mlx->img->endian);
-	if (!mlx->img->img)
+	if (!mlx->img->addr)
 	{
 		mlx_destroy_image(mlx->mlx, mlx->img->img);
 		ft_putendl_fd("Error: error getting mlx img data!\n", 2);
