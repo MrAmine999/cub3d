@@ -76,7 +76,7 @@ NAME		= cub3D
 BONUS		= cub3D_bonus
 CC			= cc
 RM			= rm -f
-CFLAGS		= -Wall -Wextra -Werror -g
+CFLAGS		= -Wall -Wextra -Werror -g -fsanitize=address
 LIBFT_DIR	= libft
 LIBFT_CFILE	= libft/ft_atoi.c libft/ft_bzero.c libft/ft_isalnum.c libft/ft_isalpha.c libft/ft_isascii.c libft/ft_isdigit.c \
 			libft/ft_isprint.c  libft/ft_memchr.c libft/ft_memcmp.c libft/ft_memcpy.c libft/ft_memmove.c libft/ft_memset.c \
