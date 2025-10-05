@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/04 15:40:18 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 18:25:03 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -331,6 +331,7 @@ int				stord_map_parsing(t_mlx *data);
 void			cleanup_gun_frames(t_mlx *mlx, int loaded);
 char			*build_gun_path(int index);
 int				get_texture_pixel(t_img_info *texture, int tex_x, int tex_y);
+int				rbg_parsing(char *line);
 
 // Gun texture handling
 int				uplode_all_guns(t_mlx *mlx);

@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:02:53 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/04 15:49:28 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 18:25:22 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,22 @@ int	check_value_range_parsing(t_mlx *data)
 		return (ft_putendl_fd("Error: Missing floor/ceiling color", 2), -1);
 	else
 		return (0);
+}
+
+int	rbg_parsing(char *line)
+{
+	int	i;
+	int	comma_count;
+
+	i = 0;
+	comma_count = 0;
+	while (line[i] != '\0')
+	{
+		if (line[i] == ',')
+			comma_count++;
+		i++;
+	}
+	if (comma_count != 2)
+		return (-1);
+	return (0);
 }

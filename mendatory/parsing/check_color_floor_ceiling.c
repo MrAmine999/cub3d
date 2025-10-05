@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
-/*   Updated: 2025/10/05 17:45:47 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 18:25:56 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	save_color(t_mlx *data, char *line, char c)
 
 	if (!line)
 		return (ft_putendl_fd("Error: Missing RGB values", 2), -1);
-	if (line[0] == ',')
+	if (line[0] == ',' || rbg_parsing(line) == -1)
 		return (ft_putendl_fd("Error: Invalid RGB values", 2), -1);
 	rgb = ft_split_parsing(line, ',');
 	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2] || rgb[3])

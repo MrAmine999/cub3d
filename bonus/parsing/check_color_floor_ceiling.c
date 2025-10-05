@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
-/*   Updated: 2025/10/05 17:44:08 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 18:24:00 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	check_valide_range_parsing(char *line)
 	return (0);
 }
 
-int	check_range_parsing(char *str)
+static int	check_range_parsing(char *str)
 {
 	int	res;
 
@@ -29,7 +29,7 @@ int	check_range_parsing(char *str)
 	return (-1);
 }
 
-int	save_color(t_mlx *data, char *line, char c)
+static int	save_color(t_mlx *data, char *line, char c)
 {
 	char	**rgb;
 	int		r;
@@ -38,7 +38,7 @@ int	save_color(t_mlx *data, char *line, char c)
 
 	if (!line)
 		return (ft_putendl_fd("Error: Missing RGB values", 2), -1);
-	if (line[0] == ',')
+	if (line[0] == ',' || rbg_parsing(line) == -1)
 		return (ft_putendl_fd("Error: Invalid RGB values", 2), -1);
 	rgb = ft_split_parsing(line, ',');
 	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2] || rgb[3])
@@ -56,7 +56,7 @@ int	save_color(t_mlx *data, char *line, char c)
 	return (0);
 }
 
-int	handle_clr(char *line, char *id, int *flag, char **range)
+static int	handle_clr(char *line, char *id, int *flag, char **range)
 {
 	int	i;
 	int	id_len;
@@ -96,13 +96,13 @@ int	check_color_floor_ceiling_parsing(t_mlx *data)
 	while (var.line)
 	{
 		ft_gc_add_parsing(var.line);
-		var.save = handle_color_parsing(var.line, "F", &data->color->floor_f, &var.range);
+		var.save = handle_clr(var.line, "F", &data->color->floor_f, &var.range);
 		if (var.save == -1)
 			return (close(data->fd_cub), -1);
 		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
 			return (close(data->fd_cub), -1);
 		var.range = NULL;
-		var.save = handle_color_parsing(var.line, "C", &data->color->ceiling_f,
+		var.save = handle_clr(var.line, "C", &data->color->ceiling_f,
 				&var.range);
 		if (var.save == -1)
 			return (close(data->fd_cub), -1);
