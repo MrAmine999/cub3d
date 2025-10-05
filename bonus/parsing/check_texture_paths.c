@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 20:41:25 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/05 12:49:16 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 13:20:23 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ static int	check_path(t_mlx *data)
 		ft_gc_add_parsing(line);
 		status = process_texture_line(data, line);
 		if (status == -1)
-			return (-1);
+			return (close(data->fd_cub), -1);
 		line = get_next_line_parsing(data->fd_cub);
 	}
 	close(data->fd_cub);

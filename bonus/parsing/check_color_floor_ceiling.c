@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/01 09:16:10 by hazia             #+#    #+#             */
-/*   Updated: 2025/10/04 15:53:36 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/05 13:22:30 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,27 +89,27 @@ int	check_color_floor_ceiling_parsing(t_mlx *data)
 {
 	t_var	var;
 
-	ft_memset(&var, 0, sizeof(var));
 	if (check_file_descriptore(data) < 0)
-		return (ft_putendl_fd("Error: Cannot open .cub file", 2), -1);
+	return (ft_putendl_fd("Error: Cannot open .cub file", 2), -1);
 	var.line = get_next_line_parsing(data->fd_cub);
 	while (var.line)
 	{
+		ft_memset(&var, 0, sizeof(var));
 		ft_gc_add_parsing(var.line);
 		var.save = handle_clr(var.line, "F", &data->color->floor_f, &var.range);
 		if (var.save == -1)
-			return (-1);
+			return (close(data->fd_cub), -1);
 		if (var.save == 0 && save_color(data, var.range, 'F') == -1)
-			return (-1);
+			return (close(data->fd_cub), -1);
 		var.range = NULL;
 		var.save = handle_clr(var.line, "C", &data->color->ceiling_f,
 				&var.range);
 		if (var.save == -1)
-			return (-1);
+			return (close(data->fd_cub), -1);
 		if (var.save == 0 && save_color(data, var.range, 'C') == -1)
-			return (-1);
+			return (close(data->fd_cub), -1);
 		var.line = get_next_line_parsing(data->fd_cub);
-		var.save = 0;
 	}
+	close(data->fd_cub);
 	return (check_value_range_parsing(data));
 }
