@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:11:23 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/03 16:35:17 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/06 07:51:42 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int	main(int ac, char **av)
 		ft_putendl_fd("Usage: ./cub3D [.cub file]", 2);
 		return (-1);
 	}
-	if (check_argc_parsing(ac, av) == -1)
+	if (check_argc_parsing(av) == -1)
 	{
 		ft_putendl_fd("Usage: ./cub3D [.cub file]", 2);
 		return (-1);

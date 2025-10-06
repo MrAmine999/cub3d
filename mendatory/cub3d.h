@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/30 10:24:50 by monabati          #+#    #+#             */
-/*   Updated: 2025/10/05 18:30:31 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/06 07:53:16 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -252,7 +252,7 @@ void	ft_gc_add_parsing(void *ptr);
 int		check_map_parsing(t_mlx *data);
 int		ftt_counter_word_parsing(char *str);
 size_t	ft_strlcpy_parsing(char *dst, const char *src, size_t dstsize);
-int		check_argc_parsing(int ac, char **av);
+int		check_argc_parsing(char **av);
 t_mlx	*parsing_parsing(char **av);
 char	**ft_split_parsing(char const *s, char c);
 void	*ft_memset_parsing(void *b, int c, size_t len);
