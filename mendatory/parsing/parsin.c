@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 11:08:36 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/04 15:50:33 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/06 06:11:21 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,6 @@ int	check_extension(char *filename, char *ext)
 
 int	check_argc_parsing(int ac, char **av)
 {
-	if (ac > 2)
-		return (-1);
 	return (check_extension(av[1], "cub"));
 }
 
