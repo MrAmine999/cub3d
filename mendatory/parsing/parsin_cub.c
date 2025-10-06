@@ -6,11 +6,29 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 12:05:41 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 14:29:44 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/06 05:55:50 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+
+int	rbg_parsing(char *line)
+{
+	int	i;
+	int	comma_count;
+
+	i = 0;
+	comma_count = 0;
+	while (line[i] != '\0')
+	{
+		if (line[i] == ',')
+			comma_count++;
+		i++;
+	}
+	if (comma_count != 2)
+		return (-1);
+	return (0);
+}
 
 int	check_simple(char *line, int i)
 {
