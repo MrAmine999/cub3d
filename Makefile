@@ -76,7 +76,7 @@ NAME		= cub3D
 BONUS		= cub3D_bonus
 CC			= cc
 RM			= rm -f
-CFLAGS		= -Wall -Wextra -Werror -g -fsanitize=address
+CFLAGS		= -Wall -Wextra -Werror
 LIBFT_DIR	= libft
 LIBFT_CFILE	= libft/ft_atoi.c libft/ft_bzero.c libft/ft_isalnum.c libft/ft_isalpha.c libft/ft_isascii.c libft/ft_isdigit.c \
 			libft/ft_isprint.c  libft/ft_memchr.c libft/ft_memcmp.c libft/ft_memcpy.c libft/ft_memmove.c libft/ft_memset.c \
@@ -90,7 +90,7 @@ INCLUDES	= -Imlx
 LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
 
 all: libmlx $(LIBFT) $(NAME)
-# 	@clear
+	@clear
 	@echo "              __   _____ ____ "
 	@echo "  _______  __/ /_ |__  // __ \\"
 	@echo " / ___/ / / / __ \ /_ </ / / /"
@@ -98,7 +98,7 @@ all: libmlx $(LIBFT) $(NAME)
 	@echo "\___/\__,_/_.___/____/_____/  \n"
 
 bonus: libmlx $(LIBFT) $(BONUS)
-# 	@clear
+	@clear
 	@echo "              __   _____     __     __                          "
 	@echo "  _______  __/ /_ |__  /____/ /    / /_  ____  ____  __  _______"
 	@echo " / ___/ / / / __ \ /_ </ __  /    / __ \/ __ \/ __ \/ / / / ___/"
