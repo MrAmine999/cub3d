@@ -90,7 +90,7 @@ INCLUDES	= -Imlx
 LIBS		= -L./minilibx-linux -lmlx -lX11 -lXext -lm
 
 all: libmlx $(LIBFT) $(NAME)
-#	@clear
+	@clear
 	@echo "              __   _____ ____ "
 	@echo "  _______  __/ /_ |__  // __ \\"
 	@echo " / ___/ / / / __ \ /_ </ / / /"
@@ -98,7 +98,7 @@ all: libmlx $(LIBFT) $(NAME)
 	@echo "\___/\__,_/_.___/____/_____/  \n"
 
 bonus: libmlx $(LIBFT) $(BONUS)
-#	@clear
+	@clear
 	@echo "              __   _____     __     __                          "
 	@echo "  _______  __/ /_ |__  /____/ /    / /_  ____  ____  __  _______"
 	@echo " / ___/ / / / __ \ /_ </ __  /    / __ \/ __ \/ __ \/ / / / ___/"
