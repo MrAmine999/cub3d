@@ -6,7 +6,7 @@
 /*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 20:41:25 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/05 13:20:23 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/06 06:26:38 by hdazia           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,10 @@ static int	validate_and_process_texture(t_var *var, int *flag, char **path)
 {
 	if (!ends_with_xpm_parsing(var->texture_path))
 	{
-		free(var->texture_path);
 		return (ft_putendl_fd("Error: Texture must be .xpm file", 2), -1);
 	}
 	if (check_fd_texter(var->texture_path) == -1)
 	{
-		free(var->texture_path);
 		return (-1);
 	}
 	*flag = 1;
