@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hdazia <hdazia@student.42.fr>              +#+  +:+       +#+        */
+/*   By: monabati <monabati@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 10:11:04 by hdazia            #+#    #+#             */
-/*   Updated: 2025/10/01 13:37:38 by hdazia           ###   ########.fr       */
+/*   Updated: 2025/10/06 10:05:17 by monabati         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,17 +102,17 @@ int	check_map_parsing(t_mlx *data)
 		close(data->fd_cub);
 	data->fd_cub = open(data->file_cub, O_RDONLY);
 	if (data->fd_cub < 0)
-		return (ft_putendl_fd("Error opening .cub file", 2), -1);
+		return (close(data->fd_cub), ft_putendl_fd("Error opening .cub file", 2), -1);
 	if (check_map_last_parsing(data->fd_cub) == -1)
-		return (ft_putendl_fd("Error : MAP is need be the last", 2), -1);
+		return (close(data->fd_cub), ft_putendl_fd("Error : MAP is need be the last", 2), -1);
 	close(data->fd_cub);
 	data->fd_cub = open(data->file_cub, O_RDONLY);
 	if (stord_map_parsing(data) == -1)
-		return (-1);
+		return (close(data->fd_cub) ,-1);
 	if (check_line_char_parsing(data) == -1)
-		return (-1);
+		return (close(data->fd_cub),-1);
 	normalize_map_parsing(data);
 	if (surround_wall_check_parsing(data) == -1)
-		return (-1);
+		return (close(data->fd_cub), -1);
 	return (0);
 }
